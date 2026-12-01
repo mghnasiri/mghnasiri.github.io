@@ -1,0 +1,233 @@
+{
+  "date": "2026-11-30",
+  "model": "market_odds",
+  "model_display_name": "Market Odds v1",
+  "games_count": 1,
+  "games": [
+    {
+      "game_id": "0c0256e4976c6cc2f31e529e734f2831",
+      "home_team": "Utah Mammoth",
+      "away_team": "Montréal Canadiens",
+      "start_time": "2026-12-01T02:40:00Z"
+    }
+  ],
+  "players_count": 7,
+  "predictions": [
+    {
+      "player_id": 8481540,
+      "name": "Cole Caufield",
+      "position": "R",
+      "team": "MTL",
+      "opponent": "UTA",
+      "is_home": false,
+      "game_id": "0c0256e4976c6cc2f31e529e734f2831",
+      "matchup": "MTL @ UTA",
+      "season_goals": 12,
+      "last5_goals": 0,
+      "games_played": 27,
+      "prior_games": 0,
+      "goal_probability": 0.1118,
+      "odds_name": "Cole Caufield",
+      "rank": 1,
+      "is_hot": false,
+      "tims_group": "1",
+      "tims_rank": 1
+    },
+    {
+      "player_id": 8482699,
+      "name": "Dylan Guenther",
+      "position": "R",
+      "team": "UTA",
+      "opponent": "MTL",
+      "is_home": true,
+      "game_id": "0c0256e4976c6cc2f31e529e734f2831",
+      "matchup": "UTA vs MTL",
+      "season_goals": 7,
+      "last5_goals": 1,
+      "games_played": 22,
+      "prior_games": 0,
+      "goal_probability": 0.0942,
+      "odds_name": "Dylan Guenther",
+      "rank": 2,
+      "is_hot": false,
+      "tims_group": "1",
+      "tims_rank": 2
+    },
+    {
+      "player_id": 8479343,
+      "name": "Clayton Keller",
+      "position": "R",
+      "team": "UTA",
+      "opponent": "MTL",
+      "is_home": true,
+      "game_id": "0c0256e4976c6cc2f31e529e734f2831",
+      "matchup": "UTA vs MTL",
+      "season_goals": 6,
+      "last5_goals": 1,
+      "games_played": 27,
+      "prior_games": 0,
+      "goal_probability": 0.0915,
+      "odds_name": "Clayton Keller",
+      "rank": 4,
+      "is_hot": false,
+      "tims_group": "2",
+      "tims_rank": 3
+    },
+    {
+      "player_id": 8480018,
+      "name": "Nick Suzuki",
+      "position": "C",
+      "team": "MTL",
+      "opponent": "UTA",
+      "is_home": false,
+      "game_id": "0c0256e4976c6cc2f31e529e734f2831",
+      "matchup": "MTL @ UTA",
+      "season_goals": 10,
+      "last5_goals": 1,
+      "games_played": 21,
+      "prior_games": 0,
+      "goal_probability": 0.0855,
+      "odds_name": "Nick Suzuki",
+      "rank": 5,
+      "is_hot": false,
+      "tims_group": "1",
+      "tims_rank": 4
+    },
+    {
+      "player_id": 8476389,
+      "name": "Vincent Trocheck",
+      "position": "C",
+      "team": "UTA",
+      "opponent": "MTL",
+      "is_home": true,
+      "game_id": "0c0256e4976c6cc2f31e529e734f2831",
+      "matchup": "UTA vs MTL",
+      "season_goals": 6,
+      "last5_goals": 1,
+      "games_played": 28,
+      "prior_games": 0,
+      "goal_probability": 0.0786,
+      "odds_name": "Vincent Trocheck",
+      "rank": 8,
+      "is_hot": false,
+      "tims_group": "2",
+      "tims_rank": 5
+    },
+    {
+      "player_id": 8476479,
+      "name": "Phillip Danault",
+      "position": "C",
+      "team": "MTL",
+      "opponent": "UTA",
+      "is_home": false,
+      "game_id": "0c0256e4976c6cc2f31e529e734f2831",
+      "matchup": "MTL @ UTA",
+      "season_goals": 3,
+      "last5_goals": 0,
+      "games_played": 27,
+      "prior_games": 0,
+      "goal_probability": 0.0363,
+      "odds_name": "Phillip Danault",
+      "rank": 20,
+      "is_hot": false,
+      "tims_group": "3",
+      "tims_rank": 6
+    },
+    {
+      "player_id": 8477346,
+      "name": "MacKenzie Weegar",
+      "position": "D",
+      "team": "UTA",
+      "opponent": "MTL",
+      "is_home": true,
+      "game_id": "0c0256e4976c6cc2f31e529e734f2831",
+      "matchup": "UTA vs MTL",
+      "season_goals": 2,
+      "last5_goals": 0,
+      "games_played": 28,
+      "prior_games": 0,
+      "goal_probability": 0.0359,
+      "odds_name": "MacKenzie Weegar",
+      "rank": 21,
+      "is_hot": false,
+      "tims_group": "3",
+      "tims_rank": 7
+    }
+  ],
+  "tims_mode": true,
+  "tims_source": "timnhlassist.com",
+  "tims_group_rankings": {
+    "1": [
+      {
+        "rank_in_group": 1,
+        "player_id": 8481540,
+        "name": "Cole Caufield",
+        "team": "MTL",
+        "goal_probability": 0.1118,
+        "matchup": "MTL @ UTA"
+      },
+      {
+        "rank_in_group": 2,
+        "player_id": 8482699,
+        "name": "Dylan Guenther",
+        "team": "UTA",
+        "goal_probability": 0.0942,
+        "matchup": "UTA vs MTL"
+      },
+      {
+        "rank_in_group": 3,
+        "player_id": 8480018,
+        "name": "Nick Suzuki",
+        "team": "MTL",
+        "goal_probability": 0.0855,
+        "matchup": "MTL @ UTA"
+      }
+    ],
+    "2": [
+      {
+        "rank_in_group": 1,
+        "player_id": 8479343,
+        "name": "Clayton Keller",
+        "team": "UTA",
+        "goal_probability": 0.0915,
+        "matchup": "UTA vs MTL"
+      },
+      {
+        "rank_in_group": 2,
+        "player_id": 8476389,
+        "name": "Vincent Trocheck",
+        "team": "UTA",
+        "goal_probability": 0.0786,
+        "matchup": "UTA vs MTL"
+      }
+    ],
+    "3": [
+      {
+        "rank_in_group": 1,
+        "player_id": 8476479,
+        "name": "Phillip Danault",
+        "team": "MTL",
+        "goal_probability": 0.0363,
+        "matchup": "MTL @ UTA"
+      },
+      {
+        "rank_in_group": 2,
+        "player_id": 8477346,
+        "name": "MacKenzie Weegar",
+        "team": "UTA",
+        "goal_probability": 0.0359,
+        "matchup": "UTA vs MTL"
+      }
+    ]
+  },
+  "model_params": {
+    "source": "The Odds API",
+    "market": "player_goal_scorer_anytime",
+    "regions": "us,us2",
+    "bookmakers_used": 3,
+    "credits_per_event": 2,
+    "credits_remaining": 498,
+    "credits_used": 2
+  },
+  "generated_at": "2026-11-30T23:49:00.675656"
+}
