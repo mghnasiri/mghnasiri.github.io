@@ -1,0 +1,2268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T2.1 — What a probability is: experiments, sample spaces, counting</title>
+<meta name="description" content="Where do probability numbers come from? Count equal chances, count the long run, or judge. A long-run machine, streaks with no memory, sample spaces, and counting without listing.">
+<style>
+:root{color-scheme: light;
+  --milk:#F2EDF9; --paper:#FFFFFF; --wash:#F7F3FC;
+  --ink:#2A1C19; --ink-2:#5B4B66; --ink-3:#85799A; --line:#D9CFEA; --line-2:#E8E1F3;
+  --deep:#4B2D86; --deep-2:#6243A0;
+  --tag:#EE7F1B; --tag-soft:#FFE3CC; --tag-ink:#A04A00;
+  --ruler:#2F55D4; --ruler-soft:#DEE5FB; --ruler-ink:#1F3BA3;
+  --sun:#F7B32B; --sun-soft:#FDEFD2;
+  --mint:#6E9F2E; --berry:#D93A62; --taro:#8E6CC9; --taro-soft:#E7DEF5; --sugar:#B07A4A;
+  --ok:#4E8A1E; --ok-soft:#E3F1D0; --ok-ink:#365F14; --no:#D3375E; --no-soft:#FBE0E7; --no-ink:#A1203F;
+  --font-display:"Times New Roman",Times,"Liberation Serif",serif;
+  --font-body:"Times New Roman",Times,"Liberation Serif",serif;
+  --font-hand:var(--font-body);
+  --r:18px; --bw:2px; --shc:transparent; --dot:transparent;
+  --bg:var(--milk); --fg:var(--ink); --fg2:var(--ink-2); --stripe:transparent; --focus:var(--deep); --now:var(--deep);}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%; margin:0}
+body{display:flex; flex-direction:column; overflow:hidden; background:var(--milk); color:var(--ink); font-family:var(--font-body); font-size:17px; font-size-adjust:.48; line-height:1.55; -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums}
+button{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--focus); outline-offset:3px}
+.visually-hidden{position:absolute!important; width:1px; height:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap}
+@media (prefers-reduced-motion: reduce){
+*,*::before,*::after{animation:none!important; transition:none!important}
+}
+.bar{flex:none; position:relative; z-index:5; display:flex; align-items:center; gap:16px; height:54px; padding:0 24px; background:var(--milk); border-bottom:1px solid var(--line)}
+.ep{font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--deep)}
+.bar .t{font-size:15px; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.chapnm{display:inline-flex; align-items:center; gap:8px; font-size:14px; font-weight:700; color:var(--ink); white-space:nowrap}
+.chapnm::before{content:""; width:10px; height:10px; border-radius:50%; background:var(--now); flex:none; transition:background .3s}
+.prog{flex:1; min-width:70px; max-width:300px; height:6px; margin-left:auto; border-radius:999px; background:var(--line); overflow:hidden}
+.prog i{display:block; height:100%; width:0; background:var(--deep); border-radius:999px; transition:width .35s}
+.xp{font-weight:700; font-size:15px; color:var(--deep); white-space:nowrap}
+.xp.pulse{animation:pulse .6s}
+@keyframes pulse{40%{transform:scale(1.3)}}
+@media (max-width:820px){
+.bar .t{display:none}
+}
+@media (max-width:480px){
+.chapnm{display:none}
+.bar{padding:0 14px}
+}
+.ctrl{flex:none; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; height:64px; padding:0 24px; background:var(--milk); border-top:1px solid var(--line)}
+.dots{display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:center}
+.dots button{width:11px; height:11px; padding:0; border-radius:50%; border:2px solid var(--ink-3); background:transparent; cursor:pointer; transition:width .2s, height .2s, background .2s, border-color .2s}
+.dots button.seen{background:var(--ink-3)}
+.dots button.on{width:17px; height:17px; background:var(--ink); border-color:var(--ink)}
+.dots button:hover{border-color:var(--deep)}
+.pos{display:none; font-weight:700}
+@media (max-width:760px){
+.dots{display:none}
+.pos{display:block}
+.ctrl{padding:0 14px}
+}
+.btn{font-weight:700; font-size:16px; color:var(--ink); background:var(--paper); border:2px solid var(--ink); border-radius:999px; padding:8px 18px; cursor:pointer; transition:background .15s, border-color .15s, color .15s, transform .08s; line-height:1.2}
+.btn:hover{border-color:var(--deep); background:var(--wash)}
+.btn:active{transform:translateY(1px)}
+.btn.sun{background:var(--deep); border-color:var(--deep); color:#fff}
+.btn.sun:hover{background:var(--deep-2); border-color:var(--deep-2)}
+.btn.big{font-size:18px; padding:12px 26px}
+.btn.sm{font-size:15px; padding:6px 14px}
+.btn[aria-pressed="true"]{background:var(--deep); border-color:var(--deep); color:#fff}
+.btn:disabled{opacity:.45; cursor:default; transform:none}
+.btn.right{background:var(--ok-soft); border-color:var(--ok); color:var(--ok-ink); opacity:1}
+.btn.wrong{background:var(--no-soft); border-color:var(--no); color:var(--no-ink); opacity:1}
+.row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+#deck{flex:1; min-height:0; position:relative}
+.scene{position:absolute; inset:0; overflow-y:auto; display:none; padding:clamp(20px,3vw,46px) clamp(16px,3.4vw,52px); color:var(--fg); background-color:var(--bg); background-image:linear-gradient(var(--stripe),var(--stripe)); background-size:100% 6px; background-repeat:no-repeat}
+.scene.on{display:flex}
+.scene-in{margin:auto; width:100%; max-width:1240px; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(22px,3.6vw,60px); align-items:center}
+.scene-in.wide{grid-template-columns:minmax(0,1fr); gap:16px}
+.scene-in.picwide{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+@media (max-width:900px){
+.scene-in.picwide{grid-template-columns:minmax(0,1fr)}
+.scene-in{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:1600px) and (min-height:960px){
+.scene-in{zoom:1.32}
+}
+@media (max-height:760px) and (min-width:901px){
+.scene{padding-top:16px; padding-bottom:14px}
+.txt{gap:10px}
+.pic{gap:12px}
+.recap{gap:10px}
+.rc{padding:9px 12px}
+.rc span{font-size:13.5px}
+.scene-in.wide{gap:12px}
+.nextline{font-size:15.5px}
+}
+.scene.on .scene-in{animation:enter .4s cubic-bezier(.2,.7,.3,1)}
+@keyframes enter{from{opacity:.3; transform:translateY(10px)} to{opacity:1; transform:none}}
+.th-plum{--stripe:transparent; --chip:var(--deep)}
+.th-sun{--stripe:var(--sun); --chip:var(--sun)}
+.th-lilac{--stripe:var(--taro); --chip:var(--taro)}
+.th-sky{--stripe:var(--sugar); --chip:var(--sugar)}
+.th-mint{--stripe:var(--mint); --chip:var(--mint)}
+.th-pink{--stripe:var(--berry); --chip:var(--berry)}
+.th-night,.th-indigo{--chip:var(--deep); --bg:var(--deep); --fg:#fff; --fg2:rgba(255,255,255,.86); --stripe:transparent; --focus:var(--sun)}
+.th-trap{--chip:var(--berry); --bg:var(--ink); --fg:#fff; --fg2:rgba(255,255,255,.84); --stripe:transparent; --focus:var(--sun)}
+.txt{display:flex; flex-direction:column; align-items:flex-start; gap:14px; min-width:0}
+.kick{display:inline-flex; align-items:center; gap:10px; font-weight:600; font-size:15px; color:var(--fg2)}
+.kick b{display:grid; place-items:center; min-width:28px; height:28px; padding:0 8px; border-radius:999px; background:var(--paper); color:var(--ink); box-shadow:inset 0 0 0 2.5px var(--stripe); font-family:var(--font-display); font-weight:800; font-size:14px; line-height:1}
+.th-plum .kick b{box-shadow:inset 0 0 0 2px var(--line)}
+.th-night .kick b,.th-indigo .kick b,.th-trap .kick b{box-shadow:none}
+h1,h2,h3{font-family:var(--font-display); font-weight:700; margin:0; letter-spacing:-.01em; text-wrap:balance}
+h1{font-size:clamp(46px,6.2vw,88px); line-height:.94}
+h2{font-size:clamp(30px,3.5vw,50px); line-height:1.02}
+.sub{margin:0; font-size:clamp(17px,1.45vw,20px); line-height:1.5; color:var(--fg2); max-width:38ch}
+.take{display:block; border-left:4px solid var(--stripe); padding:2px 0 2px 14px; font-weight:700; font-size:16.5px; line-height:1.45; color:var(--fg); max-width:44ch}
+.th-plum .take,.th-night .take,.th-indigo .take,.th-trap .take{border-left-color:var(--sun)}
+.take svg{display:none}
+.fr{font-size:14px; color:var(--fg2)}
+.meta{display:flex; flex-wrap:wrap; gap:4px 22px}
+.pill{font-size:14px; color:var(--fg2)}
+.pic{min-width:0; display:flex; flex-direction:column; gap:16px}
+.card{background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:var(--r); padding:16px 18px}
+.th-night .card,.th-indigo .card,.th-trap .card{border-color:transparent}
+.hint{font-size:14.5px; color:var(--ink-2)}
+.lina{display:flex; gap:12px; align-items:flex-start; max-width:44ch}
+.lina .av{flex:none; width:50px; height:50px}
+.lina .av svg{width:100%; height:100%; display:block}
+.bubble{color:var(--fg); font-size:16.5px; line-height:1.45}
+.bubble b{display:block; font-family:var(--font-display); font-weight:800; font-size:14.5px; line-height:1.3; color:var(--deep)}
+.th-night .bubble b,.th-indigo .bubble b,.th-trap .bubble b{color:var(--sun)}
+.card .bubble b{color:var(--deep)}
+.stand{width:100%; height:auto; max-height:calc(100dvh - 215px); display:block}
+.stand .cupbob{animation:bob 3s ease-in-out infinite; transform-box:fill-box; transform-origin:center bottom}
+.stand .cupbob:nth-of-type(2n){animation-delay:-1.4s}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+.nb{position:relative; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:16px; padding:28px 12px 12px 46px; overflow-x:auto}
+.nb::before{content:""; position:absolute; left:36px; top:0; bottom:0; width:2px; background:#F49BB3}
+.nb::after{content:""; position:absolute; left:22px; right:22px; top:9px; height:10px; background:radial-gradient(circle, var(--milk) 3px, var(--line) 3.6px, transparent 4.3px) 0 0/30px 10px repeat-x}
+.nb table{border-collapse:collapse; width:100%; font-family:var(--font-body); font-size:clamp(17px,1.45vw,21px); line-height:1; font-variant-numeric:tabular-nums}
+.nb th{font-weight:700; text-align:left; font-size:.76em; color:var(--ink-2); padding:4px 10px 6px; border-bottom:2px solid #C5D0F0; white-space:nowrap}
+.nb td{padding:2px 10px; height:41px; border-bottom:1px solid #DCE3F7; white-space:nowrap; font-weight:600; transition:background .2s}
+.nb .cc{width:42px; padding:2px 4px}
+.nb td.cc svg{display:block; margin:auto}
+.nb tr.gone{display:none}
+#nb2{padding-top:24px}
+#nb2 td{height:36px}
+.nb tr.new td{animation:write .8s ease-out}
+@keyframes write{from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0 0 0 0)}}
+.nb .hl{background:var(--sun-soft)}
+.nb th.hl{background:var(--sun); color:var(--ink)}
+.nb .hl2{background:var(--sun); box-shadow:inset 0 0 0 2px var(--ink)}
+.counter{font-size:16px; color:var(--fg)}
+.counter b{font-family:var(--font-display); font-size:24px}
+.words{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; width:100%; max-width:440px}
+.word{display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; color:var(--ink); background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:8px 12px; cursor:pointer; text-align:left; transition:background .15s, border-color .15s}
+.word:hover{border-color:var(--deep); background:var(--wash)}
+.word[aria-pressed="true"]{background:var(--deep); border-color:var(--deep); color:#fff}
+.word .wi{width:28px; height:28px; flex:none; display:grid; place-items:center}
+.word .wi svg{width:100%; height:100%}
+.defcard{font-size:16px; max-width:44ch; padding:12px 16px}
+.compact .qrow{grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:12px; row-gap:4px; padding:8px 0}
+.compact .qrow:first-child{padding-top:0}
+.compact .qf{grid-column:1/-1; min-height:0}
+.compact .qf:empty{display:none}
+.compact .qq{font-size:15.5px; line-height:1.35}
+.qrow{display:grid; gap:8px; padding:10px 0; border-top:1px solid var(--line-2)}
+.qrow:first-child{border-top:0; padding-top:0}
+.qq{font-weight:700}
+.qo{display:flex; flex-wrap:wrap; gap:8px}
+.qf{font-size:15px; color:var(--ink-2); min-height:1.4em}
+.mi svg{width:100%; height:auto; display:block}
+.duo{display:grid; grid-template-columns:1fr 1fr; gap:12px; width:100%; max-width:500px}
+.mas{display:flex; gap:10px; align-items:center; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:16px; padding:10px; transition:transform .25s, opacity .25s}
+.mas .mi{flex:none; width:66px}
+.mas b{display:block; font-family:var(--font-display); font-size:20px; line-height:1}
+.mas .role{display:block; font-size:14px; line-height:1.3; margin-top:3px; color:var(--ink-2)}
+.mas.dim{opacity:.4}
+.mas.act{transform:translateY(-5px)}
+@media (max-width:520px){
+.duo{grid-template-columns:1fr}
+}
+.machine{background:var(--ink); color:#fff; border-radius:24px; padding:18px; display:grid; gap:16px; --focus:var(--sun)}
+.mtabs{display:flex; flex-wrap:wrap; gap:8px}
+.mtabs .btn{border-color:rgba(255,255,255,.55); background:transparent; color:#fff}
+.mtabs .btn:hover{border-color:#fff; background:rgba(255,255,255,.08)}
+.mtabs .btn[aria-pressed="true"]{background:var(--sun); color:var(--ink); border-color:var(--sun)}
+.slots{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.3fr); align-items:center; gap:10px}
+.slot{background:var(--paper); color:var(--ink); border:2px solid var(--paper); border-radius:14px; min-height:80px; display:grid; place-items:center; align-content:center; text-align:center; font-family:var(--font-display); font-weight:700; font-size:clamp(22px,2.2vw,30px); line-height:1.05; padding:8px}
+.slot.out{background:var(--taro-soft); border-color:var(--taro-soft)}
+.slot.out.good{background:var(--ok-soft); border-color:#9BC255}
+.slot.out.bad{background:var(--no-soft); border-color:#F07C98; animation:shake .45s}
+.slot small{display:block; font-family:var(--font-body); font-size:12.5px; font-weight:700; margin-top:5px; color:var(--no-ink)}
+.op{font-family:var(--font-display); font-weight:800; font-size:40px; color:var(--sun)}
+@media (max-width:520px){
+.slot{font-size:18px; padding:6px 3px; min-height:64px}
+.op{font-size:28px}
+.slots{gap:6px}
+}
+.mfoot{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.lamps{display:flex; gap:8px; align-items:center; font-size:13px; color:rgba(255,255,255,.78)}
+.lamp{width:24px; height:24px; border-radius:50%; background:#5B4B66; border:2px solid rgba(255,255,255,.8)}
+.lamp.good{background:#9BC255; box-shadow:0 0 16px #9BC255}
+.lamp.bad{background:#F07C98; box-shadow:0 0 16px #F07C98}
+@keyframes shake{20%{transform:translateX(-6px) rotate(-2deg)}40%{transform:translateX(6px) rotate(2deg)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.speech{display:flex; gap:14px; align-items:center; min-height:104px; font-size:16.5px; line-height:1.4}
+.speech .mi{flex:none; width:100px}
+.speech b{display:block; font-family:var(--font-display); font-size:19px}
+.sortgrid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+@media (max-width:1150px){
+.sortgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.scard{background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:10px 11px; display:flex; flex-direction:column; gap:6px}
+.scard .nm{font-weight:700; font-size:15px; line-height:1.2}
+.scard .ex{font-family:var(--font-display); font-weight:700; font-size:24px; line-height:1; color:var(--ink-2)}
+.scard .bb{display:flex; gap:6px; margin-top:auto}
+.scard .bb button{flex:1; font-weight:700; font-size:14px; border:2px solid var(--ink); border-radius:10px; padding:6px 4px; cursor:pointer; color:var(--ink); transition:background .15s}
+.scard .bb .bt{background:var(--tag-soft)}
+.scard .bb .br{background:var(--ruler-soft)}
+.scard .bb .bt:hover{background:var(--tag)}
+.scard .bb .br:hover{background:var(--ruler); color:#fff}
+.scard.ok{border-color:var(--ok); box-shadow:inset 0 0 0 1px var(--ok)}
+.scard.bad{border-color:var(--no); box-shadow:inset 0 0 0 1px var(--no)}
+.scard .why{font-size:13.5px; line-height:1.35}
+.scard .why b{display:block; font-size:14px}
+.scard.ok .why b{color:var(--ok-ink)}
+.scard.bad .why b{color:var(--no-ink)}
+.bins{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.bin{border:2px dashed var(--ink-3); border-radius:18px; padding:10px 12px; min-height:104px; color:var(--ink)}
+.bin.tag{background:var(--tag-soft); border-color:#E9A86A}
+.bin.ruler{background:var(--ruler-soft); border-color:#8EA3E6}
+.bh{display:flex; align-items:center; gap:8px; font-weight:700; font-size:15.5px}
+.mi.s{width:50px; flex:none}
+.bin .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.bin .chips span{font-size:13.5px; font-weight:700; padding:3px 11px; border-radius:999px; animation:drop .35s}
+.bin.tag .chips span{background:var(--tag); color:var(--ink)}
+.bin.ruler .chips span{background:var(--ruler); color:#fff}
+@keyframes drop{from{transform:translateY(-16px) scale(.8); opacity:.3}}
+.score{font-family:var(--font-display); font-weight:800; font-size:26px}
+.lane{display:grid; gap:6px}
+.lh{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:17px}
+.fampill{font-size:13px; font-weight:700; padding:2px 10px; border-radius:999px}
+.fampill.ruler{background:var(--ruler); color:#fff}
+.fampill.tag{background:var(--tag); color:var(--ink)}
+.lane svg{width:100%; height:auto; max-height:100px; display:block}
+.lane svg text{font-family:var(--font-body); font-size:14px; fill:var(--ink-2); font-weight:700}
+.lread{font-family:var(--font-display); font-weight:800; font-size:30px; line-height:1.1}
+.lread small{font-family:var(--font-body); font-weight:400; font-size:14.5px; color:var(--ink-2); margin-left:10px}
+#hopper{transition:transform .32s ease-in-out}
+.hopin.hop{animation:hop .38s ease-out}
+@keyframes hop{45%{transform:translateY(-34px)}}
+input[type=range]{width:100%; accent-color:var(--ruler); height:30px; cursor:pointer; margin:0}
+.stairs{width:100%; height:auto; max-height:38vh; display:block}
+.stairs .stp{cursor:pointer}
+.stairs .stp:focus{outline:none}
+.stairs .stp:focus-visible rect{stroke:var(--deep); stroke-width:5}
+.stairs .snm{font-family:var(--font-display); font-weight:800; font-size:21px}
+.stairs .spw{font-family:var(--font-display); font-weight:800; font-size:23px; fill:var(--ink)}
+.stairs .bl{font-family:var(--font-body); font-weight:700; font-size:15px}
+#hop2{transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.pch{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.pch b{font-family:var(--font-display); font-size:26px; line-height:1}
+.pws{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
+.pw{display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center; font-size:13px; font-weight:600; color:var(--ink-3); line-height:1.2}
+.pwc{width:38px; height:38px; border-radius:50%; display:grid; place-items:center; border:2px solid var(--line); font-family:var(--font-display); font-weight:800; font-size:24px; background:var(--wash); color:var(--ink-3)}
+.pwc svg{width:20px; height:20px}
+.pw.on{color:var(--ink)}
+.pw.on .pwc{border-color:var(--ink); color:var(--ink)}
+.pw.on.tag .pwc{background:var(--tag)}
+.pw.on.ruler .pwc{background:var(--ruler); color:#fff}
+.pex{display:grid; gap:2px; margin-top:10px; font-size:16px}
+.pex i{font-family:var(--font-display); font-style:normal; font-weight:700; font-size:22px}
+.pex .nope{color:var(--no-ink)}
+.pex s{text-decoration-thickness:2px}
+.pcols{font-size:14px; color:var(--ink-2); margin-left:auto}
+.thermo svg{width:100%; height:auto; display:block; max-height:48vh}
+.thermo .tn{font-family:var(--font-display); font-weight:800; font-size:19px; fill:var(--ink)}
+.thermo .tv{font-family:var(--font-display); font-weight:700; font-size:24px; fill:var(--ink)}
+.thermo .zl{font-weight:700; font-size:14px; fill:var(--no-ink); font-family:var(--font-body)}
+.ratio{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
+.ratio .big{font-family:var(--font-display); font-weight:800; font-size:clamp(42px,4.6vw,62px); line-height:1}
+.ratio .lab{font-size:15px; color:var(--ink-2)}
+.tsay{font-size:16px; min-height:3em; margin:0}
+.seg{display:inline-flex; border:2px solid var(--ink); border-radius:12px; overflow:hidden; background:var(--paper)}
+.seg button{font-weight:700; font-size:16px; border:0; background:var(--paper); color:var(--ink); padding:8px 16px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:background .15s}
+.seg button:hover{background:var(--wash)}
+.seg button + button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--deep); color:#fff}
+.seg button svg{width:22px; height:22px}
+.pfwrap{display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:14px; align-items:center}
+@media (max-width:620px){
+.pfwrap{grid-template-columns:1fr}
+}
+.pf svg{width:100%; height:auto; display:block}
+.pf svg text{font-family:var(--font-body); font-size:15px; fill:var(--ink-2); font-weight:600}
+.pf svg .ann{fill:var(--ink); font-weight:700; font-size:16px}
+.pf svg .ttl{fill:var(--ink); font-family:var(--font-display); font-weight:800; font-size:20px}
+.pfcap{font-size:16px; margin:0; min-height:2.9em}
+.drawline{stroke-dasharray:1400; stroke-dashoffset:1400; animation:draw 1.2s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.growbar{transform-box:fill-box; transform-origin:left center; animation:grow .6s ease-out}
+@keyframes grow{from{transform:scaleX(0)}}
+.popin{transform-box:fill-box; transform-origin:center; animation:popin .35s ease-out}
+@keyframes popin{from{transform:scale(0)}}
+.jarwrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.95fr); gap:16px; align-items:center}
+@media (max-width:620px){
+.jarwrap{grid-template-columns:1fr}
+}
+.jarwrap svg{width:100%; height:auto; display:block}
+#jarsvg{max-height:30vh}
+#spoonsvg{max-height:18vh}
+.jl{text-align:center; font-weight:700; font-size:14.5px; margin-top:4px}
+.jread{text-align:center; font-size:16px}
+.jread .big{display:block; font-family:var(--font-display); font-weight:800; font-size:clamp(36px,3.8vw,50px); line-height:1.05}
+.frostq{font-family:var(--font-display); font-weight:800; font-size:48px; fill:var(--ink)}
+.frost{transition:opacity .6s}
+.strip svg{width:100%; height:auto; max-height:17vh; display:block}
+.strip text{font-size:13px; fill:var(--ink-2); font-weight:600; font-family:var(--font-body)}
+.strip .ann{fill:var(--ink); font-weight:700}
+.pairs{display:grid; gap:10px; max-width:48ch}
+.pairc{display:flex; gap:12px; align-items:center; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:10px 14px; font-size:15.5px; line-height:1.4}
+.pairc svg{flex:none; width:44px; height:44px}
+.sym{font-family:"Times New Roman",Georgia,serif; font-style:italic; font-size:1.12em; white-space:nowrap}
+.sg2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media (max-width:560px){
+.sg2{grid-template-columns:1fr}
+}
+.sgc{border-radius:16px; padding:10px 14px; border:1px solid var(--line); color:var(--ink); background:var(--paper)}
+.sgc.guess{background:var(--taro-soft); border-color:var(--taro-soft)}
+.sgc h3{font-size:22px; margin:0 0 4px; display:flex; align-items:center; gap:10px}
+.sgc p{margin:0; font-size:15px; line-height:1.4}
+.sgc svg{width:36px; height:36px; display:block; flex:none}
+.hazard{position:absolute; left:0; right:0; top:0; height:12px; background:repeating-linear-gradient(-45deg,var(--berry) 0 16px,var(--ink) 16px 32px)}
+.trapcups{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px}
+.tc{display:flex; flex-direction:column; align-items:center; gap:6px}
+.code{font-family:var(--font-display); font-weight:800; font-size:24px; width:48px; height:48px; display:grid; place-items:center; border-radius:12px; border:2px solid var(--ink); background:var(--paper); transition:background .2s}
+.code.here{background:var(--sun)}
+.tc small{font-size:12.5px; font-weight:600; color:var(--ink-2); text-align:center; line-height:1.2}
+.tout{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.to{border:1px solid var(--line); border-radius:14px; padding:10px 12px}
+.to .k{font-size:14px; font-weight:600; color:var(--ink-2)}
+.to .v{font-family:var(--font-display); font-weight:800; font-size:40px; line-height:1.05}
+.to.bad{background:var(--no-soft); border-color:var(--no-soft)}
+.to.bad .v{color:var(--no-ink)}
+.to.good{background:var(--ok-soft); border-color:var(--ok-soft)}
+.to.good .v{color:var(--ok-ink)}
+.tmsg{font-size:16px; min-height:3em; margin:0}
+.jersey{display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; font-family:var(--font-display); font-weight:800; font-size:32px; border-top:1px solid var(--line-2); padding-top:12px}
+.jersey svg{width:70px; height:70px}
+.jersey .x{color:var(--no)}
+.fact{font-size:14px; color:var(--fg2); max-width:46ch; margin:0}
+.map{width:100%; max-width:880px; height:auto; display:block; margin:0 auto}
+.map .ph{font-family:var(--font-display); font-weight:700; font-size:17px; fill:rgba(255,255,255,.8)}
+.map .st{cursor:pointer}
+.map .st:focus{outline:none}
+.map .st:focus-visible .cap,.map .st.on .cap{stroke:var(--sun); stroke-width:6}
+.map .code{font-family:var(--font-display); font-weight:800; font-size:19px; fill:#fff}
+.map .snm{font-family:var(--font-body); font-size:13.5px; fill:rgba(255,255,255,.84); font-weight:400}
+.map .here{font-family:var(--font-body); font-weight:700; font-size:14px; fill:var(--ink)}
+.legend{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.legend .tapnote{font-style:normal; color:var(--fg2); font-size:15px}
+.legend > span{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:15px; padding:5px 13px; border-radius:999px; background:var(--paper); color:var(--ink)}
+.mapwrap{overflow-x:auto}
+@media (max-width:700px){
+.map{min-width:700px}
+}
+.legend i{width:28px; height:7px; border-radius:4px; display:inline-block; flex:none}
+.stcard{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr); gap:12px; align-items:start; padding:10px 16px; width:100%; max-width:1000px; margin:0 auto}
+.stcard h3{font-size:21px}
+.stcard p{margin:4px 0 0; font-size:15px; line-height:1.4}
+@media (max-width:620px){
+.stcard{grid-template-columns:1fr}
+}
+.rl{border-radius:12px; padding:9px 12px; font-size:15px; line-height:1.35}
+.rl.tag{background:var(--tag-soft)}
+.rl.ruler{background:var(--ruler-soft)}
+.rl b{display:block}
+.tiles{display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px}
+.tile{text-align:left; color:var(--ink); border:0; border-radius:18px; padding:14px; cursor:pointer; display:flex; flex-direction:column; gap:4px; min-height:136px; transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile .ln{font-size:13px; font-weight:700; opacity:.8}
+.tile .tn{font-family:var(--font-display); font-weight:800; font-size:23px; line-height:1.05}
+.tile .td{font-size:14px; line-height:1.3}
+.tile .ts{font-size:22px; letter-spacing:3px; margin-top:auto; color:var(--ink)}
+.tile .ts .off{opacity:.28}
+.qpanel{width:100%; max-width:780px; margin:0 auto}
+.qhead{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; font-weight:600}
+.qhead .lvl{font-family:var(--font-display); font-weight:800; font-size:20px}
+.qbar{height:8px; border-radius:999px; background:var(--line-2); overflow:hidden; margin:10px 0 16px}
+.qbar i{display:block; height:100%; background:var(--mint); width:0; border-radius:999px; transition:width .3s}
+.qtext{font-family:var(--font-display); font-weight:700; font-size:clamp(25px,2.7vw,36px); line-height:1.15; margin:4px 0 18px}
+.opts{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px}
+.opt{font-weight:700; font-size:18px; color:var(--ink); background:var(--paper); border:2px solid var(--ink); border-radius:12px; padding:14px; cursor:pointer; transition:background .15s, border-color .15s, transform .08s}
+.opt:hover{background:var(--wash); border-color:var(--deep)}
+.opt:active{transform:translateY(1px)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-soft); border-color:var(--ok); color:var(--ok-ink)}
+.opt.wrong{background:var(--no-soft); border-color:var(--no); color:var(--no-ink)}
+.fb{margin-top:14px; font-size:16.5px; min-height:2.8em}
+.fb b{font-family:var(--font-display); font-size:19px}
+.qnav{display:flex; justify-content:space-between; gap:10px; margin-top:12px; flex-wrap:wrap}
+.streak{display:inline-flex; align-items:center; gap:6px; padding:3px 12px; border-radius:999px; background:var(--sun-soft); font-size:14.5px}
+.streak svg{width:16px; height:16px}
+.donebox{text-align:center; display:grid; gap:10px; justify-items:center}
+.bigstars{font-size:58px; letter-spacing:8px; color:#E39A0E; line-height:1}
+.bigstars .off{color:var(--line)}
+.det{display:grid; gap:10px}
+.det .qrow2{display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:space-between; padding:7px 12px; border:1px solid var(--line); border-radius:12px}
+.det .qrow2.dim{opacity:.4}
+.det input[type=text]{font:inherit; font-size:16px; padding:8px 12px; border:2px solid var(--ink); border-radius:12px; width:min(100%,360px)}
+.det .res{padding:12px 14px; border-radius:14px; border:1px solid var(--line); font-size:16.5px; display:flex; gap:12px; align-items:center}
+.det .res.tag{background:var(--tag-soft); border-color:var(--tag-soft)}
+.det .res.ruler{background:var(--ruler-soft); border-color:var(--ruler-soft)}
+.det .res .mi{width:70px; flex:none}
+.recap{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
+.recap .rc.trap{grid-column:auto}
+@media (max-width:980px){
+.recap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+.recap .rc.trap{grid-column:auto}
+.recap{grid-template-columns:1fr}
+}
+.rc{background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:16px; padding:12px 14px; display:flex; gap:12px; align-items:flex-start}
+.rc .ri{flex:none; width:44px; height:44px; display:grid; place-items:center}
+.rc .ri svg{width:100%; height:100%}
+.rc b{display:block; font-family:var(--font-display); font-size:18px; line-height:1.15; margin-bottom:3px}
+.rc span{font-size:14px; line-height:1.4}
+.rc.trap{background:var(--ink); color:#fff; border-color:var(--ink)}
+.rc.next{background:var(--sun-soft); border-color:var(--sun)}
+details.src{background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:16px; padding:12px 16px}
+details.src summary{cursor:pointer; font-weight:700}
+details.src p,details.src ol{font-size:14.5px; line-height:1.5}
+details.src ol{padding-left:1.3em; margin:8px 0 0}
+details.src li{margin-bottom:6px}
+details.src a{color:var(--ruler-ink)}
+.scene.playing .txt .sub, .scene.playing .txt .kick{display:none}
+.zoomcard svg{width:100%; height:auto; max-height:46vh; display:block; margin-top:12px}
+.zcap{margin:10px 0 0; font-size:16px; line-height:1.45; min-height:2.9em}
+.popq{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media (max-width:620px){
+.popq{grid-template-columns:1fr}
+}
+.pq{background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:10px}
+.pq.ok{border-color:var(--ok); box-shadow:inset 0 0 0 1px var(--ok)}
+.pq.bad{border-color:var(--no); box-shadow:inset 0 0 0 1px var(--no)}
+.pqh{display:flex; gap:10px; align-items:flex-start}
+.pqi{flex:none; width:40px; height:40px}
+.pqi svg{width:100%; height:100%}
+.pqh b{font-size:15.5px; line-height:1.3}
+.pqo{display:grid; gap:6px}
+.pqo .btn{text-align:left; padding:6px 12px; font-size:14.5px; border-radius:12px; border-width:1.5px}
+.pqa{display:grid; gap:6px; font-size:14.5px; line-height:1.35}
+.pqans{justify-self:start; font-weight:700; padding:4px 10px; border-radius:10px; background:var(--ok-soft); color:var(--ok-ink)}
+.whynot{display:flex; flex-wrap:wrap; gap:8px; max-width:48ch}
+.whynot span{display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:600; padding:4px 12px 4px 6px; border-radius:999px; background:var(--paper); color:var(--ink); border:1px solid var(--line)}
+.whynot svg{width:22px; height:22px; flex:none}
+.soupcard{display:grid; gap:12px}
+.soupcard svg{width:100%; height:auto; max-height:40vh; display:block}
+#steam{transition:opacity .8s}
+.souprs{border-radius:14px; border:1px solid var(--line); padding:10px 14px; font-size:15.5px; line-height:1.4; background:var(--wash); min-height:4.6em}
+.souprs b{display:block; font-family:var(--font-display); font-size:19px}
+.souprs.good{background:var(--ok-soft); border-color:var(--ok-soft)}
+.souprs.bad{background:var(--no-soft); border-color:var(--no-soft)}
+.souprs.census{background:var(--sun-soft); border-color:var(--sun-soft)}
+.mnemo{font-family:var(--font-display); font-weight:800; font-size:clamp(22px,2.1vw,29px); line-height:1.25; display:grid; gap:2px; padding:10px 18px}
+.mnemo b{color:var(--berry); font-size:1.2em}
+.pscard{display:grid; gap:14px}
+.psgrid{display:grid; grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr); gap:8px; align-items:center}
+.pbox,.sbox{border:1px solid var(--line); border-radius:16px; padding:12px; display:grid; gap:6px; min-height:220px; align-content:start}
+.pbox{background:#EFE9F8; border-color:#E2D8F2}
+.sbox{background:#FDF3DC; border-color:#F6E2B4}
+.nm2{display:inline-flex; align-items:center; gap:8px; font-family:var(--font-display); font-weight:800; font-size:21px}
+.nm2 svg{width:34px; height:34px}
+.who{font-size:15px; line-height:1.3}
+.who span{display:block; font-size:12.5px; font-weight:700; color:var(--ink-2)}
+.what{font-size:14px; color:var(--ink-2); font-weight:600}
+.val{font-family:var(--font-display); font-weight:800; font-size:clamp(26px,2.5vw,36px); line-height:1.05; display:flex; align-items:center; gap:8px}
+.val svg{width:26px; height:26px; flex:none}
+.val.bump{animation:bump .45s}
+@keyframes bump{40%{transform:scale(1.15)}}
+.note{font-size:13px; color:var(--ink-2)}
+.psarrow{display:grid; justify-items:center; gap:4px; font-size:12.5px; font-weight:700; text-align:center}
+.psarrow svg{width:56px}
+.pshist{font-size:14px; display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.pshist span{padding:2px 8px; border-radius:8px; background:#FDF3DC; border:1px solid #F6E2B4; font-weight:600}
+@media (max-width:620px){
+.psgrid{grid-template-columns:1fr}
+.psarrow svg{transform:rotate(90deg)}
+}
+.symcard{display:grid; gap:10px}
+.symgrid{display:grid; gap:6px}
+.symhead,.symrow{display:grid; grid-template-columns:minmax(78px,.8fr) 1fr 1fr; gap:8px; align-items:center}
+.sgh{display:grid; text-align:center; font-size:13px; color:var(--ink-2)}
+.sgh b{font-family:var(--font-display); font-size:18px; color:var(--ink)}
+.symrow{background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:12px; padding:3px 5px; cursor:pointer; text-align:left; transition:border-color .15s, background .15s}
+.symrow:hover{border-color:var(--deep)}
+.symrow[aria-pressed="true"]{background:var(--sun-soft); border-color:var(--berry); box-shadow:inset 0 0 0 1px var(--berry)}
+.sl{font-weight:700; font-size:16px; padding-left:6px}
+.sc{display:grid; justify-items:center; border-radius:10px; padding:2px 4px}
+.sc.par{background:#EFE9F8}
+.sc.st{background:#FDF3DC}
+.sc .sym{font-size:28px; line-height:1.05}
+.sc small{font-size:12.5px; color:var(--ink-2)}
+.symex{font-size:15px; line-height:1.5; background:var(--wash); border-radius:12px; padding:8px 12px; border:1px solid var(--line); min-height:4.6em}
+#salt{transition:opacity .9s}
+#confetti{position:fixed; inset:0; pointer-events:none; z-index:50}
+.guesscard{display:grid; gap:10px; align-content:start}
+.ghead{display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap}
+.gtag{font-family:var(--font-display); font-weight:800; font-size:15px; color:var(--deep)}
+.gnote{font-size:13px; color:var(--ink-2)}
+.gq{margin:0; font-family:var(--font-display); font-weight:800; font-size:clamp(19px,1.7vw,24px); line-height:1.22; color:var(--fg)}
+.gopts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.gopt{font:inherit; font-weight:700; font-size:16.5px; text-align:left; padding:9px 16px; border:2px solid var(--ink); border-radius:12px; background:var(--paper); color:var(--ink); cursor:pointer; transition:background .15s, border-color .15s}
+.gopt:hover{background:var(--wash); border-color:var(--deep)}
+.gopt[aria-pressed="true"]{background:var(--deep); border-color:var(--deep); color:#fff}
+.gsaved{margin:0; font-size:14px; color:var(--ink-2)}
+.gtab{border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:15.5px}
+.gtab th,.gtab td{padding:4px 10px; border-bottom:1px solid var(--line-2); text-align:center}
+.gtab th{font-size:13px; color:var(--ink-2)}
+.gtab th:first-child,.gtab td:first-child{text-align:left}
+.gtab tr.avg td{border-top:2px solid var(--ink); border-bottom:0; font-weight:800; background:var(--sun-soft)}
+.gback{border-left:3px solid var(--sun); padding:4px 0 4px 12px; font-size:14.5px; line-height:1.45; max-width:52ch}
+.guessbar{background:var(--paper); color:var(--ink); border:1px solid var(--line); border-left:4px solid var(--sun); border-radius:12px; padding:9px 14px; font-size:14.5px; line-height:1.45}
+.guessbar:empty,.gback:empty{display:none}
+.thread{font-size:13.5px; line-height:1.4; padding:2px 0 2px 12px; border-left:2px solid currentColor; color:var(--fg2); max-width:52ch}
+.doors3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+.door{display:grid; gap:10px; align-content:start}
+.door h4{margin:0; font-family:var(--font-display); font-weight:800; font-size:18px; color:var(--fg)}
+.inv .picks{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px}
+.inv .ph{margin:0 0 6px; font-weight:700; font-size:14px; color:var(--ink-2)}
+.inv .plist{display:grid; gap:5px}
+.inv .pk{font:inherit; font-size:14.5px; font-weight:600; text-align:left; padding:4px 11px; border:1.5px solid var(--ink); border-radius:10px; background:var(--paper); color:var(--ink); cursor:pointer}
+.inv .pk:hover{background:var(--wash); border-color:var(--deep)}
+.inv .pk[aria-pressed="true"]{background:var(--deep); border-color:var(--deep); color:#fff; font-weight:700}
+.inv .qtext{font-size:clamp(19px,1.8vw,25px)}
+.th-night .btn.sun,.th-indigo .btn.sun,.th-trap .btn.sun{background:var(--sun); border-color:var(--sun); color:var(--ink)}
+.th-night .card .btn.sun,.th-indigo .card .btn.sun,.th-trap .card .btn.sun{background:var(--deep); border-color:var(--deep); color:#fff}
+@media (max-width:760px){
+.doors3,.inv .picks{grid-template-columns:1fr}
+.gopts{grid-template-columns:1fr}
+}
+@media (max-height:760px) and (min-width:901px){
+.gtab th,.gtab td{padding:3px 9px}
+.gopt{padding:7px 12px; font-size:15px}
+.inv .pk{padding:3px 10px; font-size:13.5px}
+.inv .plist{gap:3px}
+.inv .qtext{font-size:18px}
+.thread{font-size:12.5px; padding:2px 0 2px 10px}
+.gback{font-size:13.5px; padding:4px 0 4px 10px}
+.guessbar{padding:5px 12px; font-size:13px; line-height:1.3}
+.recap{gap:8px}
+}
+/* ---------- this page ---------- */
+.th-peach{--stripe:#4E9C91; --chip:#4E9C91}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--font-body);font-size:13px;fill:var(--ink-2);font-weight:600}
+.chart .val{fill:var(--ink);font-weight:700;font-size:13px}
+.chart .ttl{fill:var(--ink);font-family:var(--font-display);font-weight:800;font-size:16px}
+.chart .grid{stroke:#E6DFF1;stroke-width:1.2}
+.chart .axis{stroke:var(--ink);stroke-width:2}
+.chart rect.hb{transition:y .5s ease, height .5s ease, x .5s ease, width .5s ease, opacity .3s}
+.chart rect.gb{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,.8,.3,1)}
+.chart text.val{transition:opacity .3s}
+.chart .dot{fill:#2F55D4;opacity:.55}
+.hero2{display:grid;gap:14px}
+.hrow{display:grid;grid-template-columns:76px minmax(0,1fr) 40px minmax(0,1.25fr);gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 14px;color:var(--ink)}
+.hrow .raw{font-family:var(--font-hand);font-weight:700;font-size:22px;line-height:1.15;color:var(--ink-2)}
+.hrow .arr{font-family:var(--font-display);font-weight:800;font-size:30px;text-align:center}
+.cupfield{width:100%;height:auto;display:block}
+.cupfield .cg{transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+.cupfield .rl2{transition:opacity .5s .5s;font-family:var(--font-body);font-weight:700;font-size:15px;fill:var(--ink)}
+.ftab{border-collapse:collapse;font-size:16px;width:100%}
+.ftab th,.ftab td{padding:6px 10px;border-bottom:2px solid #EEE8F6;text-align:left}
+.ftab th{font-size:13px;color:var(--ink-2)}
+.ftab td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.ftab tr.sel td{background:var(--sun-soft)}
+.ftab tr.tot td{border-top:2px solid var(--ink);font-weight:700}
+.ftab tbody tr{cursor:pointer}
+.ftab .sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink);margin-right:8px;vertical-align:-1px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center}
+@media (max-width:620px){
+.two{grid-template-columns:1fr}
+}
+.formula{font-size:17px;font-weight:600;padding:8px 12px;border-radius:12px;background:#F7F3FC;border:1px dashed #C8BDDA;min-height:2.6em}
+.formula .big{font-family:var(--font-display);font-weight:800;font-size:22px}
+.minihead{font-weight:700;font-size:15px;margin:0 0 4px}
+.smallnote{font-size:13.5px;color:var(--ink-2);margin:0}
+.ctrlrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bigread{font-family:var(--font-display);font-weight:800;font-size:clamp(22px,2.2vw,30px);line-height:1.1}
+.bigread small{display:block;font-family:var(--font-body);font-weight:500;font-size:14px;color:var(--ink-2)}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chips2 span{font-size:13.5px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--ruler-soft)}
+.rules{display:flex;flex-wrap:wrap;gap:8px}
+.rules span{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--ok-soft);border:1px solid var(--ok)}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:620px){
+.thumbs{grid-template-columns:1fr}
+}
+.thumb{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;text-align:left;display:grid;gap:6px}
+.thumb b{font-size:15px}
+.thumb.ok{border-color:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.thumb.bad{border-color:var(--no);border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}
+.fb2{font-size:15.5px;line-height:1.4;min-height:2.8em;margin:0}
+.examples{display:grid;gap:6px}
+.examples div{font-size:14.5px;padding:6px 10px;border-radius:10px;border:1px solid #E6DFF1;color:var(--ink-2);transition:all .25s}
+.examples div.on{border-color:var(--ink);background:var(--sun-soft);color:var(--ink);font-weight:600}
+.shape-lab{font-family:var(--font-display);font-weight:800;font-size:26px}
+.stemwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px;align-items:start}
+@media (max-width:620px){
+.stemwrap{grid-template-columns:1fr}
+}
+.billchips{display:flex;flex-wrap:wrap;gap:6px}
+.billchips span{font-family:var(--font-hand);font-weight:700;font-size:22px;padding:0 8px;border-radius:8px;background:#FDF3DC;border:1.5px solid var(--ink);transition:opacity .4s}
+.billchips span.used{opacity:.25}
+.stem{font-family:var(--font-hand);font-weight:700;font-size:30px;line-height:1.25;transition:transform .7s}
+.stem.rot{display:flex;align-items:flex-end;gap:8px;font-size:23px;line-height:1}
+.stem.rot .srow{display:flex;flex-direction:column-reverse;align-items:center;width:36px}
+.stem.rot .sk{text-align:center;padding-top:4px}
+.stem.rot .sb{border-left:0;border-top:2px solid var(--ink);width:100%;height:0}
+.stem.rot .lv{display:flex;flex-direction:column-reverse;align-items:center;padding-bottom:3px}
+.stem.rot .lv span{margin:0;line-height:.98}
+.stem .srow{display:grid;grid-template-columns:34px 14px 1fr;align-items:center}
+.stem .sk{text-align:right;color:var(--ruler-ink)}
+.stem .sb{border-left:2px solid var(--ink);height:1.2em}
+.stem .lv span{display:inline-block;margin-right:8px;animation:popl .35s ease-out both}
+@keyframes popl{from{transform:scale(0)}}
+.flow{display:grid;gap:10px}
+.flow .node{border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;transition:all .3s;opacity:.45}
+.flow .node.on{opacity:1}
+.flow .node.tag.on{background:var(--tag-soft)}
+.flow .node.ruler.on{background:var(--ruler-soft)}
+.flow .lvl2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flow .lvl3{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
+.flow .node b{display:block;font-family:var(--font-display);font-size:17px}
+.flow .node small{font-weight:500;font-size:13px}
+.varbtns{display:flex;flex-wrap:wrap;gap:8px}
+.lab-ta{width:100%;min-height:70px;font:inherit;font-size:14px;padding:8px 10px;border:2px solid var(--ink);border-radius:12px;resize:vertical}
+.cups2{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+.cupfield .rl2{font-size:17px}
+#flowchart{max-height:27vh}
+@media (max-width:620px){
+.cups2{grid-template-columns:1fr}
+}
+#barflav{max-height:33vh}
+#barsize{max-height:16vh}
+@media (max-height:760px) and (min-width:901px){
+.ftab th,.ftab td{padding:3px 9px}
+.ftab{font-size:15px}
+.formula{padding:5px 12px;min-height:0;font-size:16px}
+.formula .big{font-size:19px}
+.compact .qrow{padding:5px 0}
+.flow{gap:7px}
+.flow .node{padding:5px 10px;font-size:14px}
+.flow .node b{font-size:15.5px}
+.flow .node small{font-size:12px}
+.lab-ta{min-height:46px}
+}
+.qtext .xtab{font-family:var(--font-body);font-size:14px;line-height:1.25}
+.qtext .xtab th{font-size:12.5px}
+.hero2 .hrow{grid-template-columns:100px minmax(0,1fr) 34px minmax(0,1.2fr)}
+.hrow .mi2{display:flex;align-items:center}
+.hrow .mi2 svg{width:50px;height:auto}
+.hrow .mi2 svg + svg{margin-left:-6px}
+.xgrid{width:100%;height:auto;display:block;max-height:50vh}
+.xgrid .cg{transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+.xgrid .lab{font-family:var(--font-body);font-weight:700;font-size:15px;fill:var(--ink)}
+.xgrid .cnt{font-family:var(--font-display);font-weight:800;font-size:24px;fill:var(--ink);transition:opacity .4s .7s}
+.xgrid .cell{transition:opacity .6s}
+.xtab{border-collapse:collapse;width:100%;font-size:15.5px;font-variant-numeric:tabular-nums}
+.xtab th,.xtab td{padding:6px 8px;text-align:right;border-bottom:2px solid #EEE8F6}
+.xtab th{font-size:13px;color:var(--ink-2);font-weight:700;vertical-align:bottom}
+.xtab th:first-child,.xtab td:first-child{text-align:left}
+.xtab td.c{cursor:pointer;font-weight:700}
+.xtab td.c:hover{box-shadow:inset 0 0 0 2px var(--ink-3)}
+.xtab td.m,.xtab tr.tot td{color:var(--ink-2);background:#F7F3FC}
+.xtab tr.tot td{border-top:2px solid var(--ink);border-bottom:0}
+.xtab td.hl{background:var(--sun-soft)}
+.xtab td.sel{background:var(--sun);box-shadow:inset 0 0 0 2.5px var(--ink)}
+.xtab td.whole{background:var(--taro-soft);color:var(--ink);font-weight:800}
+.xtab.mini{font-size:14px}
+.xtab.mini th,.xtab.mini td{padding:3px 7px}
+.xtab tr.todo td{color:#B4A9C6}
+.xtab tr.cur td{background:var(--sun-soft);color:var(--ink);font-weight:700}
+.xtab .sw{display:inline-block;width:11px;height:11px;border-radius:3px;border:1.5px solid var(--ink);margin-right:6px;vertical-align:-1px}
+.xread{margin:10px 0 0;font-size:16px;line-height:1.4;min-height:2.9em}
+.xread .big{font-family:var(--font-display);font-weight:800;font-size:20px;line-height:1.2}
+.xread small{display:block;color:var(--ink-2);font-size:14px;margin-top:3px}
+.pctwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;margin-top:10px}
+.realcase{background:#fff;color:var(--ink);border:1.5px dashed var(--ink-3);border-radius:14px;padding:9px 13px;font-size:14.5px;line-height:1.42}
+.realcase.dark{background:rgba(255,255,255,.06);color:var(--fg2);border-color:rgba(255,255,255,.45)}
+.realcase.dark b{color:var(--sun)}
+.placewrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:14px;align-items:center}
+.dragsvg{touch-action:none;max-height:44vh}
+.dragsvg .dd{cursor:grab}
+.dragsvg .dd:active{cursor:grabbing}
+.dragsvg .dd:focus{outline:none}
+.dragsvg .dd .ring{fill:transparent;stroke:transparent}
+.dragsvg .dd:focus-visible .ring{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 3}
+.chart .tl{stroke:var(--berry);stroke-width:3.5;stroke-linecap:round;transition:all .25s}
+.chart .lnk{stroke:var(--ink-3);stroke-width:1.6;stroke-dasharray:4 4}
+#cloudchart circle{transition:cx .45s ease, cy .45s ease}
+#cloudchart{max-height:33vh}
+#formchart{max-height:38vh}
+#tipchart{max-height:25vh}
+#simchart{max-height:30vh}
+#mixchart{max-height:29vh}
+#placechart{max-height:46vh}
+#pairchart{max-height:27vh}
+#pbars{max-height:34vh}
+#trapchart{max-height:34vh}
+.trapwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:center;margin-top:6px}
+.cause{opacity:.08;transition:opacity .6s}
+.cause.on{opacity:1}
+.cause svg{width:100%;height:auto;display:block}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.legend2 i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid var(--ink);margin-right:5px;vertical-align:-1px}
+.pflow3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pflow3 .col{display:grid;gap:6px;align-content:start}
+.scatlab{touch-action:manipulation;cursor:crosshair}
+@media (max-width:620px){
+.pctwrap,.placewrap,.trapwrap{grid-template-columns:1fr}
+.pflow3{grid-template-columns:1fr}
+.xtab{font-size:13.5px}
+.xtab th,.xtab td{padding:4px 4px}
+.xtab th .sw{display:none}
+}
+.xscroll{overflow-x:auto;max-width:100%}
+.qtext:has(.xtab){font-size:clamp(18px,1.9vw,24px)}
+@media (max-width:620px){
+#dpre{display:grid;grid-template-columns:1fr 1fr}
+#dpre button+button{border-left:0}
+#dpre button:nth-child(2n){border-left:2px solid var(--ink)}
+#dpre button:nth-child(n+3){border-top:2px solid var(--ink)}
+#dpre button{justify-content:center}
+}
+@media (min-width:1600px) and (min-height:960px){
+#tipchart{max-height:20vh}
+.labbox #labchart{max-height:30vh !important}
+}
+@media (max-height:760px) and (min-width:901px){
+.xtab th,.xtab td{padding:4px 7px}
+.xtab{font-size:14.5px}
+.xread{font-size:15px;margin-top:6px}
+.xread .big{font-size:18px}
+.realcase{font-size:13.5px;padding:7px 11px}
+.compact .qrow{padding:5px 0}
+.compact .qq{font-size:14.5px}
+.flow .node{padding:5px 10px;font-size:14px}
+.flow .node b{font-size:15.5px}
+.flow .node small{font-size:12px}
+}
+.gopt .gshape{display:block;width:100%;height:38px;margin-bottom:4px}
+.pcard{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;gap:6px;align-content:start}
+.pcard .ph2{display:flex;align-items:center;gap:8px;font-weight:800;font-family:var(--font-display);font-size:17px;line-height:1.1}
+.pcard .ph2 svg{width:32px;height:auto;flex:none}
+.pcard .ph2 small{display:block;font-family:var(--font-body);font-weight:500;font-size:12.5px;color:var(--ink-2)}
+.pcard .raw2{font-family:var(--font-hand);font-size:20px;font-weight:700;color:var(--ink-2);line-height:1.1;min-height:2.2em}
+.pcard .pnote{font-size:13.5px;line-height:1.35;min-height:2.7em;margin:0}
+.pcard .chart{width:100%;height:auto;max-height:21vh}
+.pcard .btn{justify-self:start}
+.ibox svg{width:100%;height:auto;max-height:34vh;touch-action:none;display:block}
+.ibox .dd{cursor:grab}
+.ibox .dd .ring{fill:transparent}
+.ibox .dd:focus{outline:none}
+.ibox .dd:focus-visible .ring{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 3}
+.ibox .hint{font-size:13.5px;color:var(--ink-2);margin:2px 0 0}
+@media (max-height:760px) and (min-width:901px){
+.pcard{padding:8px 10px;gap:4px}
+.pcard .raw2{font-size:18px}
+.pcard .pnote{font-size:13px}
+.ibox svg{max-height:27vh}
+}
+@media (min-width:1600px) and (min-height:960px){
+.ibox svg{max-height:21vh}
+}
+.gback.wait{display:none}
+.gopts.one{grid-template-columns:1fr}
+.nameit{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:start}
+.nameit .col{display:grid;gap:7px}
+.nact{font:inherit;font-size:14px;line-height:1.3;text-align:left;padding:7px 11px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
+.nact[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.nact.done{background:#E3F1D0;border-color:#4E8A1E;cursor:default}
+.nact.done b{display:block;font-family:var(--font-display);font-size:15px}
+.nact.done i{font-style:normal;font-size:12.5px;color:var(--ink-2)}
+.nname{font:inherit;font-weight:700;font-size:15px;text-align:left;padding:8px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.nname:disabled{opacity:.35;box-shadow:none;cursor:default}
+.nname.nope{animation:nope .4s}
+@keyframes nope{0%,100%{transform:none} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){
+.nname.nope{animation:none;background:#FBE0E7}
+}
+@media (max-width:760px){
+.nameit{grid-template-columns:1fr}
+}
+@media (max-height:760px) and (min-width:901px){
+.nact{padding:5px 10px;font-size:13.5px}
+.nname{padding:6px 11px;font-size:14px}
+.nameit .col{gap:5px}
+}
+.gback.wait{display:none}
+.scene.playing .txt h2{display:none}
+#ichart{max-height:38vh}
+@media (max-height:760px) and (min-width:901px){
+#ichart{max-height:31vh}
+.inv #ichart{max-height:36vh}
+}
+@media (min-width:1600px) and (min-height:960px){
+#ichart{max-height:28vh}
+}
+.flyer{background:var(--sun);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 16px;transform:rotate(-2deg);display:grid;gap:2px;justify-items:center;text-align:center;margin:2px 8px 6px}
+.flyer small{font-size:13px;font-weight:700;color:var(--ink-2)}
+.flyer b{font-family:var(--font-display);font-weight:800;font-size:clamp(26px,2.6vw,36px);line-height:1.05}
+.flyer span{font-family:var(--font-hand);font-size:21px;line-height:1.1}
+.lineup{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;min-height:34px}
+.lchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;font-size:15px}
+.lchip i{font-style:normal;font-size:11.5px;color:var(--ink-2);font-weight:600}
+.lchip.mid{background:var(--berry);color:#fff}
+.lchip.mid i{color:rgba(255,255,255,.88)}
+.sizebtns,.yearbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
+.yearbtns{margin:0 0 4px}
+.sizeb{display:grid;gap:3px;justify-items:center;padding:5px 10px;border:1px solid #E6DFF1;border-radius:14px}
+.sizeb b{font-size:14px}
+.sizeb span{display:flex;align-items:center;gap:8px}
+.sizeb em{font-style:normal;font-family:var(--font-display);font-weight:800;font-size:20px;min-width:3.4ch;text-align:center;font-variant-numeric:tabular-nums}
+.sizeb .btn.sm{padding:2px 12px;font-size:19px;line-height:1.1}
+.repgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rcard{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;gap:8px;align-content:start}
+.rcard p{margin:0;font-weight:700;font-size:15px;line-height:1.3}
+.rcard .rb{display:flex;flex-wrap:wrap;gap:6px}
+.rcard .rb .btn.sm{padding:5px 10px;font-size:14px}
+.rcard .rwhy{font-weight:400;font-size:13.5px;color:var(--ink-2)}
+.rcard .rwhy:empty{display:none}
+.rcard.ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.rcard.bad{border-color:var(--no);box-shadow:inset 0 0 0 1px var(--no)}
+.hidden2{display:none}
+.nact .sym2{font-family:var(--font-body);font-weight:700;color:#365F14}
+.labform{display:grid;gap:6px}
+.labform label{font-weight:600;font-size:14px}
+.labform input{font:inherit;font-size:16px;padding:7px 12px;border:2px solid var(--ink);border-radius:12px;min-width:0;flex:1;color:var(--ink);background:#fff}
+.labform input:focus-visible{outline:3px solid var(--ruler);outline-offset:2px}
+#sw1,#sw2,#sw4,#skewsw,#modechart,#wchart,#realchart,#pinchart{max-height:40vh}
+#geochart{max-height:34vh}
+#sw3{max-height:26vh}
+.legend2 .lk{display:inline-block;width:22px;height:4px;border:0;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend2 .lk.dash{background:repeating-linear-gradient(90deg,#D93A62 0 6px,transparent 6px 10px)}
+@media (max-width:900px){
+.repgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+.repgrid{grid-template-columns:1fr}
+.labform .row{flex-wrap:wrap !important}
+}
+@media (max-height:760px) and (min-width:901px){
+.flyer{padding:8px 14px}
+.flyer b{font-size:28px}
+#sw1,#sw2,#sw4,#skewsw,#modechart,#wchart,#realchart,#pinchart{max-height:36vh}
+#geochart{max-height:29vh}
+#sw3{max-height:22vh}
+.rcard{padding:8px 10px;gap:6px}
+.rcard p{font-size:14px}
+.rcard .rwhy{font-size:12.5px}
+.lchip{padding:3px 9px;font-size:14px}
+}
+@media (min-width:1600px) and (min-height:960px){
+#sw1,#sw2,#sw4,#skewsw,#modechart,#wchart,#realchart,#pinchart{max-height:32vh}
+}
+.pcard .dq{margin:0;font-weight:700;font-size:14.5px;line-height:1.3}
+.pcard .rb{display:flex;flex-wrap:wrap;gap:6px}
+.pcard .rb .btn.sm{padding:5px 13px;font-size:14px}
+.qtext svg.qs{display:block;width:100%;max-width:560px;height:auto;max-height:34vh;margin:8px auto 0}
+.qtext svg.qs text{font-family:var(--font-body);font-size:13px;font-weight:700;fill:var(--ink)}
+.steps3 button{font-size:15px;padding:8px 13px}
+.take.late{visibility:hidden}
+.dragsvg + .row, .dragsvg + .xread{margin-top:8px}
+.dragsvg{-webkit-user-select:none;user-select:none}
+#c4read{font-size:19px}
+@media (max-width:560px){
+.steps3{display:grid}
+.steps3 button + button{border-left:0;border-top:2px solid var(--ink)}
+}
+.ticket{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:2px 6px 6px;position:relative}
+.ticket::before, .ticket::after{content:"";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.ticket::before{left:-10px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-10px;clip-path:inset(0 50% 0 0)}
+.ticket .tk-ic{grid-row:span 2;width:58px}
+.ticket b{font-family:var(--font-display);font-weight:800;font-size:clamp(24px,2.4vw,32px);line-height:1.05}
+.ticket span{font-family:var(--font-hand);font-size:22px;line-height:1.05}
+.rngrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.rngrow label{font-weight:700;font-size:15px}
+.rngrow output{font-family:var(--font-display);font-weight:800;font-size:20px;min-width:5.2ch;text-align:right;font-variant-numeric:tabular-nums}
+.alarms{display:flex;flex-wrap:wrap;gap:8px}
+.alarm{display:inline-flex;white-space:nowrap;align-items:center;gap:8px;padding:5px 12px 5px 8px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:14.5px}
+.alarm i{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);background:#E6DFF1;flex:none}
+.alarm.on{background:#FBE0E7}
+.alarm.on i{background:var(--berry);box-shadow:0 0 0 4px rgba(217,58,98,.25)}
+.alarm em{font-style:normal;font-weight:600;color:var(--ink-2);font-size:13px}
+.goalrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.goal{font-weight:700;font-size:15px;padding:5px 12px;border-radius:12px;background:#EFE9F8;border:1px dashed #C8BDDA;color:var(--ink)}
+.goal.done{background:#E3F1D0;border-color:var(--mint)}
+.why2{font-size:14.5px;line-height:1.45;margin:0;padding:8px 12px;border-radius:12px;background:#FDF3DC;border:1px solid #F6E2B4}
+.dragsvg{touch-action:none}
+.kq{max-height:46vh}
+.kq.sm{max-height:40vh}
+.labbox #labchart{max-height:36vh}
+#ichart{max-height:36vh}
+@media (max-width:560px){
+.rngrow{grid-template-columns:minmax(0,1fr) auto}
+.rngrow label{grid-column:1 / -1}
+.alarms{width:100%}
+}
+@media (max-height:760px) and (min-width:901px){
+.kq{max-height:41vh}
+.kq.sm{max-height:34vh}
+.ticket{padding:7px 12px}
+.ticket b{font-size:26px}
+.ticket span{font-size:20px}
+.alarm{font-size:13.5px;padding:3px 10px 3px 7px}
+#ichart{max-height:28vh}
+.labbox #labchart{max-height:30vh}
+.why2{font-size:13.5px;padding:6px 10px}
+.qtext svg.qs{max-height:27vh}
+}
+@media (min-width:1600px) and (min-height:960px){
+.kq{max-height:38vh}
+.kq.sm{max-height:32vh}
+.labbox #labchart{max-height:26vh !important}
+#ichart{max-height:26vh}
+}
+.clouds3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:2px 0 8px}
+.clouds3 figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 4px 2px}
+.clouds3 figcaption{font-family:var(--font-display);font-weight:800;font-size:17px;text-align:center;color:var(--ink)}
+.clouds3 svg{display:block;width:100%;height:auto}
+.kq{display:block;width:100%;height:auto}
+.chk{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--ruler)}
+.kbdhint{font-size:12.5px;color:var(--ink-2)}
+.mvg{transition:transform .65s cubic-bezier(.3,.7,.3,1)}
+.mvc{transition:cx .55s ease, cy .55s ease}
+@media (prefers-reduced-motion:reduce){
+.mvg, .mvc{transition:none}
+}
+.quizcard{padding:10px 14px}
+.quizcard.plain{padding:0;margin-top:8px}
+.quizcard .qrow{padding:0;border:0}
+.quizcard .qq{font-size:16px;line-height:1.35}
+#doors .pcard .chart{max-height:15vh}
+.fcast{width:100%;height:auto;display:block;max-height:25vh}
+.lrm{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:4px}
+.coinbig{width:92px;height:92px;display:block}
+.cflip{transform-box:fill-box;transform-origin:center}
+.cflip.go{animation:cflip .35s ease-out}
+@keyframes cflip{0%{transform:scaleX(1)}50%{transform:scaleX(.08)}100%{transform:scaleX(1)}}
+.hstrip{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px;min-height:22px}
+.hstrip span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;border:1px solid var(--ink);color:var(--ink)}
+.hstrip .h{background:var(--sun)}
+.hstrip .t{background:#fff}
+.devrow{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;margin:10px 0 2px}
+.devpic{width:104px;height:104px;display:block}
+.coins100{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;margin-bottom:10px}
+.coins100 span{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;border:1px solid var(--ink);background:#fff;color:var(--ink)}
+.coins100 span.h{background:var(--sun)}
+.coins100 span.run{outline:3px solid var(--deep);outline-offset:1px}
+.sspace{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
+.stile{display:grid;justify-items:center;gap:4px;padding:8px 6px;border:1px solid var(--line);border-radius:12px;background:#fff;transition:background .2s,border-color .2s,box-shadow .2s}
+.stile svg{height:34px;width:auto;display:block}
+.stile span{font-weight:700;font-size:14px}
+.stile.in{background:var(--sun-soft);border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
+.tnode{cursor:pointer}
+.tnode:focus{outline:none}
+.tnode:focus-visible circle,.tnode:focus-visible rect{stroke:var(--deep);stroke-width:3.5}
+.pcell{transition:transform .7s cubic-bezier(.3,.7,.3,1),opacity .7s}
+.pvals{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:13.5px}
+.pvals span{display:inline-flex;align-items:center;gap:5px}
+.pvals i{width:10px;height:10px;border-radius:3px;border:1px solid var(--ink);display:inline-block}
+.repgrid.two2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.paintrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.spinpaint{width:100%;max-width:240px;height:auto;display:block;justify-self:center}
+.spinpaint .sl{cursor:pointer}
+.spinpaint .sl:focus{outline:none}
+.spinpaint .sl:focus-visible{stroke:var(--deep);stroke-width:5}
+.brushes{display:grid;gap:6px}
+.brush{font:inherit;font-weight:700;font-size:14.5px;display:flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
+.brush:hover{border-color:var(--deep);background:var(--wash)}
+.brush i{width:16px;height:16px;border-radius:4px;border:1px solid var(--ink);flex:none}
+.brush[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}
+.labgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+#lspin .spinpaint{max-width:190px}
+#k1{max-height:38vh}
+#k3{max-height:33vh}
+#k4{max-height:44vh}
+#k5{max-height:26vh}
+#k7{max-height:32vh}
+#k9,#k10{max-height:46vh}
+#k13{max-height:44vh}
+#k14{max-height:38vh}
+.inv .spinpaint{max-width:220px}
+@media (max-height:760px) and (min-width:901px){
+#k3{max-height:25vh}
+#k4{max-height:40vh}
+#k5{max-height:22vh}
+#k9,#k10{max-height:42vh}
+#k13{max-height:40vh}
+#k14{max-height:33vh}
+.coinbig{width:76px;height:76px}
+.lrm{grid-template-columns:76px minmax(0,1fr)}
+.devpic{width:84px;height:84px}
+.devrow{grid-template-columns:84px minmax(0,1fr);margin:6px 0 0}
+.inv .spinpaint{max-width:180px}
+#lspin .spinpaint{max-width:160px}
+.fcast{max-height:21vh}
+}
+@media (max-width:620px){
+.lrm{grid-template-columns:72px minmax(0,1fr)}
+.coinbig{width:72px;height:72px}
+.coins100{grid-template-columns:repeat(10,minmax(0,1fr))}
+.devrow{grid-template-columns:76px minmax(0,1fr)}
+.devpic{width:76px;height:76px}
+.repgrid.two2,.paintrow,.labgrid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="ep">T2.1</span>
+  <span class="t">What a probability is</span>
+  <span class="chapnm" id="chapnm">Start</span>
+  <div class="prog" aria-hidden="true"><i id="progfill"></i></div>
+  <span class="xp" id="xp" title="Stars earned on this page">★ 0</span>
+</header>
+
+<main id="deck">
+<!-- 0 GUESS FIRST -->
+<section class="scene th-plum" id="s0" data-chap="Start" aria-label="What does 30% chance of rain mean?">
+  <div class="scene-in">
+    <div class="txt">
+      <div class="kick"><b>T2.1</b>Playlist 2A, episode 1</div>
+      <h1 style="font-size:clamp(38px,4.6vw,64px)">What does “30% chance of rain” mean?</h1>
+      <p class="sub">Theme 1 described what already happened at Lina’s stand. Theme 2 asks what could happen tomorrow. Guess first: you will see your answer again later.</p>
+      <div class="lina" data-say="The app says 30% chance of rain tomorrow. Do I bring the big umbrella for the stand or not? First I need to know what the 30% is about."></div>
+      <div class="row"><button class="btn sun big" type="button" data-go="next">Find out</button></div>
+      <div class="meta"><span class="pill">Builds on: T1.2</span><span class="pill">Leads to: T2.2, T3.1, T3.3</span></div>
+    </div>
+    <div class="pic"><div class="card guesscard" id="guess"></div></div>
+  </div>
+</section>
+
+<!-- 1 LAST TIME -->
+<section class="scene th-sun" id="s1" data-chap="Three sources" aria-label="A share of the past">
+  <div class="scene-in">
+    <div class="txt">
+      <div class="kick"><b>0</b>Last time: relative frequency</div>
+      <h2>A share of the past</h2>
+      <p class="sub">In T1.2, Lina sold 40 cups on a Saturday (invented). 14 were mango: a relative frequency of 14 ÷ 40 = 0.35.</p>
+      <div class="lina" data-say="So is the next customer 35% likely to order mango? That share is about cups I already sold. The next customer hasn’t ordered yet."></div>
+      <div class="take">A relative frequency describes the past. A probability is about something that hasn’t happened yet. Today: how we get from one to the other, and two other ways to get a probability.</div>
+      <div class="thread"><b>Brought back:</b> relative frequency, from the frequency table of T1.2.</div>
+    </div>
+    <div class="pic">
+      <div class="card">
+        <svg class="chart" id="k1" viewBox="0 0 600 300" role="img" aria-label="Forty cups sold on Saturday, coloured by flavor, and one cup still to come"></svg>
+        <div class="quizcard plain" id="k1q"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 THREE DOORS -->
+<section class="scene th-sun" id="s2" data-chap="Three sources" aria-label="Three ways to get a probability">
+  <div class="scene-in wide">
+    <div class="txt">
+      <div class="kick"><b>1</b>Three doors</div>
+      <h2>Where does the number come from?</h2>
+      <p class="sub" style="max-width:66ch">Three probabilities from everyday life. For each one, pick how the number was made.</p>
+    </div>
+    <div class="doors3" id="doors"></div>
+    <div class="row" style="justify-content:space-between">
+      <div class="score" id="doorscore" aria-live="polite">0 of 3</div>
+      <div class="take">Three sources of a probability: count equal chances, count what happened many times before, or judge it from what you know.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 THE LONG-RUN MACHINE -->
+<section class="scene th-lilac" id="s3" data-chap="The long run" aria-label="The long-run machine">
+  <div class="scene-in picwide">
+    <div class="txt">
+      <div class="kick"><b>2</b>The long-run machine</div>
+      <h2>Flip it again and again</h2>
+      <p class="sub">The machine flips a fair coin and keeps a running share of heads. Flip one at a time first, then ten, then a hundred.</p>
+      <div class="lina" data-say="Watch the line, not the coin. Early on it jumps all over the place. Later, every new flip moves it less."></div>
+      <div class="take late" id="k3take">After a few flips the share swings wildly. After many flips it settles near one value: that value is what the probability of heads means.</div>
+      <div class="thread"><b>Instrument: the long-run machine.</b> New today; it returns in T3.1 and T3.2.</div>
+    </div>
+    <div class="pic">
+      <div class="card">
+        <div class="lrm">
+          <svg class="coinbig" id="k3coin" viewBox="0 0 120 120" aria-hidden="true"></svg>
+          <div class="lrmread">
+            <div class="bigread" id="k3read" aria-live="polite">No flips yet</div>
+            <div class="hstrip" id="k3strip" aria-hidden="true"></div>
+          </div>
+        </div>
+        <svg class="chart" id="k3" viewBox="0 0 640 250" role="img" aria-label="Running share of heads against the number of flips"></svg>
+        <div class="ctrlrow">
+          <div class="row" style="gap:8px"><button class="btn sun" type="button" id="k3f1">Flip 1</button><button class="btn" type="button" id="k3f10">Flip 10</button><button class="btn" type="button" id="k3f100">Flip 100</button></div>
+          <button class="btn sm" type="button" id="k3reset">Start over</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 THIRTY MACHINES -->
+<section class="scene th-lilac" id="s4" data-chap="The long run" aria-label="Thirty machines at once">
+  <div class="scene-in picwide">
+    <div class="txt">
+      <div class="kick"><b>2</b>The long-run machine</div>
+      <h2>Thirty machines at once</h2>
+      <p class="sub">Thirty machines, each with its own fair coin. Each line is one machine’s running share of heads.</p>
+      <div class="card quizcard" id="k4q"></div>
+      <div class="take late" id="k4take">Luck is loud in small numbers. A share between 40% and 60%: 66% of the time after 10 flips, 96% after 100, over 99.99% after 1,000.</div>
+    </div>
+    <div class="pic">
+      <div class="card">
+        <svg class="chart" id="k4" viewBox="0 0 640 300" role="img" aria-label="Thirty running shares of heads, on a scale where each step is ten times more flips"></svg>
+        <div class="ctrlrow">
+          <div class="seg" id="k4seg" role="group" aria-label="How many flips"><button type="button" data-n="10" aria-pressed="false">10 flips</button><button type="button" data-n="100" aria-pressed="false">100 flips</button><button type="button" data-n="1000" aria-pressed="false">1,000 flips</button></div>
+          <span class="bigread" id="k4read" aria-live="polite" style="font-size:20px"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 OTHER DEVICES -->
+<section class="scene th-lilac" id="s5" data-chap="The long run" aria-label="Count the slices or run the machine">
+  <div class="scene-in picwide">
+    <div class="txt">
+      <div class="kick"><b>2</b>The long-run machine</div>
+      <h2>Count the slices, or run the machine</h2>
+      <p class="sub">Put other things into the machine. When every outcome is equally likely, you can count. When they aren’t, only the long run can tell you.</p>
+      <div class="lina" data-say="My spinner has 8 equal slices and 2 are mango, so I can count: 2 out of 8. But nobody can count the sides of a lopsided disc."></div>
+      <div class="take">Equal chances: count, then divide. Unequal chances you can’t see: run it many times and read where the share settles.</div>
+    </div>
+    <div class="pic">
+      <div class="card">
+        <div class="seg" id="k5seg" role="group" aria-label="What goes in the machine"><button type="button" data-d="coin" aria-pressed="true">Coin</button><button type="button" data-d="die" aria-pressed="false">Die</button><button type="button" data-d="spin" aria-pressed="false">Lina’s spinner</button><button type="button" data-d="disc" aria-pressed="false">Lead disc</button></div>
+        <div class="devrow">
+          <svg class="devpic" id="k5pic" viewBox="0 0 140 140" aria-hidden="true"></svg>
+          <div class="xread" id="k5count" aria-live="polite"></div>
+        </div>
+        <svg class="chart" id="k5" viewBox="0 0 640 220" role="img" aria-label="Running share for the chosen device"></svg>
+        <div class="ctrlrow"><button class="btn sun" type="button" id="k5run">Run 1,000 times</button><span class="kbdhint" id="k5note"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 TWIST: STREAKS -->
+<section class="scene th-lilac" id="s6" data-chap="Streaks" aria-label="Streaks are everywhere">
+  <div class="scene-in picwide">
+    <div class="txt">
+      <div class="kick"><b>3</b>Twist</div>
+      <h2>Five in a row: rare?</h2>
+      <p class="sub">A run is a stretch of the same result, like heads, heads, heads, heads, heads. In 100 fair flips, how often do you see a run of 5 or more?</p>
+      <div class="take late" id="k6take">A run of 5 or more shows up in 97% of all strings of 100 fair flips. Streaks are not a sign that something is wrong. They are what chance looks like.</div>
+    </div>
+    <div class="pic">
+      <div class="card">
+        <div class="quizcard plain" id="k6q" style="margin:0 0 10px"></div>
+        <div class="coins100" id="k6grid" role="img" aria-label="One hundred flips, with every run of five or more circled"></div>
+        <div class="ctrlrow">
+          <div class="row" style="gap:8px"><button class="btn sun" type="button" id="k6one">New 100 flips</button><button class="btn" type="button" id="k6many">Do it 200 times</button></div>
+          <span class="xread" id="k6read" aria-live="polite" style="margin:0;min-height:0"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 TRAP -->
+<section class="scene th-trap" id="s7" data-chap="Trap" aria-label="Is tails due?">
+  <div class="hazard" aria-hidden="true"></div>
+  <div class="scene-in picwide">
+    <div class="txt">
+      <div class="kick"><b>!</b>Trap</div>
+      <h2>Is tails due?</h2>
+      <p class="sub">Five heads in a row. Kai bets his whole tip on tails for the next flip: “It has to even out.” Answer first.</p>
+      <div class="card quizcard" id="k7q"></div>
+    </div>
+    <div class="pic">
+      <div class="card">
+        <p class="minihead">Hunt the streaks: 20,000 flips, and every moment right after five heads</p>
+        <svg class="chart" id="k7" viewBox="0 0 640 260" role="img" aria-label="What came right after five heads in a row"></svg>
+        <div class="ctrlrow"><button class="btn sun" type="button" id="k7run">Hunt in 20,000 flips</button><span class="xread" id="k7read" aria-live="polite" style="margin:0;min-height:0"></span></div>
+        <p class="fact" style="color:var(--ink-2);margin-top:8px">The coin has no memory. Each flip is a fresh 50–50, whatever came before. The share settles in the long run because each new flip counts for less, not because the coin makes up for the past.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 SAMPLE SPACE -->
+<section class="scene th-sky" id="s8" data-chap="Outcomes" aria-label="List every way it can end">
+  <div class="scene-in picwide">
+    <div class="txt">
+      <div class="kick"><b>4</b>Outcomes</div>
+      <h2>List every way it can end</h2>
+      <p class="sub">Before counting chances, list every possible ending, each one once. Then a question like “at least one head” is a group of endings.</p>
+      <div class="lina" data-say="Two coins can end in four ways, not three. Heads-tails and tails-heads are two different endings."></div>
+      <div class="take">List every ending once. If the endings are equally likely, a chance is: endings in the group ÷ all endings.</div>
+    </div>
+    <div class="pic">
+      <div class="card">
+        <div class="seg" id="k8seg" role="group" aria-label="Which experiment"><button type="button" data-e="c1" aria-pressed="false">One coin</button><button type="button" data-e="c2" aria-pressed="true">Two coins</button><button type="button" data-e="die" aria-pressed="false">One die</button><button type="button" data-e="cust" aria-pressed="false">Next customer</button></div>
+        <div class="sspace" id="k8tiles"></div>
+        <div class="row" id="k8ev" style="gap:8px;margin-top:10px"></div>
+        <p class="xread" id="k8read" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 MENU TREE -->
+<section class="scene th-sky" id="s9" data-chap="Counting" aria-label="Count without listing: the menu tree">
+  <div class="scene-in picwide">
+    <div class="txt">
+      <div class="kick"><b>5</b>Counting</div>
+      <h2>Count without listing</h2>
+      <p class="sub">Lina’s menu: 5 flavors, 3 sizes, iced or hot. How many different drinks? Grow the tree one step at a time.</p>
+      <div class="formula" id="k9form" aria-live="polite">5 drinks so far</div>
+      <div class="take">Each step multiplies the branches: 5 × 3 × 2 = 30 drinks. No need to list them.</div>
+    </div>
+    <div class="pic">
+      <div class="card">
+        <div class="seg" id="k9seg" role="group" aria-label="Grow the tree"><button type="button" data-s="1" aria-pressed="true">Flavor</button><button type="button" data-s="2" aria-pressed="false">+ Size</button><button type="button" data-s="3" aria-pressed="false">+ Iced or hot</button></div>
+        <svg class="chart" id="k9" viewBox="0 0 640 330" role="img" aria-label="A tree of drinks: flavors, then sizes, then iced or hot"></svg>
+        <p class="xread" id="k9read" aria-live="polite">Tap the end of a branch to read one drink.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 ORDER OR NOT -->
+<section class="scene th-sky" id="s10" data-chap="Counting" aria-label="Does the order matter?">
+  <div class="scene-in picwide">
+    <div class="txt">
+      <div class="kick"><b>5</b>Counting</div>
+      <h2>Does the order matter?</h2>
+      <p class="sub">Lina picks 2 of her 5 flavors. On the specials board, “#1 mango, #2 taro” is not the same as “#1 taro, #2 mango”. In a two-flavor mix, it is the same cup.</p>
+      <div class="formula" id="k10form" aria-live="polite">Board: 5 × 4 = 20 ways</div>
+      <div class="take">Order matters (a board with places): 5 × 4 = 20. Order does not matter (a mix): each pair was counted twice, so 20 ÷ 2 = 10.</div>
+    </div>
+    <div class="pic">
+      <div class="card">
+        <div class="seg" id="k10seg" role="group" aria-label="Board or mix"><button type="button" data-m="board" aria-pressed="true">Specials board: #1 and #2</button><button type="button" data-m="mix" aria-pressed="false">Two-flavor mix</button></div>
+        <svg class="chart" id="k10" viewBox="0 0 640 330" role="img" aria-label="Every way to pick two of five flavors"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 NAME IT -->
+<section class="scene th-pink" id="s11" data-chap="Name it" aria-label="Name what you did">
+  <div class="scene-in">
+    <div class="txt">
+      <div class="kick"><b>6</b>Name it</div>
+      <h2>Name what you did</h2>
+      <p class="sub">Each card is something you already did on this page. Tap a card, then its name. The book’s formulas appear as you match.</p>
+      <div class="score" id="namescore" aria-live="polite">0 of 9</div>
+      <div class="take">Three methods give a probability: classical, relative frequency, subjective. Sample spaces and counting rules tell you what there is to count.</div>
+    </div>
+    <div class="pic"><div class="card nameit" id="nameit"></div></div>
+  </div>
+</section>
+
+<!-- 12 TWO RULES -->
+<section class="scene th-pink" id="s12" data-chap="Name it" aria-label="Two rules every probability keeps">
+  <div class="scene-in picwide">
+    <div class="txt">
+      <div class="kick"><b>6</b>Name it</div>
+      <h2>Two rules every probability keeps</h2>
+      <p class="sub">However a probability was made, it must pass two checks. Lina wrote four guesses for her next customer’s flavor. Which ones pass?</p>
+      <div class="formula"><span class="big">0 ≤ P(E<sub>i</sub>) ≤ 1</span> for every outcome, and <span class="big">P(E<sub>1</sub>) + P(E<sub>2</sub>) + … + P(E<sub>n</sub>) = 1</span></div>
+      <div class="fr">In French: les deux conditions de base</div>
+    </div>
+    <div class="pic"><div class="repgrid two2" id="k12"></div></div>
+  </div>
+</section>
+
+<!-- 13 REAL DATA: RAIN -->
+<section class="scene th-mint" id="s13" data-chap="Real data" aria-label="30% of what?">
+  <div class="scene-in picwide">
+    <div class="txt">
+      <div class="kick"><b>7</b>Real data</div>
+      <h2>30% of what?</h2>
+      <p class="sub">A forecast of 30% is about a crowd of days like tomorrow. Imagine 1,000 of them, then sort them.</p>
+      <div class="gback" data-guessback="long"></div>
+      <div class="realcase" id="k13survey"></div>
+      <div class="thread"><b>Instrument: the crowd of 1,000.</b> New today; it returns in T2.4, T7.2 and T8.3.</div>
+    </div>
+    <div class="pic">
+      <div class="card">
+        <svg class="chart" id="k13" viewBox="0 0 640 330" role="img" aria-label="One thousand days like tomorrow, sorted into rain and no rain"></svg>
+        <div class="ctrlrow"><button class="btn sun" type="button" id="k13sort">Sort the 1,000 days</button><span class="xread" id="k13read" aria-live="polite" style="margin:0;min-height:0"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 REAL DATA: KERRICH -->
+<section class="scene th-mint" id="s14" data-chap="Real data" aria-label="Ten thousand real flips">
+  <div class="scene-in picwide">
+    <div class="txt">
+      <div class="kick"><b>7</b>Real data</div>
+      <h2>Ten thousand real flips</h2>
+      <p class="sub">Held in a camp in Denmark during the Second World War, the mathematician John Kerrich and Eric Christensen flipped a coin 10,000 times. Heads: 5,067.</p>
+      <div class="card quizcard" id="k14q"></div>
+    </div>
+    <div class="pic">
+      <div class="card">
+        <div class="seg" id="k14seg" role="group" aria-label="What to show"><button type="button" data-v="share" aria-pressed="true">Share of heads</button><button type="button" data-v="gap" aria-pressed="false">Heads minus half the flips</button></div>
+        <svg class="chart" id="k14" viewBox="0 0 640 280" role="img" aria-label="Kerrich’s result next to five simulated runs of 10,000 flips"></svg>
+        <p class="xread" id="k14read" aria-live="polite"></p>
+        <div class="ctrlrow"><button class="btn" type="button" id="k14new">Five new simulated runs</button><span class="kbdhint">Grey lines: simulated fair coins. Dot: Kerrich’s real count.</span></div>
+        <p class="smallnote" style="margin-top:8px">Kerrich also flipped a wooden disc with lead on one face: 679 “heads” in 1,000. No equal sides to count, so only the long run can say “about 68%”.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 ARCADE -->
+<section class="scene th-indigo" id="s15" data-chap="Practice" aria-label="Practice arcade">
+  <div class="scene-in wide">
+    <div class="txt">
+      <div class="kick"><b>8</b>Practice</div>
+      <h2>Practice arcade</h2>
+      <p class="sub" style="max-width:62ch">Five levels, a boss where you paint a spinner to hit a target, and a lab where you run your own long-run machine.</p>
+    </div>
+    <div id="arcade"></div>
+  </div>
+</section>
+
+<!-- 16 RECAP -->
+<section class="scene th-lilac" id="s16" data-chap="Remember" aria-label="Six things to remember">
+  <div class="scene-in wide">
+    <div class="txt">
+      <div class="kick"><b>9</b>Remember</div>
+      <h2>Six things to remember, and one trap</h2>
+    </div>
+    <div class="guessbar" data-guessback="short"></div>
+    <div class="recap" id="recap"></div>
+    <details class="src">
+      <summary>Sources and textbook links</summary>
+      <p>Experiments, sample spaces, the counting rules (multi-step experiments, combinations, permutations), the classical, relative frequency and subjective methods, and the two basic requirements follow chapter 4 of the course textbook [1]. The street survey of what “30% chance of rain tomorrow” means is [2]. Kerrich’s 10,000 flips and his lead-coated disc are from his own report [3], as described in [4]. Every other number on this page is computed here: the share of 100-flip strings with a run of 5 or more (97.2%) and the chances of landing between 40% and 60% (65.6%, 96.5%, more than 99.99%) are exact; the machines, streak hunts and 1,000 days are simulated live. Lina’s cups, spinner and menu are invented.</p>
+      <ol>
+        <li>Anderson, D. R., Sweeney, D. J., Williams, T. A., Camm, J. D., &amp; Cochran, J. J. (2015). <em>Statistiques pour l’économie et la gestion</em> (5<sup>e</sup> éd., traduction de la 7<sup>e</sup> édition américaine d’<em>Essentials of Statistics for Business and Economics</em> par C. Borsenberger). De Boeck Supérieur. Chapitre 4.</li>
+        <li>Gigerenzer, G., Hertwig, R., van den Broek, E., Fasolo, B., &amp; Katsikopoulos, K. V. (2005). “A 30% chance of rain tomorrow”: How does the public understand probabilistic weather forecasts? <em>Risk Analysis, 25</em>(3), 623–629. <a href="https://doi.org/10.1111/j.1539-6924.2005.00608.x">https://doi.org/10.1111/j.1539-6924.2005.00608.x</a></li>
+        <li>Kerrich, J. E. (1946). <em>An experimental introduction to the theory of probability</em>. Einar Munksgaard.</li>
+        <li>Gelman, A., &amp; Nolan, D. (2002). You can load a die, but you can’t bias a coin. <em>The American Statistician, 56</em>(4), 308–311. Authors’ copy: <a href="https://www.stat.berkeley.edu/~nolan/Papers/dice.pdf">https://www.stat.berkeley.edu/~nolan/Papers/dice.pdf</a></li>
+      </ol>
+      <p><button class="btn sm" type="button" id="resetall">Reset my stars</button></p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<nav class="ctrl" aria-label="Scenes">
+  <button class="btn" type="button" id="prev">Back</button>
+  <div class="dots" id="dots"></div>
+  <span class="pos" id="pos"></span>
+  <button class="btn sun" type="button" id="next">Next</button>
+</nav>
+<div class="visually-hidden" aria-live="polite" id="announce"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script>
+(function(){
+'use strict';
+/* =========================================================== helpers */
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const INK = '#2A1C19';
+const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function sget(k, f){ try{ const v = localStorage.getItem(k); return v == null ? f : JSON.parse(v); }catch(e){ return f; } }
+function sset(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function shuffle(a, rnd){ rnd = rnd || Math.random; for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function el(tag, cls, html){ const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+/* =========================================================== art */
+const FL = {Mango:'#F9B233', Taro:'#B79BE0', Matcha:'#9BC255', Strawberry:'#F49BB3', Lychee:'#F4E4C4'};
+const SZ = {S:0.8, M:0.9, L:1};
+function cupInner(fl){
+  const c = FL[fl] || '#ccc';
+  return '<rect x="31" y="0" width="7" height="28" rx="2.5" fill="#D93A62" stroke="'+INK+'" stroke-width="2.5" transform="rotate(14 34 24)"/>'
+   + '<path d="M9 30 H51 L45.6 87 Q45.2 91 41.5 91 H18.5 Q14.8 91 14.4 87 Z" fill="#fff" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>'
+   + '<path d="M12.4 38 H47.6 L43.2 86 H16.8 Z" fill="'+c+'"/>'
+   + '<g fill="#3B2416"><circle cx="20.5" cy="81.5" r="3.4"/><circle cx="27.5" cy="83" r="3.4"/><circle cx="34.5" cy="82" r="3.4"/><circle cx="40.5" cy="80.5" r="3.2"/><circle cx="24" cy="75.5" r="3.2"/><circle cx="31.5" cy="76.5" r="3.2"/><circle cx="38" cy="74.5" r="3"/></g>'
+   + '<rect x="5" y="25" width="50" height="7" rx="3.5" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/>'
+   + '<path d="M8 26 Q30 6 52 26 Z" fill="#fff" stroke="'+INK+'" stroke-width="2.5" stroke-linejoin="round"/>';
+}
+function cupG(fl, sz, x, yb, k){ const kk = (k || 1) * (SZ[sz] || 1); return '<g transform="translate('+(x - 30*kk)+' '+(yb - 92*kk)+') scale('+kk+')">'+cupInner(fl)+'</g>'; }
+function cupSVG(fl, sz, w){ return '<svg viewBox="0 0 60 92" width="'+w+'" height="'+Math.round(w*92/60)+'" aria-hidden="true">'+cupG(fl, sz, 30, 92, 1)+'</svg>'; }
+
+let uid = 0;
+function linaSVG(){
+  const id = 'lc' + (++uid);
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="'+id+'"><circle cx="32" cy="32" r="29.6"/></clipPath></defs>'
+   + '<circle cx="32" cy="32" r="31" fill="#F7B32B" stroke="'+INK+'" stroke-width="2.5"/>'
+   + '<g clip-path="url(#'+id+')"><path d="M8 66 Q10 47 32 47 Q54 47 56 66 Z" fill="#EE7F1B" stroke="'+INK+'" stroke-width="2.5"/>'
+   + '<rect x="28" y="40" width="8" height="9" fill="#F1BE96"/><circle cx="32" cy="12.5" r="7" fill="#2B1A12"/>'
+   + '<circle cx="32" cy="31" r="14" fill="#F1BE96" stroke="'+INK+'" stroke-width="2.5"/>'
+   + '<path d="M17.5 31 Q17 16 32 16 Q47 16 46.5 31 Q41 22.5 32 23.5 Q23 22.5 17.5 31 Z" fill="#2B1A12"/>'
+   + '<circle cx="26.5" cy="32" r="1.9" fill="'+INK+'"/><circle cx="37.5" cy="32" r="1.9" fill="'+INK+'"/>'
+   + '<path d="M28 37 Q32 40.5 36 37" stroke="'+INK+'" stroke-width="2" fill="none" stroke-linecap="round"/>'
+   + '<circle cx="23" cy="36" r="2.3" fill="#F49BB3" opacity=".75"/><circle cx="41" cy="36" r="2.3" fill="#F49BB3" opacity=".75"/></g></svg>';
+}
+function eyes(x1, x2, y){ return '<circle cx="'+x1+'" cy="'+y+'" r="8.5" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><circle cx="'+(x1+1.5)+'" cy="'+(y+1)+'" r="3.8" fill="'+INK+'"/><circle cx="'+x2+'" cy="'+y+'" r="8.5" fill="#fff" stroke="'+INK+'" stroke-width="2.5"/><circle cx="'+(x2+1.5)+'" cy="'+(y+1)+'" r="3.8" fill="'+INK+'"/>'; }
+function mouth(m, cx, cy){
+  if (m === 'puzzled') return '<path d="M'+(cx-11)+' '+(cy+2)+' q5.5 -6 11 0 t11 0" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/>';
+  if (m === 'wow') return '<ellipse cx="'+cx+'" cy="'+(cy+2)+'" rx="5.5" ry="6.5" fill="'+INK+'"/>';
+  return '<path d="M'+(cx-11)+' '+(cy-2)+' q11 11 22 0" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/>';
+}
+function tagSVG(m){ return '<svg viewBox="0 0 130 96" aria-hidden="true"><path d="M26 44 C14 30 6 28 3 18" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/><path d="M36 10 H112 Q122 10 122 20 V76 Q122 86 112 86 H36 L10 48 Z" fill="#EE7F1B" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><circle cx="31" cy="48" r="7" fill="#fff" stroke="'+INK+'" stroke-width="3"/>'+eyes(70, 94, 42)+mouth(m || 'happy', 82, 64)+'</svg>'; }
+function rulerSVG(m){ let t = ''; for (let i = 0; i < 14; i++){ const x = 14 + i*9.4; t += '<line x1="'+x+'" y1="12" x2="'+x+'" y2="'+(12 + (i % 5 === 0 ? 16 : 9))+'" stroke="#fff" stroke-width="2.5"/>'; } return '<svg viewBox="0 0 150 80" aria-hidden="true"><rect x="4" y="10" width="142" height="62" rx="10" fill="#2F55D4" stroke="'+INK+'" stroke-width="3"/>'+t+eyes(62, 90, 46)+mouth(m || 'happy', 76, 62)+'</svg>'; }
+const BULB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.8.6 1.3 1.4 1.3 2.3V17h5v-.4c0-.9.5-1.7 1.3-2.3A6.5 6.5 0 0 0 12 2.5z" fill="#fff" stroke="'+INK+'" stroke-width="2"/><path d="M9.5 20h5M10.5 22.5h3" stroke="'+INK+'" stroke-width="2" stroke-linecap="round"/></svg>';
+const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#EE7F1B" stroke="'+INK+'" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+function pearlChar(){ return '<circle r="15" fill="#3B2416" stroke="'+INK+'" stroke-width="2.5"/><circle cx="-5" cy="-3" r="3.6" fill="#fff"/><circle cx="5" cy="-3" r="3.6" fill="#fff"/><circle cx="-4.2" cy="-2.5" r="1.7" fill="'+INK+'"/><circle cx="5.8" cy="-2.5" r="1.7" fill="'+INK+'"/><path d="M-4 5 q4 4 8 0" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>'; }
+function shirt(n, col){ return '<svg viewBox="0 0 70 70" aria-hidden="true"><path d="M18 8 L28 4 Q35 11 42 4 L52 8 L66 20 L57 31 L52 27 V66 H18 V27 L13 31 L4 20 Z" fill="'+col+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/><text x="35" y="52" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif" font-weight="800" font-size="24" fill="#fff" stroke="'+INK+'" stroke-width="1" paint-order="stroke">'+n+'</text></svg>'; }
+
+function standSVG(){
+  let s = '<svg class="stand" viewBox="0 0 520 440" role="img" aria-label="Lina’s bubble tea stand with four cups and a notebook on the counter">';
+  s += '<rect x="46" y="110" width="16" height="190" rx="4" fill="#fff" stroke="'+INK+'" stroke-width="3"/><rect x="458" y="110" width="16" height="190" rx="4" fill="#fff" stroke="'+INK+'" stroke-width="3"/>';
+  s += '<rect x="62" y="130" width="396" height="160" fill="#FDEFD2" stroke="'+INK+'" stroke-width="3"/>';
+  const x0 = 24, w = 59;
+  for (let i = 0; i < 8; i++) s += '<rect x="'+(x0 + i*w)+'" y="74" width="'+w+'" height="62" fill="'+(i % 2 ? '#fff' : '#EE7F1B')+'"/>';
+  for (let i = 0; i < 8; i++) s += '<path d="M'+(x0 + i*w)+' 136 a'+(w/2)+' 18 0 0 0 '+w+' 0" fill="'+(i % 2 ? '#fff' : '#EE7F1B')+'" stroke="'+INK+'" stroke-width="3"/>';
+  s += '<rect x="24" y="74" width="472" height="62" fill="none" stroke="'+INK+'" stroke-width="3"/>';
+  s += '<rect x="140" y="12" width="240" height="62" rx="16" fill="#F7B32B" stroke="'+INK+'" stroke-width="3"/>';
+  s += '<text x="260" y="54" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif" font-size="38" font-weight="700" fill="'+INK+'">Lina’s Bubble Tea</text>';
+  [['Mango','L',112],['Taro','M',192],['Matcha','S',262],['Strawberry','L',336]].forEach(([f, z, x]) => { s += '<g class="cupbob">'+cupG(f, z, x, 284, 1.3)+'</g>'; });
+  s += '<g transform="translate(392 218) rotate(-8)"><rect width="86" height="62" rx="6" fill="#FFFFFF" stroke="'+INK+'" stroke-width="3"/><line x1="14" y1="0" x2="14" y2="62" stroke="#F49BB3" stroke-width="2"/>';
+  for (let k = 0; k < 4; k++) s += '<line x1="20" y1="'+(16 + k*12)+'" x2="'+(74 - (k % 2) * 14)+'" y2="'+(16 + k*12)+'" stroke="#C5D0F0" stroke-width="2.5" stroke-linecap="round"/>';
+  s += '</g>';
+  s += '<rect x="12" y="282" width="496" height="22" rx="8" fill="#fff" stroke="'+INK+'" stroke-width="3"/>';
+  s += '<rect x="24" y="302" width="472" height="108" rx="10" fill="#8E6CC9" stroke="'+INK+'" stroke-width="3"/>';
+  for (let k = 0; k < 15; k++) s += '<circle cx="'+(52 + k*30)+'" cy="322" r="6" fill="#3B2416"/>';
+  s += '<rect x="170" y="340" width="180" height="50" rx="12" fill="#fff" stroke="'+INK+'" stroke-width="3"/><text x="260" y="374" text-anchor="middle" font-family="Times New Roman, Times, Liberation Serif, serif" font-size="30" font-weight="700" fill="'+INK+'">fresh every day</text>';
+  s += '</svg>';
+  return s;
+}
+
+/* fill in shared bits */
+$$('.lina[data-say]').forEach(e => { e.innerHTML = '<span class="av">'+linaSVG()+'</span><div class="bubble"><b>Lina</b>'+e.dataset.say+'</div>'; });
+$$('[data-mascot]').forEach(e => { e.innerHTML = e.dataset.mascot === 'tag' ? tagSVG(e.dataset.mood) : rulerSVG(e.dataset.mood); });
+$$('.take').forEach(t => { t.innerHTML = BULB + '<span>' + t.innerHTML + '</span>'; });
+
+/* =========================================================== stars (XP) */
+const XPK = 't21-xp';
+let XP = sget(XPK, {});
+function renderXP(p){ const x = $('#xp'); x.textContent = '★ ' + Object.keys(XP).length; if (p){ x.classList.remove('pulse'); void x.offsetWidth; x.classList.add('pulse'); } }
+function addXP(k){ if (XP[k]) return; XP[k] = 1; sset(XPK, XP); renderXP(true); }
+renderXP(false);
+
+/* =========================================================== navigation */
+const scenes = $$('.scene'), N = scenes.length, ENTER = {};
+let cur = -1;
+const seen = new Set();
+const dotsHost = $('#dots');
+scenes.forEach((s, i) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Scene ' + (i + 1) + ': ' + s.getAttribute('aria-label')); b.addEventListener('click', () => go(i)); dotsHost.appendChild(b); });
+function go(i){
+  i = Math.max(0, Math.min(N - 1, i));
+  if (i === cur) return;
+  cur = i; seen.add(i);
+  scenes.forEach((s, j) => s.classList.toggle('on', j === i));
+  scenes[i].scrollTop = 0;
+  $$('button', dotsHost).forEach((b, j) => { b.classList.toggle('on', j === i); b.classList.toggle('seen', seen.has(j) && j !== i); });
+  $('#chapnm').textContent = scenes[i].dataset.chap;
+  document.documentElement.style.setProperty('--now', getComputedStyle(scenes[i]).getPropertyValue('--chip').trim() || '#4B2D86');
+  $('#progfill').style.width = (100 * i / (N - 1)) + '%';
+  $('#pos').textContent = (i + 1) + ' / ' + N;
+  $('#prev').disabled = i === 0;
+  $('#next').textContent = i === N - 1 ? 'Start again' : 'Next';
+  $('#announce').textContent = scenes[i].getAttribute('aria-label');
+  if (location.hash !== '#s' + i) location.hash = 's' + i;
+  const f = ENTER[scenes[i].id]; if (f) f();
+}
+$('#prev').addEventListener('click', () => go(cur - 1));
+$('#next').addEventListener('click', () => go(cur === N - 1 ? 0 : cur + 1));
+$$('[data-go]').forEach(b => b.addEventListener('click', () => { const v = b.dataset.go; go(v === 'next' ? cur + 1 : +v); }));
+window.addEventListener('hashchange', () => { const m = /^#s(\d+)$/.exec(location.hash); if (m) go(+m[1]); });
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const t = e.target; if (t && (t.matches('input, textarea, select') || t.isContentEditable)) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); go(cur + 1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); go(cur - 1); }
+});
+
+/* small quiz helper: one row per question, big buttons, one reason */
+function miniQuiz(host, items, key){
+  items.forEach((it, i) => {
+    const d = el('div', 'qrow', '<div class="qq">'+it.q+'</div><div class="qo">'+it.o.map((o, j) => '<button class="btn sm" type="button" data-j="'+j+'">'+o+'</button>').join('')+'</div><div class="qf" aria-live="polite"></div>');
+    host.appendChild(d);
+    const bs = $$('button', d);
+    bs.forEach(b => b.addEventListener('click', () => {
+      const j = +b.dataset.j, ok = j === it.a;
+      bs.forEach((x, k) => { x.disabled = true; if (k === it.a) x.classList.add('right'); if (k === j && !ok) x.classList.add('wrong'); });
+      $('.qf', d).innerHTML = (ok ? '<b>Yes!</b> ' : '<b>Not quite.</b> ') + it.why;
+      if (ok) addXP(key + i);
+    }));
+  });
+}
+
+
+/* =========================================================== shared data and helpers */
+ const TIPS=[1.01, 1.66, 3.5, 3.31, 3.61, 4.71, 2.0, 3.12, 1.96, 3.23, 1.71, 5.0, 1.57, 3.0, 3.02, 3.92, 1.67, 3.71, 3.5, 3.35, 4.08, 2.75, 2.23, 7.58, 3.18, 2.34, 2.0, 2.0, 4.3, 3.0, 1.45, 2.5, 3.0, 2.45, 3.27, 3.6, 2.0, 3.07, 2.31, 5.0, 2.24, 2.54, 3.06, 1.32, 5.6, 3.0, 5.0, 6.0, 2.05, 3.0, 2.5, 2.6, 5.2, 1.56, 4.34, 3.51, 3.0, 1.5, 1.76, 6.73, 3.21, 2.0, 1.98, 3.76, 2.64, 3.15, 2.47, 1.0, 2.01, 2.09, 1.97, 3.0, 3.14, 5.0, 2.2, 1.25, 3.08, 4.0, 3.0, 2.71, 3.0, 3.4, 1.83, 5.0, 2.03, 5.17, 2.0, 4.0, 5.85, 3.0, 3.0, 3.5, 1.0, 4.3, 3.25, 4.73, 4.0, 1.5, 3.0, 1.5, 2.5, 3.0, 2.5, 3.48, 4.08, 1.64, 4.06, 4.29, 3.76, 4.0, 3.0, 1.0, 4.0, 2.55, 4.0, 3.5, 5.07, 1.5, 1.8, 2.92, 2.31, 1.68, 2.5, 2.0, 2.52, 4.2, 1.48, 2.0, 2.0, 2.18, 1.5, 2.83, 1.5, 2.0, 3.25, 1.25, 2.0, 2.0, 2.0, 2.75, 3.5, 6.7, 5.0, 5.0, 2.3, 1.5, 1.36, 1.63, 1.73, 2.0, 2.5, 2.0, 2.74, 2.0, 2.0, 5.14, 5.0, 3.75, 2.61, 2.0, 3.5, 2.5, 2.0, 2.0, 3.0, 3.48, 2.24, 4.5, 1.61, 2.0, 10.0, 3.16, 5.15, 3.18, 4.0, 3.11, 2.0, 2.0, 4.0, 3.55, 3.68, 5.65, 3.5, 6.5, 3.0, 5.0, 3.5, 2.0, 3.5, 4.0, 1.5, 4.19, 2.56, 2.02, 4.0, 1.44, 2.0, 5.0, 2.0, 2.0, 4.0, 2.01, 2.0, 2.5, 4.0, 3.23, 3.41, 3.0, 2.03, 2.23, 2.0, 5.16, 9.0, 2.5, 6.5, 1.1, 3.0, 1.5, 1.44, 3.09, 2.2, 3.48, 1.92, 3.0, 1.58, 2.5, 2.0, 3.0, 2.72, 2.88, 2.0, 3.0, 3.39, 1.47, 3.0, 1.25, 1.0, 1.17, 4.67, 5.92, 2.0, 2.0, 1.75, 3.0];
+const BLUE = '#2F55D4', ORANGE = '#EE7F1B', SUN_C = '#F7B32B', BERRY = '#D93A62', TARO = '#8E6CC9', MINT = '#6E9F2E', PINK = '#E8609E';
+const sum = a => a.reduce((x, y) => x + y, 0);
+const mean = a => sum(a) / a.length;
+function median(a){ const s = a.slice().sort((x, y) => x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; }
+function modes(a){ const c = new Map(); a.forEach(v => c.set(v, (c.get(v) || 0) + 1)); const mx = Math.max(...c.values()); return mx < 2 ? [] : [...c.keys()].filter(k => c.get(k) === mx).sort((x, y) => x - y); }
+const money = v => '$' + v.toFixed(2);
+function niceTicks(min, max, target){
+  target = target || 4;
+  const span = Math.max(max - min, 1e-9), raw = span / target, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const c = [1, 2, 2.5, 5, 10].map(m => m * p);
+  const step = c.find(s => span / s <= target) || c[c.length - 1];
+  const lo = Math.ceil(min / step - 1e-9) * step, t = [];
+  for (let v = lo; v <= max + step * 1e-6; v += step) t.push(+v.toFixed(6));
+  return t;
+}
+function svgPoint(svg, e){ const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+function dragger(svg, onDown, onMove, onKey){
+  let active = null;
+  svg.addEventListener('pointerdown', e => { const p = svgPoint(svg, e); active = onDown(p); if (active != null){ e.preventDefault(); svg.setPointerCapture(e.pointerId); onMove(active, p); } });
+  svg.addEventListener('pointermove', e => { if (active == null) return; onMove(active, svgPoint(svg, e)); });
+  const up = () => { active = null; };
+  svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+  if (onKey) svg.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowRight:1, ArrowDown:-1, ArrowUp:1}[e.key]; if (d == null) return; e.preventDefault(); e.stopPropagation(); onKey(d); });
+}
+
+/* =========================================================== T1.5 helpers */
+const RINK = '#1F3BA3';
+const ss = (a, c) => { const m = c == null ? mean(a) : c; return sum(a.map(v => (v - m) * (v - m))); };
+const nf = (v, d) => { const t = +(+v).toFixed(d == null ? 2 : d); return (t === 0 ? 0 : t).toString(); };
+const sg = (v, d) => { const t = +Math.abs(v).toFixed(d == null ? 1 : d); return (t === 0 ? '' : v > 0 ? '+' : '−') + t; };
+const seq = (a, b) => Array.from({length:b - a + 1}, (_, i) => a + i);
+function nearest(pos, pt, lim){ let best = null, bd = lim || 28; pos.forEach((q, i) => { const d = Math.hypot(q[0] - pt.x, q[1] - pt.y); if (d < bd){ bd = d; best = i; } }); return best; }
+function dotKeys(svg, count, getSel, setSel, nudge){
+  svg.addEventListener('keydown', e => {
+    const k = e.key; if (!/^Arrow/.test(k)) return;
+    e.preventDefault(); e.stopPropagation();
+    if (k === 'ArrowUp' || k === 'ArrowDown') setSel((getSel() + (k === 'ArrowUp' ? 1 : count() - 1)) % count());
+    else nudge(k === 'ArrowRight' ? 1 : -1);
+  });
+}
+/* =========================================================== 0. guess first */
+function guessFirst(G){
+  const host = $('#guess'), KEY = G.key, LAB = G.olab || G.opts;
+  host.innerHTML = '<div class="ghead"><span class="gtag">Guess first</span>'+(G.note ? '<span class="gnote">'+G.note+'</span>' : '')+'</div>' + (G.visual || '') + '<p class="gq">'+G.q+'</p><div class="gopts'+(G.one ? ' one' : '')+'">' + G.opts.map((o, j) => '<button type="button" class="gopt" data-j="'+j+'" aria-pressed="false">'+o+'</button>').join('') + '</div><p class="gsaved" aria-live="polite"></p>';
+  function mark(){
+    const j = sget(KEY, null);
+    $$('.gopt', host).forEach(b => b.setAttribute('aria-pressed', +b.dataset.j === j ? 'true' : 'false'));
+    $('.gsaved', host).textContent = j == null ? 'Pick one. Nothing is explained yet, so any answer is fine.' : 'Saved. You will see your guess again later on this page.';
+    $$('[data-guessback]').forEach(el => { const w = el.dataset.guessback === 'short' ? G.short : G.why; el.innerHTML = j == null ? '<b>You skipped the guess at the start.</b> The answer: “'+LAB[G.a]+'”. ' + w : '<b>Your guess at the start:</b> “'+LAB[j]+'”. ' + (j === G.a ? '<b>Right!</b> ' : '<b>The answer:</b> “'+LAB[G.a]+'”. ') + w; });
+  }
+  $$('.gopt', host).forEach(b => b.addEventListener('click', () => { sset(KEY, +b.dataset.j); mark(); addXP('guess'); }));
+  mark();
+}
+
+/* =========================================================== T2.1 helpers */
+const SC = (L, AW, lo, hi) => v => L + (v - lo) / (hi - lo) * AW;
+const SCY = (T, AH, lo, hi) => v => T + AH - (v - lo) / (hi - lo) * AH;
+function frame2(o){
+  const L = o.L || 64, R = o.R == null ? 20 : o.R, T = o.T || 16, B = o.B || 54, AW = o.W - L - R, AH = o.H - T - B;
+  const X = o.X ? o.X(L, AW) : SC(L, AW, o.x0, o.x1), Y = SCY(T, AH, o.y0, o.y1), fx = o.fx || (v => v), fy = o.fy || (v => v);
+  let g = '';
+  (o.xt || []).forEach(t => { g += '<line class="grid" x1="'+X(t).toFixed(1)+'" x2="'+X(t).toFixed(1)+'" y1="'+T+'" y2="'+(T + AH)+'"/><text x="'+X(t).toFixed(1)+'" y="'+(T + AH + 18)+'" text-anchor="middle">'+fx(t)+'</text>'; });
+  (o.yt || []).forEach(t => { g += '<line class="grid" x1="'+L+'" x2="'+(L + AW)+'" y1="'+Y(t).toFixed(1)+'" y2="'+Y(t).toFixed(1)+'"/><text x="'+(L - 8)+'" y="'+(Y(t) + 4).toFixed(1)+'" text-anchor="end">'+fy(t)+'</text>'; });
+  g += '<line class="axis" x1="'+L+'" x2="'+(L + AW)+'" y1="'+(T + AH)+'" y2="'+(T + AH)+'"/><line class="axis" x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(T + AH)+'"/>';
+  if (o.xlab) g += '<text x="'+(L + AW / 2)+'" y="'+(T + AH + (o.xlo || 38))+'" text-anchor="middle" style="fill:'+INK+';font-weight:700">'+o.xlab+'</text>';
+  if (o.ylab) g += '<text transform="translate('+(o.ylx || 16)+' '+(T + AH / 2)+') rotate(-90)" text-anchor="middle" style="fill:'+INK+';font-weight:700">'+o.ylab+'</text>';
+  return {X, Y, g, L, R, T, B, AW, AH};
+}
+const DEEP = '#4B2D86', LINE = '#D9CFEA', SOFT = '#FDEFD2', OKC = '#4E8A1E', NOC = '#D3375E', DRY = '#E6DFF1';
+const pct = (v, d) => (100 * v).toFixed(d == null ? 1 : d).replace(/\.0$/, '') + '%';
+const fmt = v => v.toLocaleString('en-US');
+const flip = () => Math.random() < .5 ? 1 : 0;
+const FL5 = ['Mango', 'Taro', 'Strawberry', 'Matcha', 'Lychee'];
+const SAT = [14, 10, 8, 6, 2];   // Lina's Saturday cups from T1.2 (invented)
+/* a coin face: heads = H on mango, tails = T on white */
+function coinFace(h, cx, cy, r){ return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+(h ? SUN_C : '#fff')+'" stroke="'+INK+'" stroke-width="'+Math.max(1.6, r * .09)+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r * .78)+'" fill="none" stroke="'+INK+'" stroke-width="'+Math.max(1, r * .04)+'" opacity=".35"/><text x="'+cx+'" y="'+(cy + r * .36)+'" text-anchor="middle" style="font-family:var(--font-display);font-weight:800;font-size:'+(r * 1.05)+'px;fill:'+INK+'">'+(h ? 'H' : 'T')+'</text>'; }
+/* a spinner of n equal slices; cols = array of slice colours */
+function spinnerG(cols, cx, cy, r, o){
+  o = o || {}; const n = cols.length; let g = '';
+  cols.forEach((c, i) => {
+    const a1 = -Math.PI / 2 + 2 * Math.PI * i / n, a2 = a1 + 2 * Math.PI / n;
+    g += '<path'+(o.cls ? ' class="'+o.cls+'" data-i="'+i+'"' : '')+' d="M'+cx+' '+cy+' L'+(cx + r * Math.cos(a1)).toFixed(2)+' '+(cy + r * Math.sin(a1)).toFixed(2)+' A'+r+' '+r+' 0 0 1 '+(cx + r * Math.cos(a2)).toFixed(2)+' '+(cy + r * Math.sin(a2)).toFixed(2)+' Z" fill="'+c+'" stroke="'+INK+'" stroke-width="'+(o.sw || 1.8)+'"/>';
+  });
+  if (o.needle != null){ const a = o.needle; g += '<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx + r * .82 * Math.cos(a)).toFixed(2)+'" y2="'+(cy + r * .82 * Math.sin(a)).toFixed(2)+'" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/>'; }
+  g += '<circle cx="'+cx+'" cy="'+cy+'" r="'+(r * .09)+'" fill="'+INK+'"/>';
+  return g;
+}
+/* running share as SVG points */
+function runPts(seq, X, Y, step){
+  let k = 0, pts = [];
+  for (let i = 0; i < seq.length; i++){ k += seq[i]; if (i < 100 || (i + 1) % (step || 1) === 0 || i === seq.length - 1) pts.push(X(i + 1).toFixed(1) + ',' + Y(k / (i + 1)).toFixed(1)); }
+  return pts.join(' ');
+}
+const LOGX = (lo, hi) => (L, AW) => v => L + (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) * AW;
+
+/* =========================================================== 0. guess first */
+const FORECAST = '<svg class="fcast" viewBox="0 0 520 170" aria-hidden="true">'
+  + '<rect x="6" y="6" width="508" height="158" rx="22" fill="#fff" stroke="'+LINE+'" stroke-width="2"/>'
+  + '<g transform="translate(40 30)"><path d="M30 78 Q4 78 6 56 Q8 36 30 38 Q34 12 62 14 Q86 16 92 38 Q118 36 118 58 Q118 78 96 78 Z" fill="'+DRY+'" stroke="'+INK+'" stroke-width="3" stroke-linejoin="round"/>'
+  + '<path d="M38 92 l-6 14 M62 92 l-6 14 M86 92 l-6 14" stroke="'+DEEP+'" stroke-width="4" stroke-linecap="round"/></g>'
+  + '<text x="190" y="72" style="font-family:var(--font-display);font-weight:800;font-size:58px;fill:'+INK+'">30%</text>'
+  + '<text x="192" y="104" style="font-family:var(--font-body);font-weight:700;font-size:20px;fill:'+INK+'">chance of rain tomorrow</text>'
+  + '<text x="192" y="132" style="font-family:var(--font-body);font-size:16px;fill:#5B4B66">Weather app, Friday evening</text>'
+  + '</svg>';
+guessFirst({
+  key:'t21-guess', note:'',
+  visual:FORECAST,
+  q:'The forecast says “30% chance of rain tomorrow”. What does the 30% mean?',
+  opts:['It will rain for 30% of the day', 'It will rain over 30% of the town', 'On 30 of every 100 days like tomorrow, it rains'],
+  olab:['30% of the day', '30% of the town', '30 of 100 days like tomorrow'], one:true, a:2,
+  short:'A forecast of 30% means: on 30 of 100 days like tomorrow, it rains.',
+  why:'A forecast of 30% is a relative frequency over a crowd of days like tomorrow: on about 30 of every 100 such days it rains (at least a little). It says nothing about how long or where.'
+});
+
+/* =========================================================== 1. last time */
+(function lastTime(){
+  const svg = $('#k1'); let g = '', idx = 0;
+  const cols = FL5.map(f => FL[f]);
+  SAT.forEach((c, fi) => { for (let k = 0; k < c; k++){ const col = idx % 8, row = Math.floor(idx / 8); g += '<rect x="'+(16 + col * 40)+'" y="'+(16 + row * 40)+'" width="34" height="34" rx="7" fill="'+cols[fi]+'" stroke="'+INK+'" stroke-width="1.6"/>'; idx++; } });
+  g += '<text x="176" y="240" text-anchor="middle" style="font-weight:700;fill:'+INK+'">Saturday: 40 cups already sold</text>';
+  let lx = 16; FL5.forEach((f, i) => { g += '<rect x="'+lx+'" y="256" width="13" height="13" rx="3" fill="'+cols[i]+'" stroke="'+INK+'" stroke-width="1.2"/><text x="'+(lx + 18)+'" y="267" style="font-size:13px">'+f+' '+SAT[i]+'</text>'; lx += 18 + (f.length + 3) * 7.4 + 8; });
+  g += '<path d="M352 110 H400" stroke="'+INK+'" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M398 102 l10 8 -10 8" fill="none" stroke="'+INK+'" stroke-width="2.5"/>';
+  g += '<g transform="translate(436 30) scale(1.55)">'+cupInner('Lychee').replace(/fill="#F4E4C4"/, 'fill="#fff"')+'</g>';
+  g += '<text x="482" y="78" text-anchor="middle" style="font-family:var(--font-display);font-weight:800;font-size:46px;fill:'+DEEP+'">?</text>';
+  g += '<text x="482" y="196" text-anchor="middle" style="font-weight:700;fill:'+INK+'">the next customer</text><text x="482" y="216" text-anchor="middle" style="font-size:13px">has not ordered yet</text>';
+  svg.innerHTML = g;
+  miniQuiz($('#k1q'), [{q:'Is the next customer 35% likely to order mango?', o:['Yes, exactly 35%', 'Maybe: 35% is a guess from the past', 'No: it has to be 1 in 5'], a:1, why:'0.35 describes Saturday. It is a sensible guess for the next customer only if tomorrow’s customers behave like Saturday’s. That idea is one of the three ways to get a probability you meet today.'}], 'k1');
+})();
+
+/* =========================================================== 2. three doors */
+(function doors(){
+  const spin = '<svg class="chart" viewBox="0 0 220 122" aria-hidden="true">'+spinnerG(['#fff', '#fff', FL.Taro, '#fff', '#fff', '#fff', FL.Taro, '#fff'], 110, 61, 54, {needle:-0.9})+'</svg>';
+  let cal = '<svg class="chart" viewBox="0 0 220 122" aria-hidden="true">';
+  const rainy = [1, 4, 8];
+  for (let k = 0; k < 10; k++){ const x = 10 + (k % 5) * 41, y = 12 + Math.floor(k / 5) * 54; cal += '<rect x="'+x+'" y="'+y+'" width="36" height="46" rx="6" fill="'+(rainy.includes(k) ? DEEP : '#fff')+'" stroke="'+INK+'" stroke-width="1.6"/><text x="'+(x + 18)+'" y="'+(y + 18)+'" text-anchor="middle" style="font-size:10px;font-weight:700;fill:'+(rainy.includes(k) ? '#fff' : INK)+'">Sat</text>' + (rainy.includes(k) ? '<path d="M'+(x + 11)+' '+(y + 28)+' l-3 8 M'+(x + 19)+' '+(y + 28)+' l-3 8 M'+(x + 27)+' '+(y + 28)+' l-3 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>' : '<circle cx="'+(x + 18)+'" cy="'+(y + 32)+'" r="6" fill="'+SUN_C+'" stroke="'+INK+'" stroke-width="1.4"/>'); }
+  cal += '</svg>';
+  const think = '<svg class="chart" viewBox="0 0 220 122" aria-hidden="true"><g transform="translate(18 34) scale(1.05)">'+linaSVG().replace('<svg viewBox="0 0 64 64" aria-hidden="true">', '').replace('</svg>', '')+'</g>'
+    + '<path d="M98 40 Q100 12 140 12 H190 Q208 12 208 32 V58 Q208 78 190 78 H140 Q118 78 110 66 L92 74 L102 58 Q98 50 98 40 Z" fill="#fff" stroke="'+INK+'" stroke-width="2"/>'
+    + '<text x="153" y="42" text-anchor="middle" style="font-family:var(--font-display);font-weight:800;font-size:26px;fill:'+INK+'">80%</text><text x="153" y="64" text-anchor="middle" style="font-size:11.5px;fill:'+INK+'">it will sell out</text></svg>';
+  const O = ['Counting equal chances', 'Counting what happened before', 'A judgement'];
+  const D = [
+    {t:'Lina’s spinner', n:'8 equal slices, 2 are taro', q:'P(taro) = 2 out of 8 = 25%. Where does that number come from?', a:0, note:'Every slice is equally likely, so you count: 2 taro slices out of 8.', pic:spin},
+    {t:'Rain on Saturdays', n:'it rained on 3 of the last 10 (invented)', q:'P(rain next Saturday) ≈ 30%. Where does that number come from?', a:1, note:'Nobody can count equal chances for weather. You count past Saturdays: 3 of 10.', pic:cal},
+    {t:'A brand-new flavor', n:'lychee-lime, never sold before', q:'Lina: “I’m 80% sure it will sell out.” Where does that number come from?', a:2, note:'There is no past and nothing equal to count. Lina judges from what she knows. Another person could say 50%.', pic:think},
+  ];
+  const host = $('#doors'); let done = 0, right = 0;
+  D.forEach((d, di) => {
+    const c = el('div', 'pcard', '<div class="ph2"><span>'+d.t+'<small>'+d.n+'</small></span></div>'+d.pic+'<p class="dq">'+d.q+'</p><div class="rb">'+O.map((o, j) => '<button class="btn sm" type="button" data-j="'+j+'">'+o+'</button>').join('')+'</div><p class="pnote" aria-live="polite"></p>');
+    const bs = $$('button', c);
+    bs.forEach(b => b.addEventListener('click', () => {
+      const j = +b.dataset.j, ok = j === d.a;
+      bs.forEach((x, k) => { x.disabled = true; if (k === d.a) x.classList.add('right'); if (k === j && !ok) x.classList.add('wrong'); });
+      $('.pnote', c).innerHTML = '<b>'+(ok ? 'Yes.' : 'It’s “'+O[d.a]+'”.')+'</b> '+d.note;
+      done++; if (ok){ right++; addXP('door' + di); }
+      $('#doorscore').textContent = done < 3 ? done + ' of 3' : right + ' of 3 right' + (right === 3 ? '. Perfect!' : '');
+    }));
+    host.appendChild(c);
+  });
+})();
+
+/* =========================================================== 3. the long-run machine */
+(function machine(){
+  let seq = [];
+  const svg = $('#k3'), coin = $('#k3coin');
+  function face(h, spin){ coin.innerHTML = '<g class="cflip'+(spin ? ' go' : '')+'">'+(h == null ? '<circle cx="60" cy="60" r="50" fill="#fff" stroke="'+LINE+'" stroke-width="3" stroke-dasharray="7 6"/><text x="60" y="70" text-anchor="middle" style="font-family:var(--font-display);font-weight:800;font-size:30px;fill:#85799A">?</text>' : coinFace(h, 60, 60, 50))+'</g>'; }
+  function draw(spin){
+    const n = seq.length, k = sum(seq), xmax = Math.max(10, n);
+    const xt = niceTicks(0, xmax, 5);
+    const F = frame2({W:640, H:250, L:58, B:46, T:12, x0:0, x1:xt[xt.length - 1] < xmax ? xmax : xt[xt.length - 1], y0:0, y1:1, xt, yt:[0, .25, .5, .75, 1], fy:v => (100 * v) + '%', xlab:'number of flips', xlo:36});
+    let g = F.g + '<line x1="'+F.L+'" x2="'+(F.L + F.AW)+'" y1="'+F.Y(.5)+'" y2="'+F.Y(.5)+'" stroke="'+DEEP+'" stroke-width="2" stroke-dasharray="7 6"/><text x="'+(F.L + F.AW - 4)+'" y="'+(F.Y(.5) - 8)+'" text-anchor="end" style="fill:'+DEEP+';font-weight:700">50%</text>';
+    if (n) g += '<polyline points="'+runPts(seq, F.X, F.Y)+'" fill="none" stroke="'+DEEP+'" stroke-width="3" stroke-linejoin="round"/><circle cx="'+F.X(n).toFixed(1)+'" cy="'+F.Y(k / n).toFixed(1)+'" r="6" fill="'+SUN_C+'" stroke="'+INK+'" stroke-width="2"/>';
+    svg.innerHTML = g;
+    face(n ? seq[n - 1] : null, spin);
+    $('#k3read').innerHTML = n ? fmt(n) + (n === 1 ? ' flip, ' : ' flips, ') + fmt(k) + ' heads<small>Share of heads: ' + pct(k / n) + '</small>' : 'No flips yet<small>Press “Flip 1”.</small>';
+    $('#k3strip').innerHTML = seq.slice(-24).map(h => '<span class="'+(h ? 'h' : 't')+'">'+(h ? 'H' : 'T')+'</span>').join('');
+    if (n >= 100) $('#k3take').classList.remove('late');
+  }
+  function add(m){ for (let i = 0; i < m && seq.length < 5000; i++) seq.push(flip()); draw(true); addXP('machine' + (m >= 100 ? 'c' : m >= 10 ? 'x' : 'i')); }
+  $('#k3f1').addEventListener('click', () => add(1));
+  $('#k3f10').addEventListener('click', () => add(10));
+  $('#k3f100').addEventListener('click', () => add(100));
+  $('#k3reset').addEventListener('click', () => { seq = []; draw(false); });
+  draw(false);
+})();
+
+/* =========================================================== 4. thirty machines */
+(function thirty(){
+  const svg = $('#k4'); let M = null, shown = 0;
+  function fresh(){ M = Array.from({length:30}, () => Array.from({length:1000}, flip)); }
+  function draw(n){
+    if (!M) fresh();
+    const F = frame2({W:640, H:300, L:58, B:48, T:12, X:LOGX(1, 1000), y0:0, y1:1, xt:[1, 10, 100, 1000], fx:v => fmt(v), yt:[0, .2, .4, .6, .8, 1], fy:v => Math.round(100 * v) + '%', xlab:'number of flips (each step is ten times more)', xlo:38});
+    let g = '<rect x="'+F.L+'" y="'+F.Y(.6).toFixed(1)+'" width="'+F.AW+'" height="'+(F.Y(.4) - F.Y(.6)).toFixed(1)+'" fill="'+SOFT+'"/>' + F.g;
+    g += '<text x="'+(F.L + 8)+'" y="'+(F.Y(.6) + 16).toFixed(1)+'" style="font-weight:700;fill:'+INK+'">40% to 60%</text>';
+    let inside = 0;
+    if (n){
+      M.forEach(s => { const part = s.slice(0, n); g += '<polyline points="'+runPts(part, F.X, F.Y, 4)+'" fill="none" stroke="'+DEEP+'" stroke-width="1.6" opacity=".38"/>'; });
+      M.forEach(s => { const sh = sum(s.slice(0, n)) / n, ok = sh >= .4 && sh <= .6; if (ok) inside++; g += '<circle cx="'+F.X(n).toFixed(1)+'" cy="'+F.Y(sh).toFixed(1)+'" r="4.6" fill="'+(ok ? OKC : NOC)+'" stroke="'+INK+'" stroke-width="1.2"/>'; });
+    }
+    svg.innerHTML = g;
+    $('#k4read').textContent = n ? inside + ' of 30 machines end between 40% and 60%' : 'Pick how many flips.';
+    $$('#k4seg button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n ? 'true' : 'false'));
+    if (n === 1000) $('#k4take').classList.remove('late');
+  }
+  $$('#k4seg button').forEach(b => b.addEventListener('click', () => { const n = +b.dataset.n; if (n === shown) fresh(); shown = n; draw(n); addXP('thirty' + n); }));
+  miniQuiz($('#k4q'), [{q:'After 1,000 flips, how many of the 30 machines will end between 40% and 60% heads?', o:['About half', 'About two in three', 'All 30, or very nearly'], a:2, why:'After 1,000 flips a fair coin almost never strays that far from half. Run it, then try 10 flips.'}], 'k4');
+  ENTER.s4 = () => { if (!shown) draw(0); };
+  draw(0);
+})();
+
+/* =========================================================== 5. count the slices or run the machine */
+const SPIN8 = ['Mango', 'Taro', 'Matcha', 'Mango', 'Taro', 'Strawberry', 'Matcha', 'Lychee'];
+(function devices(){
+  const D = {
+    coin:{p:.5, name:'heads', count:'2 equal sides, 1 is heads: <b>P(heads) = 1 ÷ 2 = 50%</b>.', pic:() => coinFace(1, 70, 70, 56)},
+    die:{p:1/6, name:'a six', count:'6 equal faces, 1 shows six: <b>P(six) = 1 ÷ 6 ≈ 16.7%</b>.', pic:() => { let g = '<rect x="18" y="18" width="104" height="104" rx="20" fill="#fff" stroke="'+INK+'" stroke-width="3"/>'; [[45, 45], [45, 70], [45, 95], [95, 45], [95, 70], [95, 95]].forEach(([x, y]) => { g += '<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+INK+'"/>'; }); return g; }},
+    spin:{p:2/8, name:'mango', count:'8 equal slices, 2 are mango: <b>P(mango) = 2 ÷ 8 = 25%</b>.', pic:() => spinnerG(SPIN8.map(f => FL[f]), 70, 70, 60, {needle:-1.2})},
+    disc:{p:.679, name:'“heads”', count:'A wooden disc with lead on one face. The two faces are not equally likely, and nothing can be counted. <b>Only the long run can tell.</b>', pic:() => '<ellipse cx="70" cy="78" rx="58" ry="22" fill="#9A8FAE" stroke="'+INK+'" stroke-width="3"/><ellipse cx="70" cy="66" rx="58" ry="22" fill="#D9B38C" stroke="'+INK+'" stroke-width="3"/><text x="70" y="72" text-anchor="middle" style="font-weight:700;font-size:15px;fill:'+INK+'">wood</text><text x="70" y="114" text-anchor="middle" style="font-weight:700;font-size:13px;fill:'+INK+'">lead underneath</text>'},
+  };
+  let dev = 'coin', seq = [];
+  const svg = $('#k5');
+  function draw(){
+    const d = D[dev], n = seq.length;
+    $('#k5pic').innerHTML = d.pic();
+    $('#k5count').innerHTML = d.count;
+    const F = frame2({W:640, H:220, L:58, B:44, T:12, x0:0, x1:1000, y0:0, y1:1, xt:[0, 250, 500, 750, 1000], fx:v => fmt(v), yt:[0, .25, .5, .75, 1], fy:v => (100 * v) + '%', xlab:'number of runs', xlo:36});
+    let g = F.g;
+    if (dev !== 'disc' || n) g += '<line x1="'+F.L+'" x2="'+(F.L + F.AW)+'" y1="'+F.Y(d.p).toFixed(1)+'" y2="'+F.Y(d.p).toFixed(1)+'" stroke="'+DEEP+'" stroke-width="2" stroke-dasharray="7 6"/><text x="'+(F.L + F.AW - 4)+'" y="'+(F.Y(d.p) - 8).toFixed(1)+'" text-anchor="end" style="fill:'+DEEP+';font-weight:700">'+(dev === 'disc' ? 'about 68%' : pct(d.p))+'</text>';
+    if (n) g += '<polyline points="'+runPts(seq, F.X, F.Y, 2)+'" fill="none" stroke="'+DEEP+'" stroke-width="2.6"/><circle cx="'+F.X(n).toFixed(1)+'" cy="'+F.Y(sum(seq) / n).toFixed(1)+'" r="5.5" fill="'+SUN_C+'" stroke="'+INK+'" stroke-width="2"/>';
+    svg.innerHTML = g;
+    $('#k5note').textContent = n ? 'After 1,000 runs: ' + fmt(sum(seq)) + ' times ' + d.name + ', a share of ' + pct(sum(seq) / n) + '.' + (dev === 'disc' ? ' (Simulated with the share Kerrich found for his real disc.)' : '') : 'The line will show the running share of ' + d.name + '.';
+    $$('#k5seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.d === dev ? 'true' : 'false'));
+  }
+  $$('#k5seg button').forEach(b => b.addEventListener('click', () => { dev = b.dataset.d; seq = []; draw(); }));
+  $('#k5run').addEventListener('click', () => { const p = D[dev].p; seq = Array.from({length:1000}, () => Math.random() < p ? 1 : 0); draw(); addXP('dev' + dev); });
+  draw();
+})();
+
+/* =========================================================== 6. twist: streaks */
+function runsOf(seq, L){ const out = []; let s = 0; for (let i = 1; i <= seq.length; i++){ if (i === seq.length || seq[i] !== seq[s]){ if (i - s >= L) out.push([s, i - 1]); s = i; } } return out; }
+function longest(seq){ let b = 1, c = 1; for (let i = 1; i < seq.length; i++){ c = seq[i] === seq[i - 1] ? c + 1 : 1; if (c > b) b = c; } return b; }
+(function streaks(){
+  let many = {n:0, hit:0};
+  function show(seq){
+    const R = runsOf(seq, 5), inRun = new Set(); R.forEach(([a, b]) => { for (let i = a; i <= b; i++) inRun.add(i); });
+    $('#k6grid').innerHTML = seq.map((h, i) => '<span class="'+(h ? 'h' : 't')+(inRun.has(i) ? ' run' : '')+'">'+(h ? 'H' : 'T')+'</span>').join('');
+    $('#k6grid').setAttribute('aria-label', 'One hundred flips. Longest run: ' + longest(seq) + '. Runs of five or more: ' + R.length + '.');
+    return R.length;
+  }
+  function one(){ const s = Array.from({length:100}, flip), r = show(s); $('#k6read').innerHTML = 'Longest run: <b>' + longest(s) + '</b>. Runs of 5 or more: <b>' + r + '</b>.' + (many.n ? ' So far: ' + many.hit + ' of ' + many.n + ' strings had one.' : ''); addXP('streak1'); }
+  $('#k6one').addEventListener('click', one);
+  $('#k6many').addEventListener('click', () => {
+    let last; for (let t = 0; t < 200; t++){ last = Array.from({length:100}, flip); many.n++; if (runsOf(last, 5).length) many.hit++; }
+    show(last); $('#k6read').innerHTML = '<b>' + many.hit + ' of ' + fmt(many.n) + '</b> strings of 100 flips had a run of 5 or more: ' + pct(many.hit / many.n) + '.';
+    $('#k6take').classList.remove('late'); addXP('streak2');
+  });
+  miniQuiz($('#k6q'), [{q:'In 100 fair flips, how often is there a run of 5 or more of the same result?', o:['Rarely: about 1 time in 10', 'About half the time', 'Almost always: more than 9 times in 10'], a:2, why:'Exactly 97.2% of all strings of 100 fair flips contain a run of 5 or more. Press “Do it 200 times” to count it yourself.'}], 'k6');
+  const R0 = rng(2101); show(Array.from({length:100}, () => R0() < .5 ? 1 : 0));
+})();
+
+/* =========================================================== 7. trap: is tails due? */
+(function trap(){
+  const svg = $('#k7');
+  function draw(h, t){
+    const F = frame2({W:640, H:260, L:150, B:36, T:20, R:90, x0:0, x1:1, y0:0, y1:1});
+    const tot = h + t, rows = [['Next was heads', h, SUN_C], ['Next was tails', t, '#fff']];
+    let g = '';
+    rows.forEach(([lab, v, c], i) => {
+      const y = 46 + i * 92, w = tot ? (v / tot) * 400 : 0;
+      g += '<text x="140" y="'+(y + 34)+'" text-anchor="end" style="font-weight:700;font-size:16px;fill:'+INK+'">'+lab+'</text>';
+      g += '<rect x="150" y="'+y+'" width="400" height="54" rx="10" fill="'+DRY+'"/>';
+      if (tot) g += '<rect class="growbar" x="150" y="'+y+'" width="'+w.toFixed(1)+'" height="54" rx="10" fill="'+c+'" stroke="'+INK+'" stroke-width="2"/><text x="'+(158 + w).toFixed(1)+'" y="'+(y + 34)+'" style="font-weight:700;font-size:16px;fill:'+INK+'">'+fmt(v)+' ('+pct(v / tot)+')</text>';
+    });
+    g += '<line x1="350" x2="350" y1="30" y2="228" stroke="'+DEEP+'" stroke-width="2" stroke-dasharray="6 5"/><text x="350" y="248" text-anchor="middle" style="fill:'+DEEP+';font-weight:700">half</text>';
+    svg.innerHTML = g;
+  }
+  $('#k7run').addEventListener('click', () => {
+    const s = Array.from({length:20000}, flip); let h = 0, t = 0, run = 0;
+    for (let i = 0; i < s.length; i++){ if (run >= 5){ if (s[i]) h++; else t++; } run = s[i] ? run + 1 : 0; }
+    draw(h, t); $('#k7read').textContent = fmt(h + t) + ' moments came right after five heads in a row.'; addXP('trap');
+  });
+  miniQuiz($('#k7q'), [{q:'After five heads in a row, the next flip of a fair coin is…', o:['More likely tails: it has to even out', 'More likely heads: the coin is hot', 'Still 50–50'], a:2, why:'The coin can’t remember the last five flips. Press “Hunt” and count what came right after every five-heads streak.'}], 'k7');
+  draw(0, 0);
+})();
+
+/* =========================================================== 8. sample space and events */
+(function space(){
+  const coin2 = (a, b) => '<svg viewBox="0 0 64 34" aria-hidden="true"><g>'+coinFace(a, 17, 17, 14)+'</g><g>'+coinFace(b, 47, 17, 14)+'</g></svg>';
+  const die = n => { const P = {1:[[17, 17]], 2:[[10, 10], [24, 24]], 3:[[9, 9], [17, 17], [25, 25]], 4:[[10, 10], [24, 10], [10, 24], [24, 24]], 5:[[9, 9], [25, 9], [17, 17], [9, 25], [25, 25]], 6:[[10, 8], [10, 17], [10, 26], [24, 8], [24, 17], [24, 26]]}; return '<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1.5" y="1.5" width="31" height="31" rx="6" fill="#fff" stroke="'+INK+'" stroke-width="2"/>'+P[n].map(([x, y]) => '<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+INK+'"/>').join('')+'</svg>'; };
+  const E = {
+    c1:{lab:'Flip one coin', out:[['H', '<svg viewBox="0 0 34 34" aria-hidden="true">'+coinFace(1, 17, 17, 14)+'</svg>'], ['T', '<svg viewBox="0 0 34 34" aria-hidden="true">'+coinFace(0, 17, 17, 14)+'</svg>']], ev:[['Heads', ['H']]], eq:true},
+    c2:{lab:'Flip two coins', out:[['HH', coin2(1, 1)], ['HT', coin2(1, 0)], ['TH', coin2(0, 1)], ['TT', coin2(0, 0)]], ev:[['At least one head', ['HH', 'HT', 'TH']], ['One of each', ['HT', 'TH']], ['Two heads', ['HH']]], eq:true},
+    die:{lab:'Roll one die', out:[1, 2, 3, 4, 5, 6].map(n => [String(n), die(n)]), ev:[['An even number', ['2', '4', '6']], ['More than 4', ['5', '6']], ['A seven', []]], eq:true},
+    cust:{lab:'The next customer’s flavor', out:FL5.map(f => [f, cupSVG(f, 'M', 26)]), ev:[['A fruit flavor', ['Mango', 'Strawberry', 'Lychee']]], eq:false},
+  };
+  let cur = 'c2', evi = null;
+  function draw(){
+    const e = E[cur], ev = evi == null ? null : e.ev[evi], inE = new Set(ev ? ev[1] : []);
+    $('#k8tiles').innerHTML = '<p class="minihead" style="grid-column:1/-1">'+e.lab+': S = { '+e.out.map(o => o[0]).join(', ')+' }</p>' + e.out.map(([n, pic]) => '<div class="stile'+(inE.has(n) ? ' in' : '')+'">'+pic+'<span>'+n+'</span></div>').join('');
+    $('#k8ev').innerHTML = '<span class="minihead" style="margin:0">Event:</span>' + e.ev.map((x, i) => '<button class="btn sm" type="button" data-i="'+i+'" aria-pressed="'+(i === evi)+'">'+x[0]+'</button>').join('');
+    $$('#k8ev button').forEach(b => b.addEventListener('click', () => { evi = +b.dataset.i; draw(); addXP('ev' + cur + evi); }));
+    let r = 'The sample space lists ' + e.out.length + ' outcomes. Pick an event.';
+    if (ev){
+      const k = ev[1].length, N = e.out.length;
+      if (cur === 'cust') r = '<span class="big">3 of the 5 outcomes, but not 3 ÷ 5.</span><small>Customers don’t pick flavors equally often. On Saturday 14 + 8 + 2 = 24 of 40 cups were fruit flavors: a relative frequency of 60%.</small>';
+      else if (k === 0) r = '<span class="big">0 of '+N+' outcomes: P = 0.</span><small>An event with no outcomes can’t happen.</small>';
+      else r = '<span class="big">'+k+' of '+N+' equally likely outcomes: P = '+k+' ÷ '+N+' = '+pct(k / N)+'</span>' + (cur === 'c2' && evi === 1 ? '<small>HT and TH are two different outcomes, so “one of each” is twice as likely as “two heads”.</small>' : '<small>'+ev[1].join(', ')+'</small>');
+    }
+    $('#k8read').innerHTML = r;
+    $$('#k8seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.e === cur ? 'true' : 'false'));
+  }
+  $$('#k8seg button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.e; evi = null; draw(); }));
+  draw();
+})();
+
+/* =========================================================== 9. the menu tree */
+(function tree(){
+  const svg = $('#k9'), SZN = ['S', 'M', 'L'], TMP = ['iced', 'hot'], ICE = '#A9BCF2', HOT = '#F0896A';
+  let step = 1, sel = null;
+  function draw(){
+    const fy = i => 30 + i * 60, sy = (i, j) => 10 + (i * 3 + j) * 20, ly = (i, j, k) => 5 + ((i * 3 + j) * 2 + k) * 10;
+    let g = '';
+    const path = sel;
+    g += '<text x="20" y="'+(fy(2) + 5)+'" style="font-weight:700;fill:'+INK+'">drink</text>';
+    FL5.forEach((f, i) => {
+      const hot1 = path && path[0] === i;
+      g += '<line x1="70" y1="'+fy(2)+'" x2="150" y2="'+fy(i)+'" stroke="'+(hot1 ? DEEP : LINE)+'" stroke-width="'+(hot1 ? 4 : 2)+'"/>';
+      if (step >= 2) SZN.forEach((z, j) => {
+        const hot2 = hot1 && path[1] === j;
+        g += '<line x1="196" y1="'+fy(i)+'" x2="330" y2="'+sy(i, j)+'" stroke="'+(hot2 ? DEEP : LINE)+'" stroke-width="'+(hot2 ? 4 : 1.6)+'"/>';
+        if (step >= 3) TMP.forEach((t, k) => { const hot3 = hot2 && path[2] === k; g += '<line x1="346" y1="'+sy(i, j)+'" x2="470" y2="'+ly(i, j, k)+'" stroke="'+(hot3 ? DEEP : LINE)+'" stroke-width="'+(hot3 ? 3.5 : 1.2)+'"/>'; });
+      });
+    });
+    FL5.forEach((f, i) => {
+      g += '<g class="tnode" data-p="'+i+'" tabindex="'+(step === 1 ? 0 : -1)+'" role="button" aria-label="'+f+'"><circle cx="164" cy="'+fy(i)+'" r="15" fill="'+FL[f]+'" stroke="'+INK+'" stroke-width="2"/><text x="186" y="'+(fy(i) - 18)+'" style="font-size:12.5px;font-weight:700;fill:'+INK+'">'+f+'</text></g>';
+      if (step >= 2) SZN.forEach((z, j) => {
+        g += '<g class="tnode" data-p="'+i+','+j+'" tabindex="'+(step === 2 ? 0 : -1)+'" role="button" aria-label="'+f+', size '+z+'"><circle cx="338" cy="'+sy(i, j)+'" r="9" fill="#fff" stroke="'+INK+'" stroke-width="1.6"/><text x="338" y="'+(sy(i, j) + 4)+'" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:'+INK+'">'+z+'</text></g>';
+        if (step >= 3) TMP.forEach((t, k) => { g += '<g class="tnode" data-p="'+i+','+j+','+k+'" tabindex="0" role="button" aria-label="'+f+', size '+z+', '+t+'"><rect x="472" y="'+(ly(i, j, k) - 4)+'" width="22" height="8" rx="3" fill="'+(k ? HOT : ICE)+'" stroke="'+INK+'" stroke-width="1.1"/></g>'; });
+      });
+    });
+    if (step >= 3) g += '<rect x="520" y="120" width="14" height="10" rx="3" fill="'+ICE+'" stroke="'+INK+'" stroke-width="1.1"/><text x="540" y="129" style="font-size:13px">iced</text><rect x="520" y="140" width="14" height="10" rx="3" fill="'+HOT+'" stroke="'+INK+'" stroke-width="1.1"/><text x="540" y="149" style="font-size:13px">hot</text>';
+    const cnt = [5, 15, 30][step - 1];
+    g += '<text x="'+[164, 338, 483][step - 1]+'" y="320" text-anchor="middle" style="font-family:var(--font-display);font-weight:800;font-size:17px;fill:'+DEEP+'">'+cnt+'</text>';
+    svg.innerHTML = g;
+    $('#k9form').innerHTML = ['5 drinks so far', '5 × 3 = <span class="big">15</span> drinks so far', '5 × 3 × 2 = <span class="big">30</span> drinks'][step - 1];
+    $$('#k9seg button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === step ? 'true' : 'false'));
+    $$('.tnode', svg).forEach(n => { const act = () => { const p = n.dataset.p.split(',').map(Number); sel = p; draw(); $('#k9read').textContent = 'One drink: ' + [FL5[p[0]], p.length > 1 ? 'size ' + SZN[p[1]] : '', p.length > 2 ? TMP[p[2]] : ''].filter(Boolean).join(', ') + '. Choose another end to read another.'; addXP('tree'); }; n.addEventListener('click', act); n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); act(); } }); });
+  }
+  $$('#k9seg button').forEach(b => b.addEventListener('click', () => { step = +b.dataset.s; sel = null; draw(); $('#k9read').textContent = 'Tap the end of a branch to read one drink.'; if (step === 3) addXP('tree3'); }));
+  draw();
+})();
+
+/* =========================================================== 10. order or not */
+(function order(){
+  const svg = $('#k10'); let mode = 'board';
+  const x0 = 176, y0 = 58, cw = 84, ch = 50;
+  function draw(){
+    let g = '';
+    g += '<text x="'+(x0 + 2.5 * cw)+'" y="20" text-anchor="middle" style="font-weight:700;fill:'+INK+'">'+(mode === 'board' ? '#2 on the board' : 'second flavor')+'</text>';
+    g += '<text transform="translate(18 '+(y0 + 2.5 * ch)+') rotate(-90)" text-anchor="middle" style="font-weight:700;fill:'+INK+'">'+(mode === 'board' ? '#1 on the board' : 'first flavor')+'</text>';
+    FL5.forEach((f, j) => { g += '<rect x="'+(x0 + j * cw + 30)+'" y="30" width="22" height="22" rx="5" fill="'+FL[f]+'" stroke="'+INK+'" stroke-width="1.4"/>'; });
+    FL5.forEach((f, i) => { g += '<text x="'+(x0 - 12)+'" y="'+(y0 + i * ch + 30)+'" text-anchor="end" style="font-size:13.5px;font-weight:700;fill:'+INK+'">'+f+'</text>'; });
+    FL5.forEach((a, i) => FL5.forEach((b, j) => {
+      const x = x0 + j * cw, y = y0 + i * ch;
+      if (i === j){ g += '<rect x="'+(x + 4)+'" y="'+(y + 4)+'" width="'+(cw - 8)+'" height="'+(ch - 8)+'" rx="8" fill="none" stroke="'+LINE+'" stroke-width="1.5" stroke-dasharray="4 4"/>'; return; }
+      const lower = i > j, gone = mode === 'mix' && lower;
+      const dx = lower ? (i - j) * cw : 0, dy = lower ? (j - i) * ch : 0;
+      g += '<g class="pcell'+(lower ? ' low' : '')+'" style="transform:translate('+(gone ? dx : 0)+'px,'+(gone ? dy : 0)+'px);opacity:'+(gone ? 0 : 1)+'">'
+        + '<rect x="'+(x + 4)+'" y="'+(y + 4)+'" width="'+(cw - 8)+'" height="'+(ch - 8)+'" rx="8" fill="#fff" stroke="'+INK+'" stroke-width="1.6"/>'
+        + '<rect x="'+(x + 14)+'" y="'+(y + 13)+'" width="24" height="24" rx="5" fill="'+FL[a]+'" stroke="'+INK+'" stroke-width="1.3"/><rect x="'+(x + 44)+'" y="'+(y + 13)+'" width="24" height="24" rx="5" fill="'+FL[b]+'" stroke="'+INK+'" stroke-width="1.3"/>'
+        + (mode === 'board' ? '<text x="'+(x + 26)+'" y="'+(y + 30)+'" text-anchor="middle" style="font-size:11px;font-weight:800;fill:'+INK+'">1</text><text x="'+(x + 56)+'" y="'+(y + 30)+'" text-anchor="middle" style="font-size:11px;font-weight:800;fill:'+INK+'">2</text>' : '')
+        + '</g>';
+    }));
+    g += '<text x="'+(x0 + 2.5 * cw)+'" y="'+(y0 + 5 * ch + 18)+'" text-anchor="middle" style="font-family:var(--font-display);font-weight:800;font-size:18px;fill:'+DEEP+'">'+(mode === 'board' ? '20 boards' : '10 mixes: each pair now counted once')+'</text>';
+    svg.innerHTML = g;
+    $('#k10form').innerHTML = mode === 'board' ? 'Board: 5 × 4 = <span class="big">20</span> ways' : 'Mix: 20 ÷ 2 = <span class="big">10</span> ways';
+    $$('#k10seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mode ? 'true' : 'false'));
+  }
+  $$('#k10seg button').forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; draw(); addXP('order' + mode); }));
+  draw();
+})();
+
+/* =========================================================== 11. name it */
+(function nameIt(){
+  const P = [
+    {a:'You flipped, rolled or spun: something that can end in more than one way.', n:'Experiment', s:'a process with well-defined outcomes', f:'expérience aléatoire'},
+    {a:'You listed every ending once: {HH, HT, TH, TT}.', n:'Sample space', s:'S = the set of all outcomes', f:'univers (ensemble des résultats)'},
+    {a:'“At least one head” grouped 3 of those endings.', n:'Event', s:'a set of outcomes', f:'événement'},
+    {a:'5 flavors, 3 sizes, iced or hot: you multiplied.', n:'Counting rule for multi-step experiments', s:'(n₁)(n₂)…(n_k)', f:'règle de multiplication'},
+    {a:'#1 and #2 on the board: 20 ways.', n:'Permutations (order matters)', s:'P = N! ÷ (N − n)!', f:'arrangements'},
+    {a:'Two-flavor mixes: 10 ways.', n:'Combinations (order does not matter)', s:'C = N! ÷ (n! (N − n)!)', f:'combinaisons'},
+    {a:'2 mango slices out of 8 equal slices.', n:'Classical method', s:'equally likely outcomes: count and divide', f:'méthode classique'},
+    {a:'Rain on 3 of the last 10 Saturdays; the long-run machine.', n:'Relative frequency method', s:'share of many repeats', f:'méthode des fréquences relatives'},
+    {a:'Lina: “80% sure it will sell out.”', n:'Subjective method', s:'a judgement from what you know', f:'méthode subjective'},
+  ];
+  const host = $('#nameit'); let sel = null, done = 0;
+  const order = shuffle(P.map((_, i) => i));
+  const sub = t => t.replace(/n₁/g, 'n<sub>1</sub>').replace(/n₂/g, 'n<sub>2</sub>').replace(/n_k/g, 'n<sub>k</sub>');
+  host.innerHTML = '<div class="col">' + P.map((p, i) => '<button type="button" class="nact" data-i="'+i+'" aria-pressed="false">'+p.a+'</button>').join('') + '</div><div class="col">' + order.map(i => '<button type="button" class="nname" data-i="'+i+'">'+P[i].n+'</button>').join('') + '</div>';
+  $$('.nact', host).forEach(b => b.addEventListener('click', () => { if (b.classList.contains('done')) return; sel = +b.dataset.i; $$('.nact', host).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); }));
+  $$('.nname', host).forEach(b => b.addEventListener('click', () => {
+    if (sel == null){ $('#namescore').textContent = 'Tap a card on the left first.'; return; }
+    const i = +b.dataset.i;
+    if (i === sel){
+      const act = $('.nact[data-i="'+i+'"]', host);
+      act.classList.add('done'); act.setAttribute('aria-pressed', 'false'); act.innerHTML = '<b>'+P[i].n+': <span class="sym2">'+sub(P[i].s)+'</span></b><i>In French: '+P[i].f+'</i>';
+      b.disabled = true; sel = null; done++; addXP('name' + i);
+      $('#namescore').textContent = done + ' of 9' + (done === 9 ? '. All named!' : '');
+      if (done === 9) confetti();
+    } else { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); $('#namescore').textContent = 'Not that one. Try another name.'; }
+  }));
+})();
+
+/* =========================================================== 12. two rules */
+(function rules(){
+  const C = [
+    {v:[.35, .25, .20, .15, .05], a:0, why:'Each number is between 0 and 1, and they add up to exactly 1.'},
+    {v:[.40, .30, .20, .20, .10], a:1, why:'They add up to 1.20. All outcomes together must make exactly 1.'},
+    {v:[.50, .50, .10, -.10, 0], a:1, why:'They add up to 1, but matcha gets −0.10. No probability can be below 0.'},
+    {v:[1, 0, 0, 0, 0], a:0, why:'A strange guess (“certainly mango”), but it keeps both rules. A probability of 0 is allowed.'},
+  ];
+  const host = $('#k12');
+  C.forEach((c, ci) => {
+    const tot = sum(c.v);
+    const O0 = 44, U = 200;
+    let bar = '<svg class="chart" viewBox="0 0 300 64" aria-hidden="true"><line x1="'+(O0 + U)+'" x2="'+(O0 + U)+'" y1="4" y2="44" stroke="'+DEEP+'" stroke-width="2" stroke-dasharray="4 3"/><text x="'+(O0 + U)+'" y="60" text-anchor="middle" style="font-weight:700;fill:'+DEEP+'">1</text>';
+    let x = O0; c.v.forEach((p, i) => { if (p > 0){ const w = p * U; bar += '<rect x="'+x.toFixed(1)+'" y="12" width="'+w.toFixed(1)+'" height="26" fill="'+FL[FL5[i]]+'" stroke="'+INK+'" stroke-width="1.2"/>'; x += w; } });
+    c.v.forEach((p, i) => { if (p < 0) bar += '<rect x="'+(O0 + p * U).toFixed(1)+'" y="12" width="'+(-p * U).toFixed(1)+'" height="26" fill="'+NOC+'" stroke="'+INK+'" stroke-width="1.2"/><text x="'+(O0 + p * U / 2).toFixed(1)+'" y="60" text-anchor="middle" style="font-weight:700;fill:'+NOC+'">below 0</text>'; });
+    bar += '<line x1="'+O0+'" x2="'+O0+'" y1="4" y2="44" stroke="'+INK+'" stroke-width="2"/>' + (c.v.some(p => p < 0) ? '' : '<text x="'+O0+'" y="60" text-anchor="middle" style="font-weight:700">0</text>') + '</svg>';
+    const card = el('div', 'rcard', '<p>Guess '+'ABCD'[ci]+'</p><div class="pvals">'+c.v.map((p, i) => '<span><i style="background:'+FL[FL5[i]]+'"></i>'+FL5[i]+' '+(p < 0 ? '−' : '')+Math.abs(p).toFixed(2)+'</span>').join('')+'</div>'+bar+'<div class="rb"><button class="btn sm" type="button" data-j="0">Passes both rules</button><button class="btn sm" type="button" data-j="1">Breaks a rule</button></div><p class="rwhy" aria-live="polite"></p>');
+    const bs = $$('button', card);
+    bs.forEach(b => b.addEventListener('click', () => {
+      const j = +b.dataset.j, ok = j === c.a;
+      bs.forEach((x, k) => { x.disabled = true; if (k === c.a) x.classList.add('right'); if (k === j && !ok) x.classList.add('wrong'); });
+      card.classList.add(ok ? 'ok' : 'bad');
+      $('.rwhy', card).innerHTML = '<b>'+(ok ? 'Yes.' : 'Look again.')+'</b> Total: '+tot.toFixed(2)+'. '+c.why;
+      if (ok) addXP('rule' + ci);
+    }));
+    host.appendChild(card);
+  });
+})();
+
+/* =========================================================== 13. real data: 30% of what? */
+(function rain(){
+  const svg = $('#k13'); let sorted = false, days = null;
+  function make(){ const idx = shuffle([...Array(1000).keys()]); days = new Array(1000).fill(0); idx.slice(0, 300).forEach(i => { days[i] = 1; }); }
+  function draw(){
+    if (!days) make();
+    let g = '';
+    if (!sorted){
+      for (let i = 0; i < 1000; i++){ const c = i % 50, r = Math.floor(i / 50); g += '<rect class="dd2" x="'+(20 + c * 12)+'" y="'+(14 + r * 12)+'" width="10" height="10" rx="2" fill="'+(days[i] ? DEEP : DRY)+'"/>'; }
+      g += '<text x="320" y="282" text-anchor="middle" style="font-weight:700;fill:'+INK+'">1,000 days like tomorrow, in no order</text>';
+      g += '<rect x="196" y="298" width="12" height="12" rx="2" fill="'+DEEP+'"/><text x="214" y="309" style="font-size:13px">rain, even a little</text><rect x="340" y="298" width="12" height="12" rx="2" fill="'+DRY+'"/><text x="358" y="309" style="font-size:13px">no rain</text>';
+    } else {
+      let r = 0, d = 0;
+      for (let i = 0; i < 1000; i++){
+        if (days[i]){ const c = r % 15, w = Math.floor(r / 15); g += '<rect x="'+(20 + c * 12)+'" y="'+(14 + w * 12)+'" width="10" height="10" rx="2" fill="'+DEEP+'"/>'; r++; }
+        else { const c = d % 35, w = Math.floor(d / 35); g += '<rect x="'+(212 + c * 12)+'" y="'+(14 + w * 12)+'" width="10" height="10" rx="2" fill="'+DRY+'"/>'; d++; }
+      }
+      g += '<text x="109" y="282" text-anchor="middle" style="font-family:var(--font-display);font-weight:800;font-size:22px;fill:'+DEEP+'">300 rain</text><text x="420" y="282" text-anchor="middle" style="font-family:var(--font-display);font-weight:800;font-size:22px;fill:'+INK+'">700 no rain</text>';
+      g += '<text x="320" y="312" text-anchor="middle" style="font-weight:700;fill:'+INK+'">300 of 1,000 = 30%: that is what the forecast counts</text>';
+    }
+    svg.innerHTML = g;
+    $('#k13sort').textContent = sorted ? 'Mix them again' : 'Sort the 1,000 days';
+    $('#k13read').textContent = sorted ? 'Each day either gets rain or it doesn’t. The 30% is a count over many such days.' : '';
+  }
+  $('#k13sort').addEventListener('click', () => { sorted = !sorted; if (!sorted) make(); draw(); addXP('rain'); });
+  $('#k13survey').innerHTML = '<b>Real data.</b> In 2002, 750 people in the streets of five cities were asked what “30% chance of rain tomorrow” means [2]. Only in New York did most of them choose “on 30 of 100 days like tomorrow”, the meaning forecasters use. In Amsterdam, Berlin, Milan and Athens, “for 30% of the time” was the favorite answer, followed by “over 30% of the area”.';
+  draw();
+})();
+
+/* =========================================================== 14. real data: Kerrich */
+(function kerrich(){
+  const svg = $('#k14'); let view = 'share', runs = null;
+  function fresh(){ runs = Array.from({length:5}, () => Array.from({length:10000}, flip)); }
+  function draw(){
+    if (!runs) fresh();
+    let F, g;
+    if (view === 'share'){
+      F = frame2({W:640, H:280, L:64, B:48, T:14, R:28, X:LOGX(10, 10000), y0:.3, y1:.7, xt:[10, 100, 1000, 10000], fx:v => fmt(v), yt:[.3, .4, .5, .6, .7], fy:v => Math.round(100 * v) + '%', xlab:'number of flips (each step is ten times more)', xlo:38});
+      g = F.g + '<line x1="'+F.L+'" x2="'+(F.L + F.AW)+'" y1="'+F.Y(.5)+'" y2="'+F.Y(.5)+'" stroke="'+DEEP+'" stroke-width="1.8" stroke-dasharray="7 6"/>';
+      runs.forEach(s => { let k = 0; const pts = []; for (let i = 0; i < s.length; i++){ k += s[i]; const n = i + 1; if (n >= 10 && (n < 200 || n % 25 === 0)) pts.push(F.X(n).toFixed(1) + ',' + F.Y(Math.max(.3, Math.min(.7, k / n))).toFixed(1)); } g += '<polyline points="'+pts.join(' ')+'" fill="none" stroke="#9A8FAE" stroke-width="1.6"/>'; });
+      g += '<circle cx="'+F.X(10000).toFixed(1)+'" cy="'+F.Y(.5067).toFixed(1)+'" r="7" fill="'+SUN_C+'" stroke="'+INK+'" stroke-width="2.2"/><text x="'+(F.X(10000) - 12).toFixed(1)+'" y="'+(F.Y(.5067) - 12).toFixed(1)+'" text-anchor="end" style="font-weight:700;fill:'+INK+'">Kerrich: 50.67%</text>';
+      $('#k14read').innerHTML = '<span class="big">5,067 heads in 10,000 flips: 50.67%.</span><small>The simulated fair coins swing wide early on and squeeze toward 50%, like Kerrich’s real one.</small>';
+    } else {
+      const gaps = runs.map(s => { let k = 0; return s.map((h, i) => (k += h) - (i + 1) / 2); });
+      const mx = Math.max(100, ...gaps.map(a => Math.max(...a.map(Math.abs))));
+      const top = Math.ceil(mx / 50) * 50;
+      F = frame2({W:640, H:280, L:64, B:48, T:14, R:28, x0:0, x1:10000, y0:-top, y1:top, xt:[0, 2500, 5000, 7500, 10000], fx:v => fmt(v), yt:niceTicks(-top, top, 4), fy:v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v), xlab:'number of flips', xlo:38});
+      g = F.g + '<line x1="'+F.L+'" x2="'+(F.L + F.AW)+'" y1="'+F.Y(0)+'" y2="'+F.Y(0)+'" stroke="'+DEEP+'" stroke-width="1.8" stroke-dasharray="7 6"/>';
+      gaps.forEach(a => { const pts = []; for (let i = 0; i < a.length; i += 25) pts.push(F.X(i + 1).toFixed(1) + ',' + F.Y(a[i]).toFixed(1)); g += '<polyline points="'+pts.join(' ')+'" fill="none" stroke="#9A8FAE" stroke-width="1.6"/>'; });
+      g += '<circle cx="'+F.X(10000).toFixed(1)+'" cy="'+F.Y(67).toFixed(1)+'" r="7" fill="'+SUN_C+'" stroke="'+INK+'" stroke-width="2.2"/><text x="'+(F.X(10000) - 12).toFixed(1)+'" y="'+(F.Y(67) - 12).toFixed(1)+'" text-anchor="end" style="font-weight:700;fill:'+INK+'">Kerrich: +67</text>';
+      $('#k14read').innerHTML = '<span class="big">Heads minus half the flips: Kerrich ended at +67.</span><small>The gap in counts drifts and often grows. Only the share settles: 67 extra heads are just 0.67% of 10,000 flips.</small>';
+    }
+    svg.innerHTML = g;
+    $$('#k14seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view ? 'true' : 'false'));
+  }
+  $$('#k14seg button').forEach(b => b.addEventListener('click', () => { view = b.dataset.v; draw(); addXP('kv' + view); }));
+  $('#k14new').addEventListener('click', () => { fresh(); draw(); });
+  miniQuiz($('#k14q'), [{q:'After 10,000 flips Kerrich had 67 more heads than half. Did the coin “owe” him 67 tails?', o:['No: the count gap can drift; the share settles', 'Yes: tails were due', 'Yes: the coin must be unfair'], a:0, why:'For 10,000 fair flips, a gap of about 50 either way is ordinary (half the square root of 10,000). Nothing is owed. Switch to “Heads minus half the flips” to see gaps wander.'}], 'k14');
+  ENTER.s14 = () => draw();
+})();
+
+/* =========================================================== 15. arcade levels */
+const LEVELS = [
+  {id:'src', n:'Which method?', d:'Classical, relative frequency, or subjective', bg:'#F9B233', opts:['Classical', 'Relative frequency', 'Subjective'], items:[
+    {q:'A fair die: P(six) = 1/6.', a:0, why:'Six equally likely faces: count and divide.'},
+    {q:'500 bottle caps were tossed and 190 landed top-up, so P(top-up) ≈ 0.38.', a:1, why:'A share of many repeats: the relative frequency method.'},
+    {q:'A coach says: “We have a 70% chance to win the final.”', a:2, why:'A judgement from what the coach knows. Another coach could say 50%.'},
+    {q:'A raffle has 200 tickets and you hold 3: P(win) = 3/200.', a:0, why:'Every ticket is equally likely to be drawn: count and divide.'},
+    {q:'Last month 18 of 600 parcels arrived late, so P(late) ≈ 3%.', a:1, why:'Counted from the past: 18 ÷ 600 = 0.03.'},
+    {q:'An investor feels a 60% chance that a new shop survives five years.', a:2, why:'There is no list of equal chances and no long run of this shop: it is a judgement.'},
+    {q:'Lina’s spinner has 8 equal slices, 2 of them taro: P(taro) = 1/4.', a:0, why:'Equal slices: 2 ÷ 8 = 1/4.'},
+  ]},
+  {id:'ss', n:'Sample spaces', d:'List every ending, then group them', bg:'#A9BCF2', items:[
+    {q:'Roll one die. How many outcomes are in the sample space?', opts:['6', '1', '21'], a:0, why:'S = {1, 2, 3, 4, 5, 6}.'},
+    {q:'Flip two coins. How many outcomes are in the sample space?', opts:['4', '3', '2'], a:0, why:'HH, HT, TH, TT. HT and TH are different endings.'},
+    {q:'Flip two coins. The event “at least one head” contains…', opts:['3 outcomes', '2 outcomes', '1 outcome'], a:0, why:'HH, HT and TH.'},
+    {q:'Flip three coins. How many outcomes?', opts:['8', '6', '3'], a:0, why:'2 × 2 × 2 = 8.'},
+    {q:'Roll a die. “An even number” is made of how many outcomes?', opts:['3', '2', '1'], a:0, why:'2, 4 and 6. An event is a group of outcomes.'},
+    {q:'Two fair coins. Which is more likely?', opts:['One head and one tail', 'Two heads', 'They are equally likely'], a:0, why:'One of each has two outcomes (HT, TH); two heads has one (HH). So 2/4 against 1/4.'},
+    {q:'A sample space must list…', opts:['Every possible outcome, each once', 'Only the likely outcomes', 'The outcomes you saw today'], a:0, why:'All possible endings, none twice.'},
+  ]},
+  {id:'cnt', n:'Count it', d:'Multiply the steps; does order matter?', bg:'#D9B38C', items:[
+    {q:'3 breads and 4 fillings. How many different sandwiches?', opts:['12', '7', '64'], a:0, why:'Two steps: 3 × 4 = 12.'},
+    {q:'A code of 3 letters, each A or B (repeats allowed). How many codes?', opts:['8', '6', '9'], a:0, why:'2 × 2 × 2 = 8.'},
+    {q:'4 runners. In how many ways can gold and silver be given?', opts:['12', '6', '16'], a:0, why:'Order matters: 4 choices for gold, then 3 for silver: 4 × 3 = 12.'},
+    {q:'Pick 2 of 4 flavors for a mix (order does not matter). How many mixes?', opts:['6', '12', '8'], a:0, why:'4 × 3 = 12 ordered pairs, each counted twice: 12 ÷ 2 = 6.'},
+    {q:'Pick 3 of 5 toppings for one cup. How many choices?', opts:['10', '60', '15'], a:0, why:'C = 5! ÷ (3! × 2!) = 120 ÷ 12 = 10.'},
+    {q:'When does order matter?', opts:['When the picks get different places, like 1st and 2nd', 'When you pick a team of two', 'When you choose toppings for a cup'], a:0, why:'Places (1st, 2nd) make order matter: permutations. A team or a mix: combinations.'},
+    {q:'A PIN has 4 digits, repeats allowed. How many PINs?', opts:['10,000', '5,040', '40'], a:0, why:'10 × 10 × 10 × 10 = 10,000. Without repeats it would be 10 × 9 × 8 × 7 = 5,040.'},
+  ]},
+  {id:'req', n:'Valid or not?', d:'The two rules of every probability', bg:'#9BC255', opts:['Valid', 'Not valid'], items:[
+    {q:'P(rain) = 0.3 and P(no rain) = 0.7.', a:0, why:'Both between 0 and 1, and they add up to 1.'},
+    {q:'P(win) = 0.6, P(draw) = 0.3, P(lose) = 0.2.', a:1, why:'They add up to 1.1. The outcomes together must make exactly 1.'},
+    {q:'P(A) = 1.2.', a:1, why:'No probability can be above 1.'},
+    {q:'Mango 0.4, taro 0.3, matcha 0.3, strawberry 0, lychee 0.', a:0, why:'A probability of 0 is allowed, and the total is 1.'},
+    {q:'A bent coin: heads 0.55, tails 0.45.', a:0, why:'The outcomes don’t have to be equally likely. Both rules hold.'},
+    {q:'P(red) = −0.1 and P(blue) = 1.1.', a:1, why:'They add up to 1, but −0.1 is below 0.'},
+    {q:'Each of the six faces of a die: 0.2.', a:1, why:'6 × 0.2 = 1.2, more than 1.'},
+  ]},
+  {id:'lr', n:'Long run and streaks', d:'What the long run says, and what it doesn’t', bg:'#F7C4D2', items:[
+    {q:'A fair coin lands heads 5 times in a row. The next flip is…', opts:['Still 50% heads', 'More likely tails', 'More likely heads'], a:0, why:'The coin has no memory.'},
+    {q:'After 10 flips, the share of heads was 70%. After 10,000 flips you expect a share…', opts:['Close to 50%', 'Close to 70%', 'Exactly 50%'], a:0, why:'The share settles near 50%, but almost never exactly.'},
+    {q:'In 100 fair flips, a run of 5 or more of the same result is…', opts:['Very likely (97%)', 'Rare (3%)', 'About 50–50'], a:0, why:'97.2% of all strings of 100 fair flips have one.'},
+    {q:'Why does the share of heads settle?', opts:['Each new flip changes the share less and less', 'The coin makes up for its past', 'Heads become rarer over time'], a:0, why:'One flip out of 1,000 can move the share by at most 0.1 points.'},
+    {q:'A bottle cap is lopsided. How do you find P(top-up)?', opts:['Toss it many times and count', 'It has 2 sides, so 1/2', 'It can’t be done'], a:0, why:'The sides aren’t equally likely, so only the long run can tell.'},
+    {q:'Kerrich got 5,067 heads in 10,000 flips. The share is…', opts:['50.67%', '5.067%', '67%'], a:0, why:'5,067 ÷ 10,000 = 0.5067.'},
+    {q:'“30% chance of rain tomorrow” means…', opts:['On 30 of 100 days like tomorrow, it rains', 'It rains for 30% of the day', 'It rains over 30% of the town'], a:0, why:'The forecast counts a crowd of days like tomorrow.'},
+  ]},
+  {id:'boss', n:'Paint the spinner', d:'Boss: hit four targets with 8 slices', bg:'#E9718F', inv:true, boss:true},
+  {id:'lab', n:'Long-run lab', d:'A coin, a die, or your own spinner', bg:'#FFFFFF', tool:true},
+];
+(function arcade(){
+  const host = $('#arcade');
+  const SK = 't21-stars';
+  let best = sget(SK, {});
+  let play = null;
+  function starsHTML(n){ let s = ''; for (let k = 0; k < 3; k++) s += k < n ? '★' : '<span class="off">★</span>'; return s; }
+  const scn = host.closest('.scene');
+  const mini = '<svg viewBox="0 0 90 44" width="86" height="42" aria-hidden="true"><path d="M8 14 H22 M8 8 V20 M68 14 H82 M82 8 V20" stroke="'+INK+'" stroke-width="2"/><rect x="22" y="6" width="46" height="16" rx="3" fill="#DEE5FB" stroke="'+INK+'" stroke-width="2"/><path d="M40 6 V22" stroke="#D93A62" stroke-width="3"/><rect x="6" y="28" width="78" height="12" rx="4" fill="#2F55D4" stroke="'+INK+'" stroke-width="1.5"/><circle cx="58" cy="10" r="4" fill="#E8609E" stroke="'+INK+'" stroke-width="1.3"/></svg>';
+  function tiles(){
+    play = null; scn.classList.remove('playing');
+    host.innerHTML = '<div class="tiles">' + LEVELS.map((L, i) => '<button class="tile" type="button" data-i="'+i+'" style="background:'+L.bg+'"><span class="ln">'+(L.boss ? 'Final level' : L.tool ? 'Tool' : 'Level '+(i + 1))+'</span><span class="tn">'+L.n+'</span><span class="td">'+L.d+'</span>'+(L.tool ? '<span class="ts">'+mini+'</span>' : '<span class="ts" aria-label="'+(best[L.id] || 0)+' of 3 stars">'+starsHTML(best[L.id] || 0)+'</span>')+'</button>').join('') + '</div>';
+    $$('.tile', host).forEach(t => t.addEventListener('click', () => { const L = LEVELS[+t.dataset.i]; if (L.tool) lab(); else if (L.inv) inverse(L); else if (L.game) guessR(L); else start(L); }));
+  }
+  function start(L){
+    let qs;
+    if (L.boss){ qs = []; LEVELS.filter(x => x.items).forEach(x => x.items.forEach((it, j) => qs.push(Object.assign({}, it, {opts: it.opts || x.opts, own: !!it.opts, k: x.id + j})))); qs = shuffle(qs).slice(0, 10); }
+    else qs = shuffle(L.items.map((it, j) => Object.assign({}, it, {opts: it.opts || L.opts, own: !!it.opts, k: L.id + j})));
+    qs = qs.map(q => { if (!q.own) return q; const order = shuffle(q.opts.map((_, j) => j)); return Object.assign({}, q, {opts: order.map(j => q.opts[j]), a: order.indexOf(q.a)}); });
+    play = {L, qs, i:0, miss:0, streak:0}; scn.classList.add('playing');
+    question();
+  }
+  function question(){
+    const p = play, q = p.qs[p.i];
+    host.innerHTML = '<div class="card qpanel"><div class="qhead"><span class="lvl">'+p.L.n+'</span><span>Question '+(p.i + 1)+' of '+p.qs.length+'</span><span class="streak">'+FLAME+'Streak '+p.streak+'</span></div>'
+      + '<div class="qbar"><i style="width:'+(100*p.i/p.qs.length)+'%"></i></div>'
+      + '<div class="qtext">'+q.q+'</div>'
+      + '<div class="opts">'+q.opts.map((o, j) => '<button class="opt" type="button" data-j="'+j+'">'+o+'</button>').join('')+'</div>'
+      + '<div class="fb" aria-live="polite"></div>'
+      + '<div class="qnav"><button class="btn" type="button" data-act="quit">Back to levels</button><button class="btn sun" type="button" data-act="next" disabled>'+(p.i === p.qs.length - 1 ? 'See my stars' : 'Next question')+'</button></div></div>';
+    $$('.opt', host).forEach(b => b.addEventListener('click', () => answer(+b.dataset.j)));
+    $('[data-act="quit"]', host).addEventListener('click', tiles);
+    $('[data-act="next"]', host).addEventListener('click', () => { p.i++; if (p.i < p.qs.length) question(); else finish(); });
+    const first = $('.opt', host); if (first) first.focus({preventScroll:true});
+  }
+  function answer(j){
+    const p = play, q = p.qs[p.i], ok = j === q.a;
+    $$('.opt', host).forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add('right'); if (k === j && !ok) b.classList.add('wrong'); });
+    if (ok){ p.streak++; addXP('aq:' + q.k); } else { p.streak = 0; p.miss++; }
+    $('.streak', host).innerHTML = FLAME + 'Streak ' + p.streak;
+    $('.fb', host).innerHTML = (ok ? '<b>Right!</b> ' : '<b>Not quite.</b> It’s “'+q.opts[q.a]+'”. ') + q.why;
+    const nx = $('[data-act="next"]', host); nx.disabled = false; nx.focus({preventScroll:true});
+  }
+  function finish(){
+    const p = play, n = p.qs.length, right = n - p.miss;
+    const stars = p.miss === 0 ? 3 : p.miss <= 2 ? 2 : 1;
+    if (stars > (best[p.L.id] || 0)){ best[p.L.id] = stars; sset(SK, best); }
+    host.innerHTML = '<div class="card qpanel donebox"><span class="lvl" style="font-family:var(--font-display);font-weight:800;font-size:22px">'+p.L.n+'</span><div class="bigstars" aria-label="'+stars+' of 3 stars">'+starsHTML(stars)+'</div><div style="font-size:18px">You got <b>'+right+' of '+n+'</b> right.'+(stars === 3 ? ' Not a single slip!' : stars === 2 ? ' Almost perfect.' : ' Try once more: the reasons will stick.')+'</div><div class="row" style="justify-content:center"><button class="btn sun big" type="button" data-act="again">Play again</button><button class="btn big" type="button" data-act="back">Back to levels</button></div></div>';
+    $('[data-act="again"]', host).addEventListener('click', () => start(p.L));
+    $('[data-act="back"]', host).addEventListener('click', tiles);
+    if (stars >= 2) confetti();
+  }
+
+  /* ---------- shared: a spinner you paint ---------- */
+  function painter(box, slices, onChange){
+    let brush = 'Mango';
+    box.innerHTML = '<div class="paintrow"><svg class="spinpaint" viewBox="0 0 260 260" role="group" aria-label="A spinner with 8 equal slices. Choose a flavor, then tap slices to paint them."></svg>'
+      + '<div class="brushes"><p class="minihead" style="margin:0">Paint with</p>' + FL5.map(f => '<button type="button" class="brush" data-f="'+f+'" aria-pressed="'+(f === brush)+'"><i style="background:'+FL[f]+'"></i>'+f+'</button>').join('') + '</div></div>';
+    const svg = $('svg', box);
+    function draw(){
+      svg.innerHTML = spinnerG(slices.map(f => FL[f]), 130, 130, 118, {cls:'sl', sw:2.2});
+      $$('.sl', svg).forEach(p => { p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-label', 'Slice ' + (+p.dataset.i + 1) + ': ' + slices[+p.dataset.i]); });
+      $$('.sl', svg).forEach(p => { const go = () => { slices[+p.dataset.i] = brush; draw(); onChange(); const q = $('.sl[data-i="'+p.dataset.i+'"]', svg); if (q) q.focus({preventScroll:true}); }; p.addEventListener('click', go); p.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } }); });
+    }
+    $$('.brush', box).forEach(b => b.addEventListener('click', () => { brush = b.dataset.f; $$('.brush', box).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); }));
+    draw();
+    return {redraw:draw};
+  }
+  const tally = sl => { const c = {}; FL5.forEach(f => { c[f] = 0; }); sl.forEach(f => { c[f]++; }); return c; };
+  const frac8 = k => k === 0 ? '0' : k === 8 ? '1' : k + '/8';
+  const fracR = k => { const r = {2:'1/4', 4:'1/2', 6:'3/4'}[k]; return frac8(k) + (r ? ' = ' + r : ''); };
+
+  /* ---------- boss: paint the spinner ---------- */
+  const ITG = [
+    {t:'Make P(mango) = 3/8.', ok:c => c.Mango === 3, hint:'Exactly 3 of the 8 slices must be mango.'},
+    {t:'Make P(mango) = 1/2 and P(taro) = 1/4.', ok:c => c.Mango === 4 && c.Taro === 2, hint:'1/2 of 8 slices is 4; 1/4 of 8 is 2.'},
+    {t:'Make P(not mango) = 3/4. Taro, matcha and strawberry: equally likely, none of them 0.', ok:c => c.Mango === 2 && c.Taro === c.Matcha && c.Matcha === c.Strawberry && c.Taro > 0, hint:'Not mango 3/4 means mango is 1/4: 2 slices. Then taro, matcha and strawberry get the same number of slices.'},
+    {t:'Make P(mango or taro) = 5/8, with mango more likely than taro and taro not 0.', ok:c => c.Mango + c.Taro === 5 && c.Mango > c.Taro && c.Taro > 0, hint:'Mango and taro together need 5 slices, mango more than taro: 3 and 2, or 4 and 1.'},
+  ];
+  function inverse(L){
+    let i = 0, miss = 0, sl, solved;
+    scn.classList.add('playing');
+    function draw(){
+      sl = new Array(8).fill('Lychee'); solved = false;
+      host.innerHTML = '<div class="card qpanel inv labbox"><div class="qhead"><span class="lvl">'+L.n+'</span><span>Target '+(i + 1)+' of '+ITG.length+'</span><span class="streak">Misses: '+miss+'</span></div>'
+        + '<div class="qbar"><i style="width:'+(100 * i / ITG.length)+'%"></i></div>'
+        + '<div class="qtext">'+ITG[i].t+'</div>'
+        + '<div id="pbox"></div><p class="bigread" id="pread" style="font-size:17px;margin:6px 0 0"></p>'
+        + '<div class="fb" aria-live="polite">Every slice starts as lychee. Paint slices, then check.</div>'
+        + '<div class="qnav"><button class="btn" type="button" data-act="quit">Back to levels</button><span class="row" style="gap:8px"><button class="btn" type="button" data-act="check">Check my spinner</button><button class="btn sun" type="button" data-act="next" disabled>'+(i === ITG.length - 1 ? 'See my stars' : 'Next target')+'</button></span></div></div>';
+      const read = () => { const c = tally(sl); $('#pread').innerHTML = FL5.filter(f => c[f]).map(f => f + ' ' + frac8(c[f])).join(', '); };
+      painter($('#pbox'), sl, read); read();
+      $('[data-act="quit"]', host).addEventListener('click', tiles);
+      $('[data-act="check"]', host).addEventListener('click', () => {
+        if (solved) return;
+        const ok = ITG[i].ok(tally(sl));
+        if (ok){ solved = true; addXP('boss' + i); $('.fb', host).innerHTML = '<b>Target hit!</b> ' + FL5.filter(f => tally(sl)[f]).map(f => 'P(' + f.toLowerCase() + ') = ' + fracR(tally(sl)[f])).join(', ') + '.'; const nx = $('[data-act="next"]', host); nx.disabled = false; nx.focus({preventScroll:true}); }
+        else { miss++; $('.streak', host).textContent = 'Misses: ' + miss; $('.fb', host).innerHTML = '<b>Not yet.</b> ' + ITG[i].hint; }
+      });
+      $('[data-act="next"]', host).addEventListener('click', () => { i++; if (i < ITG.length) draw(); else done(); });
+    }
+    function done(){
+      const stars = miss === 0 ? 3 : miss <= 2 ? 2 : 1;
+      if (stars > (best[L.id] || 0)){ best[L.id] = stars; sset(SK, best); }
+      host.innerHTML = '<div class="card qpanel donebox"><span class="lvl" style="font-family:var(--font-display);font-weight:800;font-size:22px">'+L.n+'</span><div class="bigstars" aria-label="'+stars+' of 3 stars">'+starsHTML(stars)+'</div><div style="font-size:18px">Four spinners painted with <b>'+miss+(miss === 1 ? ' miss' : ' misses')+'</b>.</div><div class="row" style="justify-content:center"><button class="btn sun big" type="button" data-act="again">Play again</button><button class="btn big" type="button" data-act="back">Back to levels</button></div></div>';
+      $('[data-act="again"]', host).addEventListener('click', () => inverse(L));
+      $('[data-act="back"]', host).addEventListener('click', tiles);
+      if (stars >= 2) confetti();
+    }
+    draw();
+  }
+
+  /* ---------- lab: your own long-run machine ---------- */
+  function lab(){
+    scn.classList.add('playing');
+    let dev = 'coin', seq = [], ev = 'Mango';
+    const sl = ['Mango', 'Taro', 'Mango', 'Matcha', 'Strawberry', 'Taro', 'Mango', 'Lychee'];
+    host.innerHTML = '<div class="card qpanel labbox" style="max-width:980px;display:grid;gap:8px">'
+      + '<div class="qhead"><span class="lvl">Long-run lab</span><button class="btn sm" type="button" data-act="quit">Back to levels</button></div>'
+      + '<div class="seg" id="ldev" role="group" aria-label="Device" style="justify-self:start"><button type="button" data-d="coin" aria-pressed="true">Coin: heads</button><button type="button" data-d="die" aria-pressed="false">Die: a six</button><button type="button" data-d="spin" aria-pressed="false">My spinner</button></div>'
+      + '<div class="labgrid"><div id="lspin"></div><div><svg class="chart" id="labchart" viewBox="0 0 640 250" role="img" aria-label="Running share of the event"></svg>'
+      + '<div class="row" style="gap:8px"><button class="btn sun sm" type="button" data-m="1">+1</button><button class="btn sm" type="button" data-m="10">+10</button><button class="btn sm" type="button" data-m="100">+100</button><button class="btn sm" type="button" data-m="1000">+1,000</button><button class="btn sm" type="button" id="lreset">Start over</button></div>'
+      + '<p class="bigread" id="lread" style="margin:6px 0 0;font-size:18px"></p></div></div></div>';
+    $('[data-act="quit"]', host).addEventListener('click', tiles);
+    const P = () => dev === 'coin' ? .5 : dev === 'die' ? 1 / 6 : tally(sl)[ev] / 8;
+    const NAME = () => dev === 'coin' ? 'heads' : dev === 'die' ? 'a six' : ev.toLowerCase();
+    function spinUI(){
+      const box = $('#lspin');
+      if (dev !== 'spin'){ box.innerHTML = ''; box.style.display = 'none'; return; }
+      box.style.display = '';
+      const inner = el('div'); box.innerHTML = '<p class="minihead" style="margin:0 0 4px">Count as a hit:</p><div class="row" id="levs" style="gap:6px;margin-bottom:6px">' + FL5.map(f => '<button class="btn sm" type="button" data-f="'+f+'" aria-pressed="'+(f === ev)+'">'+f+'</button>').join('') + '</div>';
+      box.appendChild(inner);
+      painter(inner, sl, () => { seq = []; draw(); });
+      $$('#levs button').forEach(b => b.addEventListener('click', () => { ev = b.dataset.f; $$('#levs button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); seq = []; draw(); }));
+    }
+    function draw(){
+      const n = seq.length, k = sum(seq), p = P(), xmax = Math.max(10, n), xt = niceTicks(0, xmax, 5);
+      const F = frame2({W:640, H:250, L:58, B:46, T:12, x0:0, x1:Math.max(xmax, xt[xt.length - 1]), y0:0, y1:1, xt, fx:v => fmt(v), yt:[0, .25, .5, .75, 1], fy:v => (100 * v) + '%', xlab:'number of runs', xlo:36});
+      let g = F.g + '<line x1="'+F.L+'" x2="'+(F.L + F.AW)+'" y1="'+F.Y(p).toFixed(1)+'" y2="'+F.Y(p).toFixed(1)+'" stroke="'+DEEP+'" stroke-width="2" stroke-dasharray="7 6"/><text x="'+(F.L + F.AW - 4)+'" y="'+(F.Y(p) + (p > .85 ? 18 : -8)).toFixed(1)+'" text-anchor="end" style="fill:'+DEEP+';font-weight:700">counted: '+pct(p)+'</text>';
+      if (n) g += '<polyline points="'+runPts(seq, F.X, F.Y, Math.max(1, Math.floor(n / 600)))+'" fill="none" stroke="'+DEEP+'" stroke-width="2.6"/><circle cx="'+F.X(n).toFixed(1)+'" cy="'+F.Y(k / n).toFixed(1)+'" r="5.5" fill="'+SUN_C+'" stroke="'+INK+'" stroke-width="2"/>';
+      $('#labchart').innerHTML = g;
+      $('#lread').innerHTML = n ? fmt(n) + ' runs, ' + fmt(k) + ' times ' + NAME() + ': a share of ' + pct(k / n) + '. Counted from equal chances: ' + pct(p) + '.' : 'Counted from equal chances: P(' + NAME() + ') = ' + pct(p) + '. Now run the machine.';
+    }
+    $$('#ldev button').forEach(b => b.addEventListener('click', () => { dev = b.dataset.d; $$('#ldev button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); seq = []; spinUI(); draw(); }));
+    $$('[data-m]', host).forEach(b => b.addEventListener('click', () => { const m = +b.dataset.m, p = P(); for (let t = 0; t < m && seq.length < 20000; t++) seq.push(Math.random() < p ? 1 : 0); draw(); addXP('lab'); }));
+    $('#lreset').addEventListener('click', () => { seq = []; draw(); });
+    spinUI(); draw();
+  }
+  tiles();
+  $('#resetall').addEventListener('click', () => { XP = {}; sset(XPK, XP); best = {}; sset(SK, best); renderXP(false); tiles(); });
+})();
+
+/* =========================================================== 16. recap */
+(function recap(){
+  const I = {
+    src:'<svg viewBox="0 0 44 44" aria-hidden="true">'+spinnerG(['#fff', FL.Mango, '#fff', '#fff', FL.Mango, '#fff', '#fff', '#fff'], 22, 22, 19, {sw:1.4})+'</svg>',
+    lr:'<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 22 H41" stroke="#4B2D86" stroke-width="2" stroke-dasharray="4 3"/><path d="M3 6 L8 34 L13 12 L18 28 L24 17 L30 25 L36 20 L41 23" fill="none" stroke="'+INK+'" stroke-width="2.6" stroke-linejoin="round"/></svg>',
+    mem:'<svg viewBox="0 0 44 44" aria-hidden="true">'+coinFace(1, 22, 22, 18)+'</svg>',
+    ss:'<svg viewBox="0 0 44 44" aria-hidden="true"><text x="22" y="30" text-anchor="middle" style="font-family:var(--font-display);font-weight:800;font-size:22px;fill:'+INK+'">{ }</text></svg>',
+    cnt:'<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 22 L18 9 M4 22 L18 22 M4 22 L18 35 M18 9 L40 4 M18 9 L40 14 M18 22 L40 19 M18 22 L40 26 M18 35 L40 31 M18 35 L40 40" stroke="'+INK+'" stroke-width="2"/></svg>',
+    req:'<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="15" width="38" height="14" rx="3" fill="#fff" stroke="'+INK+'" stroke-width="2"/><rect x="3" y="15" width="16" height="14" fill="'+FL.Mango+'" stroke="'+INK+'" stroke-width="2"/><rect x="19" y="15" width="12" height="14" fill="'+FL.Taro+'" stroke="'+INK+'" stroke-width="2"/><text x="41" y="42" text-anchor="end" style="font-weight:800;font-size:11px;fill:'+INK+'">= 1</text></svg>',
+    warn:'<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4 L41 38 H3 Z" fill="#F7B32B" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 16 V27" stroke="'+INK+'" stroke-width="3.5" stroke-linecap="round"/><circle cx="22" cy="32.5" r="2.2" fill="'+INK+'"/></svg>',
+  };
+  const C = [
+    ['src', 'Three sources', 'Count equal chances (classical), count the long run (relative frequency), or judge (subjective).'],
+    ['lr', 'The long run', 'In small numbers the share swings. In large numbers it settles: that settling value is the probability.'],
+    ['mem', 'No memory', 'Streaks are normal: 97% of 100-flip strings have a run of 5. After five heads, the next flip is still 50–50.'],
+    ['ss', 'Sample space and events', 'List every outcome once. An event is a group of outcomes. Equally likely? Then P = count ÷ total.'],
+    ['cnt', 'Counting', 'Multiply the steps (5 × 3 × 2 = 30). Order matters: permutations. Order does not: combinations.'],
+    ['req', 'Two rules', 'Every probability is between 0 and 1, and the probabilities of all outcomes add up to 1.'],
+  ];
+  $('#recap').innerHTML = C.map(([i, t, d]) => '<div class="rc"><span class="ri">'+I[i]+'</span><div><b>'+t+'</b><span>'+d+'</span></div></div>').join('')
+    + '<div class="rc trap"><span class="ri">'+I.warn+'</span><div><b>The trap</b><span>“Tails is due.” A coin can’t remember. The share settles because each new flip counts for less, not because the coin evens out.</span></div></div>'
+    + '<div class="rc next"><div><b>The door to T2.2</b><span>40% of customers add pearls and 30% add jelly. What share adds pearls or jelly: 70%, less, or can’t you tell yet?</span><button class="btn sm" type="button" id="again" style="margin-top:8px;display:block">Watch T2.1 again</button></div></div>';
+  $('#again').addEventListener('click', () => go(0));
+})();
+/* =========================================================== confetti */
+function confetti(){
+  if (reduced) return;
+  const c = $('#confetti'), x = c.getContext('2d');
+  c.width = innerWidth; c.height = innerHeight;
+  const cols = ['#EE7F1B','#2F55D4','#F7B32B','#6E9F2E','#D93A62','#8E6CC9'];
+  const P = Array.from({length:150}, () => ({x:innerWidth/2 + (Math.random() - .5)*240, y:innerHeight*.4, vx:(Math.random() - .5)*15, vy:-Math.random()*15 - 4, r:Math.random()*7 + 5, c:cols[Math.floor(Math.random()*cols.length)], a:Math.random()*6, va:(Math.random() - .5)*.4}));
+  let t = 0;
+  (function f(){
+    x.clearRect(0, 0, c.width, c.height);
+    P.forEach(p => { p.vy += .42; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r/2, -p.r/3, p.r, p.r*.66); x.restore(); });
+    if (++t < 120) requestAnimationFrame(f); else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
+
+/* =========================================================== start */
+const m0 = /^#s(\d+)$/.exec(location.hash);
+go(m0 ? +m0[1] : 0);
+})();
+</script>
+
+</body>
+</html>
