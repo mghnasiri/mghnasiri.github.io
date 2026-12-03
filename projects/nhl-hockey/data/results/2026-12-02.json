@@ -1,0 +1,956 @@
+{
+  "date": "2026-12-02",
+  "games_count": 3,
+  "final_games": 3,
+  "partial": false,
+  "games": [
+    {
+      "game_id": 2026020445,
+      "home_team": "MTL",
+      "away_team": "TBL",
+      "game_state": "OFF",
+      "schedule_state": "OK"
+    },
+    {
+      "game_id": 2026020446,
+      "home_team": "STL",
+      "away_team": "PIT",
+      "game_state": "OFF",
+      "schedule_state": "OK"
+    },
+    {
+      "game_id": 2026020447,
+      "home_team": "UTA",
+      "away_team": "WPG",
+      "game_state": "OFF",
+      "schedule_state": "OK"
+    }
+  ],
+  "all_scorers": [
+    {
+      "player_id": 8484770,
+      "player_name": "S. O'Reilly",
+      "team": "TBL",
+      "goals": 1,
+      "game_id": 2026020445,
+      "matchup": "TBL @ MTL"
+    },
+    {
+      "player_id": 8482518,
+      "player_name": "L. Mercuri",
+      "team": "TBL",
+      "goals": 1,
+      "game_id": 2026020445,
+      "matchup": "TBL @ MTL"
+    },
+    {
+      "player_id": 8483515,
+      "player_name": "J. Slafkovský",
+      "team": "MTL",
+      "goals": 1,
+      "game_id": 2026020445,
+      "matchup": "TBL @ MTL"
+    },
+    {
+      "player_id": 8471215,
+      "player_name": "E. Malkin",
+      "team": "PIT",
+      "goals": 1,
+      "game_id": 2026020446,
+      "matchup": "PIT @ STL"
+    },
+    {
+      "player_id": 8485414,
+      "player_name": "B. Kindel",
+      "team": "PIT",
+      "goals": 1,
+      "game_id": 2026020446,
+      "matchup": "PIT @ STL"
+    },
+    {
+      "player_id": 8481056,
+      "player_name": "S. Stastney",
+      "team": "PIT",
+      "goals": 1,
+      "game_id": 2026020446,
+      "matchup": "PIT @ STL"
+    },
+    {
+      "player_id": 8482089,
+      "player_name": "J. Neighbours",
+      "team": "STL",
+      "goals": 1,
+      "game_id": 2026020446,
+      "matchup": "PIT @ STL"
+    },
+    {
+      "player_id": 8476892,
+      "player_name": "C. Parayko",
+      "team": "STL",
+      "goals": 1,
+      "game_id": 2026020446,
+      "matchup": "PIT @ STL"
+    },
+    {
+      "player_id": 8480113,
+      "player_name": "A. Iafallo",
+      "team": "WPG",
+      "goals": 1,
+      "game_id": 2026020447,
+      "matchup": "WPG @ UTA"
+    },
+    {
+      "player_id": 8476392,
+      "player_name": "A. Lowry",
+      "team": "WPG",
+      "goals": 2,
+      "game_id": 2026020447,
+      "matchup": "WPG @ UTA"
+    },
+    {
+      "player_id": 8480289,
+      "player_name": "M. Barron",
+      "team": "WPG",
+      "goals": 1,
+      "game_id": 2026020447,
+      "matchup": "WPG @ UTA"
+    },
+    {
+      "player_id": 8480049,
+      "player_name": "D. Samberg",
+      "team": "WPG",
+      "goals": 1,
+      "game_id": 2026020447,
+      "matchup": "WPG @ UTA"
+    },
+    {
+      "player_id": 8479343,
+      "player_name": "C. Keller",
+      "team": "UTA",
+      "goals": 2,
+      "game_id": 2026020447,
+      "matchup": "WPG @ UTA"
+    },
+    {
+      "player_id": 8476389,
+      "player_name": "V. Trocheck",
+      "team": "UTA",
+      "goals": 2,
+      "game_id": 2026020447,
+      "matchup": "WPG @ UTA"
+    },
+    {
+      "player_id": 8475314,
+      "player_name": "A. Lee",
+      "team": "UTA",
+      "goals": 1,
+      "game_id": 2026020447,
+      "matchup": "WPG @ UTA"
+    }
+  ],
+  "scorers_count": 15,
+  "model_comparisons": [
+    {
+      "model": "blend",
+      "model_display_name": "Blend v1",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8478398,
+          "name": "Kyle Connor",
+          "team": "WPG",
+          "probability": 0.3999,
+          "scored": false
+        },
+        {
+          "rank": 2,
+          "player_id": 8481540,
+          "name": "Cole Caufield",
+          "team": "MTL",
+          "probability": 0.3307,
+          "scored": false
+        },
+        {
+          "rank": 3,
+          "player_id": 8477404,
+          "name": "Jake Guentzel",
+          "team": "TBL",
+          "probability": 0.2987,
+          "scored": false
+        },
+        {
+          "rank": 4,
+          "player_id": 8476460,
+          "name": "Mark Scheifele",
+          "team": "WPG",
+          "probability": 0.291,
+          "scored": false
+        },
+        {
+          "rank": 5,
+          "player_id": 8482699,
+          "name": "Dylan Guenther",
+          "team": "UTA",
+          "probability": 0.2867,
+          "scored": false
+        },
+        {
+          "rank": 6,
+          "player_id": 8477946,
+          "name": "Dylan Larkin",
+          "team": "MTL",
+          "probability": 0.2837,
+          "scored": false
+        },
+        {
+          "rank": 7,
+          "player_id": 8482077,
+          "name": "Dylan Holloway",
+          "team": "STL",
+          "probability": 0.2795,
+          "scored": false
+        },
+        {
+          "rank": 8,
+          "player_id": 8479343,
+          "name": "Clayton Keller",
+          "team": "UTA",
+          "probability": 0.2769,
+          "scored": true
+        },
+        {
+          "rank": 9,
+          "player_id": 8480014,
+          "name": "Gabriel Vilardi",
+          "team": "WPG",
+          "probability": 0.2655,
+          "scored": false
+        },
+        {
+          "rank": 10,
+          "player_id": 8482745,
+          "name": "Mason McTavish",
+          "team": "STL",
+          "probability": 0.2621,
+          "scored": false
+        }
+      ],
+      "hits": 1,
+      "total_predictions": 10,
+      "hit_rate": 10.0
+    },
+    {
+      "model": "direct_lr",
+      "model_display_name": "Direct LR v1",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8478398,
+          "name": "Kyle Connor",
+          "team": "WPG",
+          "probability": 0.345,
+          "scored": false
+        },
+        {
+          "rank": 2,
+          "player_id": 8482699,
+          "name": "Dylan Guenther",
+          "team": "UTA",
+          "probability": 0.3314,
+          "scored": false
+        },
+        {
+          "rank": 3,
+          "player_id": 8479343,
+          "name": "Clayton Keller",
+          "team": "UTA",
+          "probability": 0.3111,
+          "scored": true
+        },
+        {
+          "rank": 4,
+          "player_id": 8481540,
+          "name": "Cole Caufield",
+          "team": "MTL",
+          "probability": 0.3012,
+          "scored": false
+        },
+        {
+          "rank": 5,
+          "player_id": 8476460,
+          "name": "Mark Scheifele",
+          "team": "WPG",
+          "probability": 0.2846,
+          "scored": false
+        },
+        {
+          "rank": 6,
+          "player_id": 8482077,
+          "name": "Dylan Holloway",
+          "team": "STL",
+          "probability": 0.2606,
+          "scored": false
+        },
+        {
+          "rank": 7,
+          "player_id": 8476389,
+          "name": "Vincent Trocheck",
+          "team": "UTA",
+          "probability": 0.235,
+          "scored": true
+        },
+        {
+          "rank": 8,
+          "player_id": 8477946,
+          "name": "Dylan Larkin",
+          "team": "MTL",
+          "probability": 0.2291,
+          "scored": false
+        },
+        {
+          "rank": 9,
+          "player_id": 8477404,
+          "name": "Jake Guentzel",
+          "team": "TBL",
+          "probability": 0.2209,
+          "scored": false
+        },
+        {
+          "rank": 10,
+          "player_id": 8471675,
+          "name": "Sidney Crosby",
+          "team": "PIT",
+          "probability": 0.2114,
+          "scored": false
+        }
+      ],
+      "hits": 2,
+      "total_predictions": 10,
+      "hit_rate": 20.0
+    },
+    {
+      "model": "lineup_v1",
+      "model_display_name": "Lineup TOI v1",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8478398,
+          "name": "Kyle Connor",
+          "team": "WPG",
+          "probability": 0.3763,
+          "scored": false
+        },
+        {
+          "rank": 3,
+          "player_id": 8480014,
+          "name": "Gabriel Vilardi",
+          "team": "WPG",
+          "probability": 0.3274,
+          "scored": false
+        },
+        {
+          "rank": 4,
+          "player_id": 8477946,
+          "name": "Dylan Larkin",
+          "team": "MTL",
+          "probability": 0.29,
+          "scored": false
+        },
+        {
+          "rank": 5,
+          "player_id": 8481540,
+          "name": "Cole Caufield",
+          "team": "MTL",
+          "probability": 0.2854,
+          "scored": false
+        },
+        {
+          "rank": 6,
+          "player_id": 8482077,
+          "name": "Dylan Holloway",
+          "team": "STL",
+          "probability": 0.2814,
+          "scored": false
+        },
+        {
+          "rank": 7,
+          "player_id": 8482745,
+          "name": "Mason McTavish",
+          "team": "STL",
+          "probability": 0.2774,
+          "scored": false
+        },
+        {
+          "rank": 8,
+          "player_id": 8482149,
+          "name": "Cole Perfetti",
+          "team": "WPG",
+          "probability": 0.2738,
+          "scored": false
+        },
+        {
+          "rank": 11,
+          "player_id": 8477404,
+          "name": "Jake Guentzel",
+          "team": "TBL",
+          "probability": 0.2629,
+          "scored": false
+        },
+        {
+          "rank": 15,
+          "player_id": 8478010,
+          "name": "Brayden Point",
+          "team": "TBL",
+          "probability": 0.2473,
+          "scored": false
+        },
+        {
+          "rank": 16,
+          "player_id": 8475314,
+          "name": "Anders Lee",
+          "team": "UTA",
+          "probability": 0.2381,
+          "scored": true
+        }
+      ],
+      "hits": 1,
+      "total_predictions": 10,
+      "hit_rate": 10.0
+    },
+    {
+      "model": "market_odds",
+      "model_display_name": "Market Odds v1",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8478398,
+          "name": "Kyle Connor",
+          "team": "WPG",
+          "probability": 0.4403,
+          "scored": false
+        },
+        {
+          "rank": 2,
+          "player_id": 8477404,
+          "name": "Jake Guentzel",
+          "team": "TBL",
+          "probability": 0.4096,
+          "scored": false
+        },
+        {
+          "rank": 3,
+          "player_id": 8482699,
+          "name": "Dylan Guenther",
+          "team": "UTA",
+          "probability": 0.3999,
+          "scored": false
+        },
+        {
+          "rank": 4,
+          "player_id": 8481540,
+          "name": "Cole Caufield",
+          "team": "MTL",
+          "probability": 0.394,
+          "scored": false
+        },
+        {
+          "rank": 5,
+          "player_id": 8479343,
+          "name": "Clayton Keller",
+          "team": "UTA",
+          "probability": 0.3525,
+          "scored": true
+        },
+        {
+          "rank": 6,
+          "player_id": 8478010,
+          "name": "Brayden Point",
+          "team": "TBL",
+          "probability": 0.3483,
+          "scored": false
+        },
+        {
+          "rank": 8,
+          "player_id": 8480018,
+          "name": "Nick Suzuki",
+          "team": "MTL",
+          "probability": 0.3412,
+          "scored": false
+        },
+        {
+          "rank": 9,
+          "player_id": 8476460,
+          "name": "Mark Scheifele",
+          "team": "WPG",
+          "probability": 0.328,
+          "scored": false
+        },
+        {
+          "rank": 10,
+          "player_id": 8477946,
+          "name": "Dylan Larkin",
+          "team": "MTL",
+          "probability": 0.324,
+          "scored": false
+        },
+        {
+          "rank": 11,
+          "player_id": 8480014,
+          "name": "Gabriel Vilardi",
+          "team": "WPG",
+          "probability": 0.3048,
+          "scored": false
+        }
+      ],
+      "hits": 1,
+      "total_predictions": 10,
+      "hit_rate": 10.0
+    },
+    {
+      "model": "monte_carlo",
+      "model_display_name": "Monte Carlo v2",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8478398,
+          "name": "Kyle Connor",
+          "team": "WPG",
+          "probability": 0.3899,
+          "scored": false
+        },
+        {
+          "rank": 5,
+          "player_id": 8477404,
+          "name": "Jake Guentzel",
+          "team": "TBL",
+          "probability": 0.3055,
+          "scored": false
+        },
+        {
+          "rank": 7,
+          "player_id": 8480018,
+          "name": "Nick Suzuki",
+          "team": "MTL",
+          "probability": 0.2771,
+          "scored": false
+        },
+        {
+          "rank": 9,
+          "player_id": 8481540,
+          "name": "Cole Caufield",
+          "team": "MTL",
+          "probability": 0.2674,
+          "scored": false
+        },
+        {
+          "rank": 11,
+          "player_id": 8482077,
+          "name": "Dylan Holloway",
+          "team": "STL",
+          "probability": 0.251,
+          "scored": false
+        },
+        {
+          "rank": 12,
+          "player_id": 8475810,
+          "name": "Bryan Rust",
+          "team": "PIT",
+          "probability": 0.2479,
+          "scored": false
+        },
+        {
+          "rank": 15,
+          "player_id": 8482149,
+          "name": "Cole Perfetti",
+          "team": "WPG",
+          "probability": 0.2398,
+          "scored": false
+        },
+        {
+          "rank": 16,
+          "player_id": 8476483,
+          "name": "Rickard Rakell",
+          "team": "PIT",
+          "probability": 0.2372,
+          "scored": false
+        },
+        {
+          "rank": 17,
+          "player_id": 8482745,
+          "name": "Mason McTavish",
+          "team": "STL",
+          "probability": 0.2362,
+          "scored": false
+        },
+        {
+          "rank": 22,
+          "player_id": 8476460,
+          "name": "Mark Scheifele",
+          "team": "WPG",
+          "probability": 0.2214,
+          "scored": false
+        }
+      ],
+      "hits": 0,
+      "total_predictions": 10,
+      "hit_rate": 0.0
+    },
+    {
+      "model": "neural_network",
+      "model_display_name": "Weighted Linear v1",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8478398,
+          "name": "Kyle Connor",
+          "team": "WPG",
+          "probability": 0.55,
+          "scored": false
+        },
+        {
+          "rank": 5,
+          "player_id": 8477404,
+          "name": "Jake Guentzel",
+          "team": "TBL",
+          "probability": 0.385,
+          "scored": false
+        },
+        {
+          "rank": 9,
+          "player_id": 8482077,
+          "name": "Dylan Holloway",
+          "team": "STL",
+          "probability": 0.334,
+          "scored": false
+        },
+        {
+          "rank": 10,
+          "player_id": 8480014,
+          "name": "Gabriel Vilardi",
+          "team": "WPG",
+          "probability": 0.322,
+          "scored": false
+        },
+        {
+          "rank": 11,
+          "player_id": 8480018,
+          "name": "Nick Suzuki",
+          "team": "MTL",
+          "probability": 0.317,
+          "scored": false
+        },
+        {
+          "rank": 14,
+          "player_id": 8482745,
+          "name": "Mason McTavish",
+          "team": "STL",
+          "probability": 0.293,
+          "scored": false
+        },
+        {
+          "rank": 15,
+          "player_id": 8481540,
+          "name": "Cole Caufield",
+          "team": "MTL",
+          "probability": 0.292,
+          "scored": false
+        },
+        {
+          "rank": 17,
+          "player_id": 8476483,
+          "name": "Rickard Rakell",
+          "team": "PIT",
+          "probability": 0.282,
+          "scored": false
+        },
+        {
+          "rank": 19,
+          "player_id": 8482149,
+          "name": "Cole Perfetti",
+          "team": "WPG",
+          "probability": 0.277,
+          "scored": false
+        },
+        {
+          "rank": 20,
+          "player_id": 8482699,
+          "name": "Dylan Guenther",
+          "team": "UTA",
+          "probability": 0.264,
+          "scored": false
+        }
+      ],
+      "hits": 0,
+      "total_predictions": 10,
+      "hit_rate": 0.0
+    },
+    {
+      "model": "neural_v2",
+      "model_display_name": "Neural Embed v2",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8478398,
+          "name": "Kyle Connor",
+          "team": "WPG",
+          "probability": 0.4397,
+          "scored": false
+        },
+        {
+          "rank": 3,
+          "player_id": 8481540,
+          "name": "Cole Caufield",
+          "team": "MTL",
+          "probability": 0.346,
+          "scored": false
+        },
+        {
+          "rank": 4,
+          "player_id": 8476460,
+          "name": "Mark Scheifele",
+          "team": "WPG",
+          "probability": 0.3234,
+          "scored": false
+        },
+        {
+          "rank": 5,
+          "player_id": 8477404,
+          "name": "Jake Guentzel",
+          "team": "TBL",
+          "probability": 0.3119,
+          "scored": false
+        },
+        {
+          "rank": 6,
+          "player_id": 8482745,
+          "name": "Mason McTavish",
+          "team": "STL",
+          "probability": 0.3031,
+          "scored": false
+        },
+        {
+          "rank": 7,
+          "player_id": 8476483,
+          "name": "Rickard Rakell",
+          "team": "PIT",
+          "probability": 0.3016,
+          "scored": false
+        },
+        {
+          "rank": 8,
+          "player_id": 8482077,
+          "name": "Dylan Holloway",
+          "team": "STL",
+          "probability": 0.2945,
+          "scored": false
+        },
+        {
+          "rank": 11,
+          "player_id": 8480014,
+          "name": "Gabriel Vilardi",
+          "team": "WPG",
+          "probability": 0.2842,
+          "scored": false
+        },
+        {
+          "rank": 12,
+          "player_id": 8482149,
+          "name": "Cole Perfetti",
+          "team": "WPG",
+          "probability": 0.2814,
+          "scored": false
+        },
+        {
+          "rank": 13,
+          "player_id": 8477946,
+          "name": "Dylan Larkin",
+          "team": "MTL",
+          "probability": 0.279,
+          "scored": false
+        }
+      ],
+      "hits": 0,
+      "total_predictions": 10,
+      "hit_rate": 0.0
+    },
+    {
+      "model": "xg_v3",
+      "model_display_name": "xG XGBoost v3",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8478398,
+          "name": "Kyle Connor",
+          "team": "WPG",
+          "probability": 0.3776,
+          "scored": false
+        },
+        {
+          "rank": 3,
+          "player_id": 8480014,
+          "name": "Gabriel Vilardi",
+          "team": "WPG",
+          "probability": 0.3138,
+          "scored": false
+        },
+        {
+          "rank": 4,
+          "player_id": 8477946,
+          "name": "Dylan Larkin",
+          "team": "MTL",
+          "probability": 0.3088,
+          "scored": false
+        },
+        {
+          "rank": 5,
+          "player_id": 8482745,
+          "name": "Mason McTavish",
+          "team": "STL",
+          "probability": 0.3072,
+          "scored": false
+        },
+        {
+          "rank": 7,
+          "player_id": 8482149,
+          "name": "Cole Perfetti",
+          "team": "WPG",
+          "probability": 0.289,
+          "scored": false
+        },
+        {
+          "rank": 8,
+          "player_id": 8481540,
+          "name": "Cole Caufield",
+          "team": "MTL",
+          "probability": 0.2867,
+          "scored": false
+        },
+        {
+          "rank": 9,
+          "player_id": 8482077,
+          "name": "Dylan Holloway",
+          "team": "STL",
+          "probability": 0.2841,
+          "scored": false
+        },
+        {
+          "rank": 11,
+          "player_id": 8477404,
+          "name": "Jake Guentzel",
+          "team": "TBL",
+          "probability": 0.2695,
+          "scored": false
+        },
+        {
+          "rank": 13,
+          "player_id": 8478010,
+          "name": "Brayden Point",
+          "team": "TBL",
+          "probability": 0.252,
+          "scored": false
+        },
+        {
+          "rank": 16,
+          "player_id": 8479343,
+          "name": "Clayton Keller",
+          "team": "UTA",
+          "probability": 0.2367,
+          "scored": true
+        }
+      ],
+      "hits": 1,
+      "total_predictions": 10,
+      "hit_rate": 10.0
+    },
+    {
+      "model": "xg_v3_synthetic",
+      "model_display_name": "xG XGBoost v3 (synthetic shadow)",
+      "top10_picks": [
+        {
+          "rank": 3,
+          "player_id": 8478398,
+          "name": "Kyle Connor",
+          "team": "WPG",
+          "probability": 0.5787,
+          "scored": false
+        },
+        {
+          "rank": 5,
+          "player_id": 8477404,
+          "name": "Jake Guentzel",
+          "team": "TBL",
+          "probability": 0.5296,
+          "scored": false
+        },
+        {
+          "rank": 7,
+          "player_id": 8482745,
+          "name": "Mason McTavish",
+          "team": "STL",
+          "probability": 0.4682,
+          "scored": false
+        },
+        {
+          "rank": 11,
+          "player_id": 8482077,
+          "name": "Dylan Holloway",
+          "team": "STL",
+          "probability": 0.4198,
+          "scored": false
+        },
+        {
+          "rank": 12,
+          "player_id": 8481540,
+          "name": "Cole Caufield",
+          "team": "MTL",
+          "probability": 0.4048,
+          "scored": false
+        },
+        {
+          "rank": 18,
+          "player_id": 8475810,
+          "name": "Bryan Rust",
+          "team": "PIT",
+          "probability": 0.3425,
+          "scored": false
+        },
+        {
+          "rank": 19,
+          "player_id": 8480018,
+          "name": "Nick Suzuki",
+          "team": "MTL",
+          "probability": 0.3396,
+          "scored": false
+        },
+        {
+          "rank": 20,
+          "player_id": 8476483,
+          "name": "Rickard Rakell",
+          "team": "PIT",
+          "probability": 0.3218,
+          "scored": false
+        },
+        {
+          "rank": 22,
+          "player_id": 8476460,
+          "name": "Mark Scheifele",
+          "team": "WPG",
+          "probability": 0.3188,
+          "scored": false
+        },
+        {
+          "rank": 23,
+          "player_id": 8476389,
+          "name": "Vincent Trocheck",
+          "team": "UTA",
+          "probability": 0.3175,
+          "scored": true
+        }
+      ],
+      "hits": 1,
+      "total_predictions": 10,
+      "hit_rate": 10.0
+    }
+  ],
+  "fetched_at": "2026-12-03T01:19:22.260254"
+}
