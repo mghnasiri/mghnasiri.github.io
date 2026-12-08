@@ -2,7 +2,7 @@
   "date": "2026-12-07",
   "model": "blend",
   "model_display_name": "Blend v1",
-  "generated_at": "2026-12-07T18:53:45.018890",
+  "generated_at": "2026-12-07T23:28:01.344131",
   "games_count": 4,
   "games": [
     {
@@ -46,8 +46,8 @@
       "is_home": false,
       "season_goals": 0,
       "last5_goals": 2,
-      "goal_probability": 0.3309,
-      "blend_score": 1.7021,
+      "goal_probability": 0.3462,
+      "blend_score": 1.8359,
       "blend_models": 3,
       "tims_group": "1",
       "rank": 1
@@ -62,43 +62,11 @@
       "is_home": false,
       "season_goals": 0,
       "last5_goals": 0,
-      "goal_probability": 0.2962,
-      "blend_score": 0.6683,
-      "blend_models": 3,
+      "goal_probability": 0.2901,
+      "blend_score": 0.7996,
+      "blend_models": 4,
       "tims_group": "1",
       "rank": 2
-    },
-    {
-      "player_id": 8478440,
-      "name": "Dylan Strome",
-      "team": "WSH",
-      "position": "C",
-      "opponent": "VAN",
-      "matchup": "WSH @ VAN",
-      "is_home": false,
-      "season_goals": 0,
-      "last5_goals": 1,
-      "goal_probability": 0.2789,
-      "blend_score": 1.3177,
-      "blend_models": 3,
-      "tims_group": "2",
-      "rank": 3
-    },
-    {
-      "player_id": 8477404,
-      "name": "Jake Guentzel",
-      "team": "TBL",
-      "position": "C",
-      "opponent": "CBJ",
-      "matchup": "TBL vs CBJ",
-      "is_home": true,
-      "season_goals": 1,
-      "last5_goals": 2,
-      "goal_probability": 0.277,
-      "blend_score": 0.1674,
-      "blend_models": 3,
-      "tims_group": "1",
-      "rank": 4
     },
     {
       "player_id": 8480002,
@@ -110,27 +78,27 @@
       "is_home": false,
       "season_goals": 0,
       "last5_goals": 2,
-      "goal_probability": 0.2663,
-      "blend_score": -0.187,
+      "goal_probability": 0.2794,
+      "blend_score": 0.0077,
       "blend_models": 3,
       "tims_group": "1",
-      "rank": 5
+      "rank": 3
     },
     {
-      "player_id": 8476880,
-      "name": "Tom Wilson",
-      "team": "WSH",
-      "position": "R",
-      "opponent": "VAN",
-      "matchup": "WSH @ VAN",
-      "is_home": false,
-      "season_goals": 0,
-      "last5_goals": 1,
-      "goal_probability": 0.2654,
-      "blend_score": 0.2075,
+      "player_id": 8477404,
+      "name": "Jake Guentzel",
+      "team": "TBL",
+      "position": "C",
+      "opponent": "CBJ",
+      "matchup": "TBL vs CBJ",
+      "is_home": true,
+      "season_goals": 3,
+      "last5_goals": 3,
+      "goal_probability": 0.2751,
+      "blend_score": 0.0618,
       "blend_models": 3,
       "tims_group": "1",
-      "rank": 6
+      "rank": 4
     },
     {
       "player_id": 8478414,
@@ -142,43 +110,11 @@
       "is_home": false,
       "season_goals": 0,
       "last5_goals": 0,
-      "goal_probability": 0.2613,
-      "blend_score": 1.0237,
+      "goal_probability": 0.2749,
+      "blend_score": 1.1597,
       "blend_models": 3,
       "tims_group": "2",
-      "rank": 7
-    },
-    {
-      "player_id": 8476432,
-      "name": "Boone Jenner",
-      "team": "WSH",
-      "position": "C",
-      "opponent": "VAN",
-      "matchup": "WSH @ VAN",
-      "is_home": false,
-      "season_goals": 0,
-      "last5_goals": 2,
-      "goal_probability": 0.2568,
-      "blend_score": 1.0616,
-      "blend_models": 3,
-      "tims_group": "2",
-      "rank": 8
-    },
-    {
-      "player_id": 8479400,
-      "name": "Pierre-Luc Dubois",
-      "team": "WSH",
-      "position": "C",
-      "opponent": "VAN",
-      "matchup": "WSH @ VAN",
-      "is_home": false,
-      "season_goals": 0,
-      "last5_goals": 0,
-      "goal_probability": 0.2549,
-      "blend_score": 0.9748,
-      "blend_models": 3,
-      "tims_group": "2",
-      "rank": 9
+      "rank": 5
     },
     {
       "player_id": 8478010,
@@ -190,11 +126,43 @@
       "is_home": true,
       "season_goals": 0,
       "last5_goals": 0,
-      "goal_probability": 0.2414,
-      "blend_score": -0.6195,
+      "goal_probability": 0.2404,
+      "blend_score": -0.6668,
       "blend_models": 3,
       "tims_group": "1",
-      "rank": 10
+      "rank": 6
+    },
+    {
+      "player_id": 8478440,
+      "name": "Dylan Strome",
+      "team": "WSH",
+      "position": "C",
+      "opponent": "VAN",
+      "matchup": "WSH @ VAN",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 1,
+      "goal_probability": 0.2394,
+      "blend_score": 0.9632,
+      "blend_models": 4,
+      "tims_group": "2",
+      "rank": 7
+    },
+    {
+      "player_id": 8476880,
+      "name": "Tom Wilson",
+      "team": "WSH",
+      "position": "R",
+      "opponent": "VAN",
+      "matchup": "WSH @ VAN",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 1,
+      "goal_probability": 0.2348,
+      "blend_score": -0.0522,
+      "blend_models": 4,
+      "tims_group": "1",
+      "rank": 8
     },
     {
       "player_id": 8484186,
@@ -206,10 +174,42 @@
       "is_home": false,
       "season_goals": 0,
       "last5_goals": 3,
-      "goal_probability": 0.2334,
-      "blend_score": -0.2506,
+      "goal_probability": 0.2339,
+      "blend_score": -0.2907,
       "blend_models": 3,
       "tims_group": "1",
+      "rank": 9
+    },
+    {
+      "player_id": 8479400,
+      "name": "Pierre-Luc Dubois",
+      "team": "WSH",
+      "position": "C",
+      "opponent": "VAN",
+      "matchup": "WSH @ VAN",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 0,
+      "goal_probability": 0.2313,
+      "blend_score": 1.1002,
+      "blend_models": 4,
+      "tims_group": "2",
+      "rank": 10
+    },
+    {
+      "player_id": 8476432,
+      "name": "Boone Jenner",
+      "team": "WSH",
+      "position": "C",
+      "opponent": "VAN",
+      "matchup": "WSH @ VAN",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 2,
+      "goal_probability": 0.2164,
+      "blend_score": 0.3775,
+      "blend_models": 4,
+      "tims_group": "2",
       "rank": 11
     },
     {
@@ -222,9 +222,9 @@
       "is_home": true,
       "season_goals": 0,
       "last5_goals": 1,
-      "goal_probability": 0.2282,
-      "blend_score": -0.4863,
-      "blend_models": 3,
+      "goal_probability": 0.2074,
+      "blend_score": -0.5613,
+      "blend_models": 4,
       "tims_group": "1",
       "rank": 12
     },
@@ -238,8 +238,8 @@
       "is_home": true,
       "season_goals": 0,
       "last5_goals": 2,
-      "goal_probability": 0.2063,
-      "blend_score": 0.4663,
+      "goal_probability": 0.2055,
+      "blend_score": 0.4364,
       "blend_models": 3,
       "tims_group": "2",
       "rank": 13
@@ -254,27 +254,11 @@
       "is_home": true,
       "season_goals": 0,
       "last5_goals": 1,
-      "goal_probability": 0.1886,
-      "blend_score": -1.2019,
+      "goal_probability": 0.1877,
+      "blend_score": -1.1961,
       "blend_models": 3,
       "tims_group": "1",
       "rank": 14
-    },
-    {
-      "player_id": 8482079,
-      "name": "Marco Rossi",
-      "team": "VAN",
-      "position": "C",
-      "opponent": "WSH",
-      "matchup": "VAN vs WSH",
-      "is_home": true,
-      "season_goals": 2,
-      "last5_goals": 3,
-      "goal_probability": 0.187,
-      "blend_score": 0.2074,
-      "blend_models": 3,
-      "tims_group": "2",
-      "rank": 15
     },
     {
       "player_id": 8476468,
@@ -286,9 +270,25 @@
       "is_home": true,
       "season_goals": 0,
       "last5_goals": 0,
-      "goal_probability": 0.1835,
-      "blend_score": 0.3713,
+      "goal_probability": 0.1826,
+      "blend_score": 0.3394,
       "blend_models": 3,
+      "tims_group": "2",
+      "rank": 15
+    },
+    {
+      "player_id": 8482079,
+      "name": "Marco Rossi",
+      "team": "VAN",
+      "position": "C",
+      "opponent": "WSH",
+      "matchup": "VAN vs WSH",
+      "is_home": true,
+      "season_goals": 2,
+      "last5_goals": 3,
+      "goal_probability": 0.1764,
+      "blend_score": 0.1795,
+      "blend_models": 4,
       "tims_group": "2",
       "rank": 16
     },
@@ -302,9 +302,9 @@
       "is_home": false,
       "season_goals": 2,
       "last5_goals": 2,
-      "goal_probability": 0.1647,
-      "blend_score": -0.0264,
-      "blend_models": 3,
+      "goal_probability": 0.1599,
+      "blend_score": -0.0268,
+      "blend_models": 4,
       "tims_group": "2",
       "rank": 17
     },
@@ -318,27 +318,11 @@
       "is_home": false,
       "season_goals": 0,
       "last5_goals": 1,
-      "goal_probability": 0.1414,
-      "blend_score": -0.4979,
+      "goal_probability": 0.1419,
+      "blend_score": -0.5097,
       "blend_models": 3,
       "tims_group": "2",
       "rank": 18
-    },
-    {
-      "player_id": 8477501,
-      "name": "Valeri Nichushkin",
-      "team": "CBJ",
-      "position": "R",
-      "opponent": "TBL",
-      "matchup": "CBJ @ TBL",
-      "is_home": false,
-      "season_goals": 0,
-      "last5_goals": 1,
-      "goal_probability": 0.1401,
-      "blend_score": -0.3789,
-      "blend_models": 3,
-      "tims_group": "2",
-      "rank": 19
     },
     {
       "player_id": 8479996,
@@ -350,10 +334,26 @@
       "is_home": false,
       "season_goals": 0,
       "last5_goals": 2,
-      "goal_probability": 0.1292,
-      "blend_score": 1.0328,
+      "goal_probability": 0.1364,
+      "blend_score": 1.1015,
       "blend_models": 3,
       "tims_group": "3",
+      "rank": 19
+    },
+    {
+      "player_id": 8477501,
+      "name": "Valeri Nichushkin",
+      "team": "CBJ",
+      "position": "R",
+      "opponent": "TBL",
+      "matchup": "CBJ @ TBL",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 1,
+      "goal_probability": 0.1355,
+      "blend_score": -0.5052,
+      "blend_models": 3,
+      "tims_group": "2",
       "rank": 20
     },
     {
@@ -366,27 +366,11 @@
       "is_home": true,
       "season_goals": 0,
       "last5_goals": 1,
-      "goal_probability": 0.1183,
-      "blend_score": -0.8269,
+      "goal_probability": 0.1178,
+      "blend_score": -0.8509,
       "blend_models": 3,
       "tims_group": "2",
       "rank": 21
-    },
-    {
-      "player_id": 8483752,
-      "name": "Dominic James",
-      "team": "TBL",
-      "position": "C",
-      "opponent": "CBJ",
-      "matchup": "TBL vs CBJ",
-      "is_home": true,
-      "season_goals": 0,
-      "last5_goals": 2,
-      "goal_probability": 0.1138,
-      "blend_score": 0.9364,
-      "blend_models": 3,
-      "tims_group": "3",
-      "rank": 22
     },
     {
       "player_id": 8482705,
@@ -398,8 +382,24 @@
       "is_home": false,
       "season_goals": 0,
       "last5_goals": 0,
-      "goal_probability": 0.1129,
-      "blend_score": 0.7462,
+      "goal_probability": 0.1133,
+      "blend_score": 0.7169,
+      "blend_models": 3,
+      "tims_group": "3",
+      "rank": 22
+    },
+    {
+      "player_id": 8483752,
+      "name": "Dominic James",
+      "team": "TBL",
+      "position": "C",
+      "opponent": "CBJ",
+      "matchup": "TBL vs CBJ",
+      "is_home": true,
+      "season_goals": 0,
+      "last5_goals": 2,
+      "goal_probability": 0.1133,
+      "blend_score": 0.8814,
       "blend_models": 3,
       "tims_group": "3",
       "rank": 23
@@ -414,27 +414,11 @@
       "is_home": false,
       "season_goals": 0,
       "last5_goals": 0,
-      "goal_probability": 0.1062,
-      "blend_score": -0.9161,
+      "goal_probability": 0.1123,
+      "blend_score": -0.824,
       "blend_models": 3,
       "tims_group": "2",
       "rank": 24
-    },
-    {
-      "player_id": 8481592,
-      "name": "Jakob Pelletier",
-      "team": "TBL",
-      "position": "L",
-      "opponent": "CBJ",
-      "matchup": "TBL vs CBJ",
-      "is_home": true,
-      "season_goals": 0,
-      "last5_goals": 0,
-      "goal_probability": 0.1004,
-      "blend_score": 0.484,
-      "blend_models": 3,
-      "tims_group": "3",
-      "rank": 25
     },
     {
       "player_id": 8483690,
@@ -446,8 +430,24 @@
       "is_home": true,
       "season_goals": 0,
       "last5_goals": 0,
-      "goal_probability": 0.0958,
-      "blend_score": 0.3516,
+      "goal_probability": 0.1046,
+      "blend_score": 0.5367,
+      "blend_models": 3,
+      "tims_group": "3",
+      "rank": 25
+    },
+    {
+      "player_id": 8481592,
+      "name": "Jakob Pelletier",
+      "team": "TBL",
+      "position": "L",
+      "opponent": "CBJ",
+      "matchup": "TBL vs CBJ",
+      "is_home": true,
+      "season_goals": 0,
+      "last5_goals": 0,
+      "goal_probability": 0.1,
+      "blend_score": 0.4425,
       "blend_models": 3,
       "tims_group": "3",
       "rank": 26
@@ -462,8 +462,8 @@
       "is_home": true,
       "season_goals": 0,
       "last5_goals": 1,
-      "goal_probability": 0.093,
-      "blend_score": 0.7888,
+      "goal_probability": 0.0938,
+      "blend_score": 0.7111,
       "blend_models": 1,
       "tims_group": "3",
       "rank": 27
@@ -478,27 +478,11 @@
       "is_home": false,
       "season_goals": 0,
       "last5_goals": 0,
-      "goal_probability": 0.0889,
-      "blend_score": -1.2362,
+      "goal_probability": 0.0938,
+      "blend_score": -1.1538,
       "blend_models": 3,
       "tims_group": "2",
       "rank": 28
-    },
-    {
-      "player_id": 8478911,
-      "name": "Matt Roy",
-      "team": "WSH",
-      "position": "D",
-      "opponent": "VAN",
-      "matchup": "WSH @ VAN",
-      "is_home": false,
-      "season_goals": 0,
-      "last5_goals": 0,
-      "goal_probability": 0.0834,
-      "blend_score": 0.2607,
-      "blend_models": 3,
-      "tims_group": "3",
-      "rank": 29
     },
     {
       "player_id": 8478500,
@@ -511,10 +495,10 @@
       "season_goals": 0,
       "last5_goals": 0,
       "goal_probability": 0.0801,
-      "blend_score": 0.1934,
+      "blend_score": 0.1748,
       "blend_models": 3,
       "tims_group": "3",
-      "rank": 30
+      "rank": 29
     },
     {
       "player_id": 8481716,
@@ -526,10 +510,26 @@
       "is_home": false,
       "season_goals": 0,
       "last5_goals": 0,
-      "goal_probability": 0.0764,
-      "blend_score": -1.5403,
+      "goal_probability": 0.0767,
+      "blend_score": -1.5499,
       "blend_models": 3,
       "tims_group": "2",
+      "rank": 30
+    },
+    {
+      "player_id": 8478911,
+      "name": "Matt Roy",
+      "team": "WSH",
+      "position": "D",
+      "opponent": "VAN",
+      "matchup": "WSH @ VAN",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 0,
+      "goal_probability": 0.0728,
+      "blend_score": 0.4382,
+      "blend_models": 4,
+      "tims_group": "3",
       "rank": 31
     },
     {
@@ -542,8 +542,8 @@
       "is_home": false,
       "season_goals": 0,
       "last5_goals": 0,
-      "goal_probability": 0.0709,
-      "blend_score": 0.0183,
+      "goal_probability": 0.071,
+      "blend_score": 0.0025,
       "blend_models": 3,
       "tims_group": "3",
       "rank": 32
@@ -559,7 +559,7 @@
       "season_goals": 0,
       "last5_goals": 0,
       "goal_probability": 0.0698,
-      "blend_score": -0.2902,
+      "blend_score": -0.3072,
       "blend_models": 3,
       "tims_group": "3",
       "rank": 33
@@ -574,8 +574,8 @@
       "is_home": true,
       "season_goals": 0,
       "last5_goals": 0,
-      "goal_probability": 0.0641,
-      "blend_score": -0.172,
+      "goal_probability": 0.0637,
+      "blend_score": -0.2013,
       "blend_models": 3,
       "tims_group": "3",
       "rank": 34
@@ -590,8 +590,8 @@
       "is_home": true,
       "season_goals": 0,
       "last5_goals": 0,
-      "goal_probability": 0.0623,
-      "blend_score": -0.5065,
+      "goal_probability": 0.0622,
+      "blend_score": -0.525,
       "blend_models": 3,
       "tims_group": "3",
       "rank": 35
@@ -606,8 +606,8 @@
       "is_home": true,
       "season_goals": 0,
       "last5_goals": 0,
-      "goal_probability": 0.0481,
-      "blend_score": -0.6578,
+      "goal_probability": 0.0478,
+      "blend_score": -0.669,
       "blend_models": 3,
       "tims_group": "3",
       "rank": 36
@@ -622,9 +622,9 @@
       "is_home": false,
       "season_goals": 0,
       "last5_goals": 0,
-      "goal_probability": 0.0146,
-      "blend_score": -2.6599,
-      "blend_models": 3,
+      "goal_probability": 0.018,
+      "blend_score": -2.2312,
+      "blend_models": 4,
       "tims_group": "3",
       "rank": 37
     }
@@ -638,7 +638,7 @@
         "player_id": 8481559,
         "name": "Jack Hughes",
         "team": "NJD",
-        "goal_probability": 0.3309,
+        "goal_probability": 0.3462,
         "matchup": "NJD @ NYR"
       },
       {
@@ -646,39 +646,39 @@
         "player_id": 8477949,
         "name": "Alex Tuch",
         "team": "WSH",
-        "goal_probability": 0.2962,
+        "goal_probability": 0.2901,
         "matchup": "WSH @ VAN"
       },
       {
         "rank_in_group": 3,
-        "player_id": 8476880,
-        "name": "Tom Wilson",
-        "team": "WSH",
-        "goal_probability": 0.2654,
-        "matchup": "WSH @ VAN"
-      },
-      {
-        "rank_in_group": 4,
         "player_id": 8477404,
         "name": "Jake Guentzel",
         "team": "TBL",
-        "goal_probability": 0.277,
+        "goal_probability": 0.2751,
         "matchup": "TBL vs CBJ"
       },
       {
-        "rank_in_group": 5,
+        "rank_in_group": 4,
         "player_id": 8480002,
         "name": "Nico Hischier",
         "team": "NJD",
-        "goal_probability": 0.2663,
+        "goal_probability": 0.2794,
         "matchup": "NJD @ NYR"
+      },
+      {
+        "rank_in_group": 5,
+        "player_id": 8476880,
+        "name": "Tom Wilson",
+        "team": "WSH",
+        "goal_probability": 0.2348,
+        "matchup": "WSH @ VAN"
       },
       {
         "rank_in_group": 6,
         "player_id": 8484186,
         "name": "Ryan Leonard",
         "team": "WSH",
-        "goal_probability": 0.2334,
+        "goal_probability": 0.2339,
         "matchup": "WSH @ VAN"
       },
       {
@@ -686,7 +686,7 @@
         "player_id": 8478444,
         "name": "Brock Boeser",
         "team": "VAN",
-        "goal_probability": 0.2282,
+        "goal_probability": 0.2074,
         "matchup": "VAN vs WSH"
       },
       {
@@ -694,7 +694,7 @@
         "player_id": 8478010,
         "name": "Brayden Point",
         "team": "TBL",
-        "goal_probability": 0.2414,
+        "goal_probability": 0.2404,
         "matchup": "TBL vs CBJ"
       },
       {
@@ -702,57 +702,57 @@
         "player_id": 8476459,
         "name": "Mika Zibanejad",
         "team": "NYR",
-        "goal_probability": 0.1886,
+        "goal_probability": 0.1877,
         "matchup": "NYR vs NJD"
       }
     ],
     "2": [
       {
         "rank_in_group": 1,
-        "player_id": 8478440,
-        "name": "Dylan Strome",
-        "team": "WSH",
-        "goal_probability": 0.2789,
-        "matchup": "WSH @ VAN"
+        "player_id": 8478414,
+        "name": "Timo Meier",
+        "team": "NJD",
+        "goal_probability": 0.2749,
+        "matchup": "NJD @ NYR"
       },
       {
         "rank_in_group": 2,
-        "player_id": 8476432,
-        "name": "Boone Jenner",
+        "player_id": 8479400,
+        "name": "Pierre-Luc Dubois",
         "team": "WSH",
-        "goal_probability": 0.2568,
+        "goal_probability": 0.2313,
         "matchup": "WSH @ VAN"
       },
       {
         "rank_in_group": 3,
-        "player_id": 8478414,
-        "name": "Timo Meier",
-        "team": "NJD",
-        "goal_probability": 0.2613,
-        "matchup": "NJD @ NYR"
-      },
-      {
-        "rank_in_group": 4,
-        "player_id": 8479400,
-        "name": "Pierre-Luc Dubois",
+        "player_id": 8478440,
+        "name": "Dylan Strome",
         "team": "WSH",
-        "goal_probability": 0.2549,
+        "goal_probability": 0.2394,
         "matchup": "WSH @ VAN"
       },
       {
-        "rank_in_group": 5,
+        "rank_in_group": 4,
         "player_id": 8482109,
         "name": "Alexis Lafrenière",
         "team": "NYR",
-        "goal_probability": 0.2063,
+        "goal_probability": 0.2055,
         "matchup": "NYR vs NJD"
+      },
+      {
+        "rank_in_group": 5,
+        "player_id": 8476432,
+        "name": "Boone Jenner",
+        "team": "WSH",
+        "goal_probability": 0.2164,
+        "matchup": "WSH @ VAN"
       },
       {
         "rank_in_group": 6,
         "player_id": 8476468,
         "name": "J.T. Miller",
         "team": "NYR",
-        "goal_probability": 0.1835,
+        "goal_probability": 0.1826,
         "matchup": "NYR vs NJD"
       },
       {
@@ -760,7 +760,7 @@
         "player_id": 8482079,
         "name": "Marco Rossi",
         "team": "VAN",
-        "goal_probability": 0.187,
+        "goal_probability": 0.1764,
         "matchup": "VAN vs WSH"
       },
       {
@@ -768,7 +768,7 @@
         "player_id": 8484873,
         "name": "Cole Hutson",
         "team": "WSH",
-        "goal_probability": 0.1647,
+        "goal_probability": 0.1599,
         "matchup": "WSH @ VAN"
       },
       {
@@ -776,7 +776,7 @@
         "player_id": 8477501,
         "name": "Valeri Nichushkin",
         "team": "CBJ",
-        "goal_probability": 0.1401,
+        "goal_probability": 0.1355,
         "matchup": "CBJ @ TBL"
       },
       {
@@ -784,31 +784,31 @@
         "player_id": 8477497,
         "name": "Sean Monahan",
         "team": "CBJ",
-        "goal_probability": 0.1414,
+        "goal_probability": 0.1419,
         "matchup": "CBJ @ TBL"
       },
       {
         "rank_in_group": 11,
-        "player_id": 8482201,
-        "name": "Gage Goncalves",
-        "team": "TBL",
-        "goal_probability": 0.1183,
-        "matchup": "TBL vs CBJ"
-      },
-      {
-        "rank_in_group": 12,
         "player_id": 8478542,
         "name": "Evan Rodrigues",
         "team": "NJD",
-        "goal_probability": 0.1062,
+        "goal_probability": 0.1123,
         "matchup": "NJD @ NYR"
+      },
+      {
+        "rank_in_group": 12,
+        "player_id": 8482201,
+        "name": "Gage Goncalves",
+        "team": "TBL",
+        "goal_probability": 0.1178,
+        "matchup": "TBL vs CBJ"
       },
       {
         "rank_in_group": 13,
         "player_id": 8484177,
         "name": "Lenni Hameenaho",
         "team": "NJD",
-        "goal_probability": 0.0889,
+        "goal_probability": 0.0938,
         "matchup": "NJD @ NYR"
       },
       {
@@ -816,7 +816,7 @@
         "player_id": 8481716,
         "name": "Dmitri Voronkov",
         "team": "CBJ",
-        "goal_probability": 0.0764,
+        "goal_probability": 0.0767,
         "matchup": "CBJ @ TBL"
       }
     ],
@@ -826,7 +826,7 @@
         "player_id": 8479996,
         "name": "Cody Glass",
         "team": "NJD",
-        "goal_probability": 0.1292,
+        "goal_probability": 0.1364,
         "matchup": "NJD @ NYR"
       },
       {
@@ -834,47 +834,47 @@
         "player_id": 8483752,
         "name": "Dominic James",
         "team": "TBL",
-        "goal_probability": 0.1138,
+        "goal_probability": 0.1133,
         "matchup": "TBL vs CBJ"
       },
       {
         "rank_in_group": 3,
-        "player_id": 8482663,
-        "name": "Dylan Duke",
-        "team": "TBL",
-        "goal_probability": 0.093,
-        "matchup": "TBL vs CBJ"
-      },
-      {
-        "rank_in_group": 4,
         "player_id": 8482705,
         "name": "Cole Sillinger",
         "team": "CBJ",
-        "goal_probability": 0.1129,
+        "goal_probability": 0.1133,
         "matchup": "CBJ @ TBL"
       },
       {
-        "rank_in_group": 5,
-        "player_id": 8481592,
-        "name": "Jakob Pelletier",
+        "rank_in_group": 4,
+        "player_id": 8482663,
+        "name": "Dylan Duke",
         "team": "TBL",
-        "goal_probability": 0.1004,
+        "goal_probability": 0.0938,
         "matchup": "TBL vs CBJ"
       },
       {
-        "rank_in_group": 6,
+        "rank_in_group": 5,
         "player_id": 8483690,
         "name": "Noah Laba",
         "team": "NYR",
-        "goal_probability": 0.0958,
+        "goal_probability": 0.1046,
         "matchup": "NYR vs NJD"
+      },
+      {
+        "rank_in_group": 6,
+        "player_id": 8481592,
+        "name": "Jakob Pelletier",
+        "team": "TBL",
+        "goal_probability": 0.1,
+        "matchup": "TBL vs CBJ"
       },
       {
         "rank_in_group": 7,
         "player_id": 8478911,
         "name": "Matt Roy",
         "team": "WSH",
-        "goal_probability": 0.0834,
+        "goal_probability": 0.0728,
         "matchup": "WSH @ VAN"
       },
       {
@@ -890,7 +890,7 @@
         "player_id": 8483485,
         "name": "Denton Mateychuk",
         "team": "CBJ",
-        "goal_probability": 0.0709,
+        "goal_probability": 0.071,
         "matchup": "CBJ @ TBL"
       },
       {
@@ -898,7 +898,7 @@
         "player_id": 8478882,
         "name": "Vladislav Gavrikov",
         "team": "NYR",
-        "goal_probability": 0.0641,
+        "goal_probability": 0.0637,
         "matchup": "NYR vs NJD"
       },
       {
@@ -914,7 +914,7 @@
         "player_id": 8482460,
         "name": "Matt Rempe",
         "team": "NYR",
-        "goal_probability": 0.0623,
+        "goal_probability": 0.0622,
         "matchup": "NYR vs NJD"
       },
       {
@@ -922,7 +922,7 @@
         "player_id": 8482666,
         "name": "Scott Morrow",
         "team": "NYR",
-        "goal_probability": 0.0481,
+        "goal_probability": 0.0478,
         "matchup": "NYR vs NJD"
       },
       {
@@ -930,7 +930,7 @@
         "player_id": 8479576,
         "name": "Vincent Desharnais",
         "team": "WSH",
-        "goal_probability": 0.0146,
+        "goal_probability": 0.018,
         "matchup": "WSH @ VAN"
       }
     ]
@@ -938,6 +938,7 @@
   "model_params": {
     "inputs": [
       "direct_lr",
+      "market_odds",
       "neural_v2",
       "xg_v3"
     ],
