@@ -1,0 +1,653 @@
+{
+  "date": "2026-12-08",
+  "model": "blend",
+  "model_display_name": "Blend v1",
+  "generated_at": "2026-12-08T20:20:16.215725",
+  "games_count": 10,
+  "games": [
+    {
+      "game_id": 2026020486,
+      "home_team": "MTL",
+      "away_team": "VGK",
+      "start_time": "2026-12-09T00:00:00Z",
+      "game_type": 2
+    },
+    {
+      "game_id": 2026020487,
+      "home_team": "OTT",
+      "away_team": "ANA",
+      "start_time": "2026-12-09T00:00:00Z",
+      "game_type": 2
+    },
+    {
+      "game_id": 2026020488,
+      "home_team": "FLA",
+      "away_team": "BOS",
+      "start_time": "2026-12-09T00:00:00Z",
+      "game_type": 2
+    },
+    {
+      "game_id": 2026020490,
+      "home_team": "CAR",
+      "away_team": "NYR",
+      "start_time": "2026-12-09T00:00:00Z",
+      "game_type": 2
+    },
+    {
+      "game_id": 2026020492,
+      "home_team": "WPG",
+      "away_team": "PHI",
+      "start_time": "2026-12-09T00:00:00Z",
+      "game_type": 2
+    },
+    {
+      "game_id": 2026020489,
+      "home_team": "PIT",
+      "away_team": "CHI",
+      "start_time": "2026-12-09T00:30:00Z",
+      "game_type": 2
+    },
+    {
+      "game_id": 2026020491,
+      "home_team": "STL",
+      "away_team": "COL",
+      "start_time": "2026-12-09T01:00:00Z",
+      "game_type": 2
+    },
+    {
+      "game_id": 2026020493,
+      "home_team": "CGY",
+      "away_team": "NSH",
+      "start_time": "2026-12-09T01:00:00Z",
+      "game_type": 2
+    },
+    {
+      "game_id": 2026020494,
+      "home_team": "MIN",
+      "away_team": "EDM",
+      "start_time": "2026-12-09T01:00:00Z",
+      "game_type": 2
+    },
+    {
+      "game_id": 2026020495,
+      "home_team": "SJS",
+      "away_team": "SEA",
+      "start_time": "2026-12-09T03:00:00Z",
+      "game_type": 2
+    }
+  ],
+  "players_count": 23,
+  "predictions": [
+    {
+      "player_id": 8484801,
+      "name": "Macklin Celebrini",
+      "team": "SJS",
+      "position": "C",
+      "opponent": "SEA",
+      "matchup": "SJS vs SEA",
+      "is_home": true,
+      "season_goals": 0,
+      "last5_goals": 3,
+      "goal_probability": 0.4288,
+      "blend_score": 1.8264,
+      "blend_models": 4,
+      "tims_group": "1",
+      "rank": 1
+    },
+    {
+      "player_id": 8481557,
+      "name": "Matt Boldy",
+      "team": "MIN",
+      "position": "L",
+      "opponent": "EDM",
+      "matchup": "MIN vs EDM",
+      "is_home": true,
+      "season_goals": 0,
+      "last5_goals": 1,
+      "goal_probability": 0.3216,
+      "blend_score": 0.4475,
+      "blend_models": 4,
+      "tims_group": "1",
+      "rank": 2
+    },
+    {
+      "player_id": 8477934,
+      "name": "Leon Draisaitl",
+      "team": "EDM",
+      "position": "C",
+      "opponent": "MIN",
+      "matchup": "EDM @ MIN",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 2,
+      "goal_probability": 0.3165,
+      "blend_score": 0.3794,
+      "blend_models": 4,
+      "tims_group": "1",
+      "rank": 3
+    },
+    {
+      "player_id": 8474564,
+      "name": "Steven Stamkos",
+      "team": "NSH",
+      "position": "C",
+      "opponent": "CGY",
+      "matchup": "NSH @ CGY",
+      "is_home": false,
+      "season_goals": 1,
+      "last5_goals": 4,
+      "goal_probability": 0.3105,
+      "blend_score": 0.1249,
+      "blend_models": 4,
+      "tims_group": "1",
+      "rank": 4
+    },
+    {
+      "player_id": 8478864,
+      "name": "Kirill Kaprizov",
+      "team": "MIN",
+      "position": "L",
+      "opponent": "EDM",
+      "matchup": "MIN vs EDM",
+      "is_home": true,
+      "season_goals": 1,
+      "last5_goals": 3,
+      "goal_probability": 0.3057,
+      "blend_score": 0.1647,
+      "blend_models": 4,
+      "tims_group": "1",
+      "rank": 5
+    },
+    {
+      "player_id": 8476887,
+      "name": "Filip Forsberg",
+      "team": "NSH",
+      "position": "L",
+      "opponent": "CGY",
+      "matchup": "NSH @ CGY",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 2,
+      "goal_probability": 0.2851,
+      "blend_score": 1.1643,
+      "blend_models": 4,
+      "tims_group": "2",
+      "rank": 6
+    },
+    {
+      "player_id": 8475172,
+      "name": "Nazem Kadri",
+      "team": "COL",
+      "position": "C",
+      "opponent": "STL",
+      "matchup": "COL @ STL",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 1,
+      "goal_probability": 0.277,
+      "blend_score": 1.0472,
+      "blend_models": 3,
+      "tims_group": "2",
+      "rank": 7
+    },
+    {
+      "player_id": 8478402,
+      "name": "Connor McDavid",
+      "team": "EDM",
+      "position": "C",
+      "opponent": "MIN",
+      "matchup": "EDM @ MIN",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 1,
+      "goal_probability": 0.2769,
+      "blend_score": -0.3837,
+      "blend_models": 4,
+      "tims_group": "1",
+      "rank": 8
+    },
+    {
+      "player_id": 8474586,
+      "name": "Jordan Eberle",
+      "team": "SEA",
+      "position": "R",
+      "opponent": "SJS",
+      "matchup": "SEA @ SJS",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 1,
+      "goal_probability": 0.2546,
+      "blend_score": -0.7458,
+      "blend_models": 4,
+      "tims_group": "1",
+      "rank": 9
+    },
+    {
+      "player_id": 8477476,
+      "name": "Artturi Lehkonen",
+      "team": "COL",
+      "position": "L",
+      "opponent": "STL",
+      "matchup": "COL @ STL",
+      "is_home": false,
+      "season_goals": 1,
+      "last5_goals": 1,
+      "goal_probability": 0.2328,
+      "blend_score": 0.5794,
+      "blend_models": 3,
+      "tims_group": "2",
+      "rank": 10
+    },
+    {
+      "player_id": 8483516,
+      "name": "Jimmy Snuggerud",
+      "team": "STL",
+      "position": "R",
+      "opponent": "COL",
+      "matchup": "STL vs COL",
+      "is_home": true,
+      "season_goals": 0,
+      "last5_goals": 4,
+      "goal_probability": 0.2253,
+      "blend_score": -0.5807,
+      "blend_models": 3,
+      "tims_group": "1",
+      "rank": 11
+    },
+    {
+      "player_id": 8486103,
+      "name": "Ivar Stenberg",
+      "team": "SJS",
+      "position": "C",
+      "opponent": "SEA",
+      "matchup": "SJS vs SEA",
+      "is_home": true,
+      "season_goals": 0,
+      "last5_goals": 0,
+      "goal_probability": 0.2054,
+      "blend_score": -1.3779,
+      "blend_models": 4,
+      "tims_group": "1",
+      "rank": 12
+    },
+    {
+      "player_id": 8477919,
+      "name": "Frederick Gaudreau",
+      "team": "SEA",
+      "position": "C",
+      "opponent": "SJS",
+      "matchup": "SEA @ SJS",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 2,
+      "goal_probability": 0.1431,
+      "blend_score": -0.3256,
+      "blend_models": 4,
+      "tims_group": "2",
+      "rank": 13
+    },
+    {
+      "player_id": 8477451,
+      "name": "Ryan Hartman",
+      "team": "MIN",
+      "position": "R",
+      "opponent": "EDM",
+      "matchup": "MIN vs EDM",
+      "is_home": true,
+      "season_goals": 0,
+      "last5_goals": 1,
+      "goal_probability": 0.1302,
+      "blend_score": -0.3282,
+      "blend_models": 4,
+      "tims_group": "2",
+      "rank": 14
+    },
+    {
+      "player_id": 8482759,
+      "name": "Viljami Marjala",
+      "team": "EDM",
+      "position": "C",
+      "opponent": "MIN",
+      "matchup": "EDM @ MIN",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 0,
+      "goal_probability": 0.1199,
+      "blend_score": 1.1556,
+      "blend_models": 2,
+      "tims_group": "3",
+      "rank": 15
+    },
+    {
+      "player_id": 8483513,
+      "name": "Reid Schaefer",
+      "team": "NSH",
+      "position": "L",
+      "opponent": "CGY",
+      "matchup": "NSH @ CGY",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 0,
+      "goal_probability": 0.1057,
+      "blend_score": 1.0534,
+      "blend_models": 4,
+      "tims_group": "3",
+      "rank": 16
+    },
+    {
+      "player_id": 8482209,
+      "name": "Rory Kerins",
+      "team": "CGY",
+      "position": "C",
+      "opponent": "NSH",
+      "matchup": "CGY vs NSH",
+      "is_home": true,
+      "season_goals": 0,
+      "last5_goals": 0,
+      "goal_probability": 0.087,
+      "blend_score": -0.7974,
+      "blend_models": 1,
+      "tims_group": "2",
+      "rank": 17
+    },
+    {
+      "player_id": 8482874,
+      "name": "Jacob Melanson",
+      "team": "SEA",
+      "position": "R",
+      "opponent": "SJS",
+      "matchup": "SEA @ SJS",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 0,
+      "goal_probability": 0.081,
+      "blend_score": -0.1789,
+      "blend_models": 4,
+      "tims_group": "3",
+      "rank": 18
+    },
+    {
+      "player_id": 8476885,
+      "name": "Jacob Trouba",
+      "team": "SJS",
+      "position": "D",
+      "opponent": "SEA",
+      "matchup": "SJS vs SEA",
+      "is_home": true,
+      "season_goals": 0,
+      "last5_goals": 0,
+      "goal_probability": 0.0791,
+      "blend_score": -0.0991,
+      "blend_models": 4,
+      "tims_group": "3",
+      "rank": 19
+    },
+    {
+      "player_id": 8476624,
+      "name": "Barclay Goodrow",
+      "team": "SJS",
+      "position": "C",
+      "opponent": "SEA",
+      "matchup": "SJS vs SEA",
+      "is_home": true,
+      "season_goals": 0,
+      "last5_goals": 0,
+      "goal_probability": 0.0704,
+      "blend_score": -0.2989,
+      "blend_models": 4,
+      "tims_group": "3",
+      "rank": 20
+    },
+    {
+      "player_id": 8481477,
+      "name": "Nico Sturm",
+      "team": "MIN",
+      "position": "C",
+      "opponent": "EDM",
+      "matchup": "MIN vs EDM",
+      "is_home": true,
+      "season_goals": 0,
+      "last5_goals": 1,
+      "goal_probability": 0.0659,
+      "blend_score": -0.6621,
+      "blend_models": 4,
+      "tims_group": "3",
+      "rank": 21
+    },
+    {
+      "player_id": 8473422,
+      "name": "Nick Foligno",
+      "team": "MIN",
+      "position": "L",
+      "opponent": "EDM",
+      "matchup": "MIN vs EDM",
+      "is_home": true,
+      "season_goals": 0,
+      "last5_goals": 2,
+      "goal_probability": 0.063,
+      "blend_score": -0.3922,
+      "blend_models": 4,
+      "tims_group": "3",
+      "rank": 22
+    },
+    {
+      "player_id": 8482858,
+      "name": "Ryker Evans",
+      "team": "SEA",
+      "position": "D",
+      "opponent": "SJS",
+      "matchup": "SEA @ SJS",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 0,
+      "goal_probability": 0.061,
+      "blend_score": -1.5312,
+      "blend_models": 4,
+      "tims_group": "2",
+      "rank": 23
+    }
+  ],
+  "tims_mode": true,
+  "tims_source": "timnhlassist.com",
+  "tims_group_rankings": {
+    "1": [
+      {
+        "rank_in_group": 1,
+        "player_id": 8484801,
+        "name": "Macklin Celebrini",
+        "team": "SJS",
+        "goal_probability": 0.4288,
+        "matchup": "SJS vs SEA"
+      },
+      {
+        "rank_in_group": 2,
+        "player_id": 8481557,
+        "name": "Matt Boldy",
+        "team": "MIN",
+        "goal_probability": 0.3216,
+        "matchup": "MIN vs EDM"
+      },
+      {
+        "rank_in_group": 3,
+        "player_id": 8477934,
+        "name": "Leon Draisaitl",
+        "team": "EDM",
+        "goal_probability": 0.3165,
+        "matchup": "EDM @ MIN"
+      },
+      {
+        "rank_in_group": 4,
+        "player_id": 8478864,
+        "name": "Kirill Kaprizov",
+        "team": "MIN",
+        "goal_probability": 0.3057,
+        "matchup": "MIN vs EDM"
+      },
+      {
+        "rank_in_group": 5,
+        "player_id": 8474564,
+        "name": "Steven Stamkos",
+        "team": "NSH",
+        "goal_probability": 0.3105,
+        "matchup": "NSH @ CGY"
+      },
+      {
+        "rank_in_group": 6,
+        "player_id": 8478402,
+        "name": "Connor McDavid",
+        "team": "EDM",
+        "goal_probability": 0.2769,
+        "matchup": "EDM @ MIN"
+      },
+      {
+        "rank_in_group": 7,
+        "player_id": 8483516,
+        "name": "Jimmy Snuggerud",
+        "team": "STL",
+        "goal_probability": 0.2253,
+        "matchup": "STL vs COL"
+      },
+      {
+        "rank_in_group": 8,
+        "player_id": 8474586,
+        "name": "Jordan Eberle",
+        "team": "SEA",
+        "goal_probability": 0.2546,
+        "matchup": "SEA @ SJS"
+      },
+      {
+        "rank_in_group": 9,
+        "player_id": 8486103,
+        "name": "Ivar Stenberg",
+        "team": "SJS",
+        "goal_probability": 0.2054,
+        "matchup": "SJS vs SEA"
+      }
+    ],
+    "2": [
+      {
+        "rank_in_group": 1,
+        "player_id": 8476887,
+        "name": "Filip Forsberg",
+        "team": "NSH",
+        "goal_probability": 0.2851,
+        "matchup": "NSH @ CGY"
+      },
+      {
+        "rank_in_group": 2,
+        "player_id": 8475172,
+        "name": "Nazem Kadri",
+        "team": "COL",
+        "goal_probability": 0.277,
+        "matchup": "COL @ STL"
+      },
+      {
+        "rank_in_group": 3,
+        "player_id": 8477476,
+        "name": "Artturi Lehkonen",
+        "team": "COL",
+        "goal_probability": 0.2328,
+        "matchup": "COL @ STL"
+      },
+      {
+        "rank_in_group": 4,
+        "player_id": 8477919,
+        "name": "Frederick Gaudreau",
+        "team": "SEA",
+        "goal_probability": 0.1431,
+        "matchup": "SEA @ SJS"
+      },
+      {
+        "rank_in_group": 5,
+        "player_id": 8477451,
+        "name": "Ryan Hartman",
+        "team": "MIN",
+        "goal_probability": 0.1302,
+        "matchup": "MIN vs EDM"
+      },
+      {
+        "rank_in_group": 6,
+        "player_id": 8482209,
+        "name": "Rory Kerins",
+        "team": "CGY",
+        "goal_probability": 0.087,
+        "matchup": "CGY vs NSH"
+      },
+      {
+        "rank_in_group": 7,
+        "player_id": 8482858,
+        "name": "Ryker Evans",
+        "team": "SEA",
+        "goal_probability": 0.061,
+        "matchup": "SEA @ SJS"
+      }
+    ],
+    "3": [
+      {
+        "rank_in_group": 1,
+        "player_id": 8482759,
+        "name": "Viljami Marjala",
+        "team": "EDM",
+        "goal_probability": 0.1199,
+        "matchup": "EDM @ MIN"
+      },
+      {
+        "rank_in_group": 2,
+        "player_id": 8483513,
+        "name": "Reid Schaefer",
+        "team": "NSH",
+        "goal_probability": 0.1057,
+        "matchup": "NSH @ CGY"
+      },
+      {
+        "rank_in_group": 3,
+        "player_id": 8476885,
+        "name": "Jacob Trouba",
+        "team": "SJS",
+        "goal_probability": 0.0791,
+        "matchup": "SJS vs SEA"
+      },
+      {
+        "rank_in_group": 4,
+        "player_id": 8482874,
+        "name": "Jacob Melanson",
+        "team": "SEA",
+        "goal_probability": 0.081,
+        "matchup": "SEA @ SJS"
+      },
+      {
+        "rank_in_group": 5,
+        "player_id": 8476624,
+        "name": "Barclay Goodrow",
+        "team": "SJS",
+        "goal_probability": 0.0704,
+        "matchup": "SJS vs SEA"
+      },
+      {
+        "rank_in_group": 6,
+        "player_id": 8473422,
+        "name": "Nick Foligno",
+        "team": "MIN",
+        "goal_probability": 0.063,
+        "matchup": "MIN vs EDM"
+      },
+      {
+        "rank_in_group": 7,
+        "player_id": 8481477,
+        "name": "Nico Sturm",
+        "team": "MIN",
+        "goal_probability": 0.0659,
+        "matchup": "MIN vs EDM"
+      }
+    ]
+  },
+  "model_params": {
+    "inputs": [
+      "direct_lr",
+      "market_odds",
+      "neural_v2",
+      "xg_v3"
+    ],
+    "method": "mean of within-group z-scored log-odds"
+  }
+}
