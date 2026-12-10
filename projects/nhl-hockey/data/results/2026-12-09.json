@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-09",
+  "games_count": 3,
+  "final_games": 3,
+  "partial": false,
+  "games": [
+    {
+      "game_id": 2026020496,
+      "home_team": "NJD",
+      "away_team": "DET",
+      "game_state": "OFF",
+      "schedule_state": "OK"
+    },
+    {
+      "game_id": 2026020497,
+      "home_team": "DAL",
+      "away_team": "TOR",
+      "game_state": "OFF",
+      "schedule_state": "OK"
+    },
+    {
+      "game_id": 2026020498,
+      "home_team": "LAK",
+      "away_team": "SJS",
+      "game_state": "OFF",
+      "schedule_state": "OK"
+    }
+  ],
+  "all_scorers": [
+    {
+      "player_id": 8475279,
+      "player_name": "B. Chiarot",
+      "team": "DET",
+      "goals": 1,
+      "game_id": 2026020496,
+      "matchup": "DET @ NJD"
+    },
+    {
+      "player_id": 8480002,
+      "player_name": "N. Hischier",
+      "team": "NJD",
+      "goals": 3,
+      "game_id": 2026020496,
+      "matchup": "DET @ NJD"
+    },
+    {
+      "player_id": 8478414,
+      "player_name": "T. Meier",
+      "team": "NJD",
+      "goals": 1,
+      "game_id": 2026020496,
+      "matchup": "DET @ NJD"
+    },
+    {
+      "player_id": 8481721,
+      "player_name": "A. Gritsyuk",
+      "team": "NJD",
+      "goals": 2,
+      "game_id": 2026020496,
+      "matchup": "DET @ NJD"
+    },
+    {
+      "player_id": 8482684,
+      "player_name": "L. Hughes",
+      "team": "NJD",
+      "goals": 1,
+      "game_id": 2026020496,
+      "matchup": "DET @ NJD"
+    },
+    {
+      "player_id": 8480027,
+      "player_name": "J. Robertson",
+      "team": "DAL",
+      "goals": 1,
+      "game_id": 2026020497,
+      "matchup": "TOR @ DAL"
+    },
+    {
+      "player_id": 8475794,
+      "player_name": "T. Seguin",
+      "team": "DAL",
+      "goals": 1,
+      "game_id": 2026020497,
+      "matchup": "TOR @ DAL"
+    },
+    {
+      "player_id": 8480878,
+      "player_name": "N. Lundkvist",
+      "team": "DAL",
+      "goals": 1,
+      "game_id": 2026020497,
+      "matchup": "TOR @ DAL"
+    },
+    {
+      "player_id": 8476624,
+      "player_name": "B. Goodrow",
+      "team": "SJS",
+      "goals": 1,
+      "game_id": 2026020498,
+      "matchup": "SJS @ LAK"
+    },
+    {
+      "player_id": 8486103,
+      "player_name": "I. Stenberg",
+      "team": "SJS",
+      "goals": 1,
+      "game_id": 2026020498,
+      "matchup": "SJS @ LAK"
+    },
+    {
+      "player_id": 8480748,
+      "player_name": "K. Sherwood",
+      "team": "SJS",
+      "goals": 1,
+      "game_id": 2026020498,
+      "matchup": "SJS @ LAK"
+    },
+    {
+      "player_id": 8478550,
+      "player_name": "A. Panarin",
+      "team": "LAK",
+      "goals": 1,
+      "game_id": 2026020498,
+      "matchup": "SJS @ LAK"
+    },
+    {
+      "player_id": 8482155,
+      "player_name": "A. Laferriere",
+      "team": "LAK",
+      "goals": 2,
+      "game_id": 2026020498,
+      "matchup": "SJS @ LAK"
+    },
+    {
+      "player_id": 8482124,
+      "player_name": "Q. Byfield",
+      "team": "LAK",
+      "goals": 2,
+      "game_id": 2026020498,
+      "matchup": "SJS @ LAK"
+    },
+    {
+      "player_id": 8475208,
+      "player_name": "B. Dumoulin",
+      "team": "LAK",
+      "goals": 1,
+      "game_id": 2026020498,
+      "matchup": "SJS @ LAK"
+    }
+  ],
+  "scorers_count": 15,
+  "model_comparisons": [
+    {
+      "model": "monte_carlo",
+      "model_display_name": "Monte Carlo v2",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8478550,
+          "name": "Artemi Panarin",
+          "team": "LAK",
+          "probability": 0.3279,
+          "scored": true
+        },
+        {
+          "rank": 2,
+          "player_id": 8477015,
+          "name": "Connor Brown",
+          "team": "NJD",
+          "probability": 0.3187,
+          "scored": false
+        },
+        {
+          "rank": 3,
+          "player_id": 8480027,
+          "name": "Jason Robertson",
+          "team": "DAL",
+          "probability": 0.3155,
+          "scored": true
+        },
+        {
+          "rank": 4,
+          "player_id": 8478420,
+          "name": "Mikko Rantanen",
+          "team": "DAL",
+          "probability": 0.3131,
+          "scored": false
+        },
+        {
+          "rank": 5,
+          "player_id": 8484801,
+          "name": "Macklin Celebrini",
+          "team": "SJS",
+          "probability": 0.3003,
+          "scored": false
+        },
+        {
+          "rank": 6,
+          "player_id": 8481559,
+          "name": "Jack Hughes",
+          "team": "NJD",
+          "probability": 0.2887,
+          "scored": false
+        },
+        {
+          "rank": 7,
+          "player_id": 8480002,
+          "name": "Nico Hischier",
+          "team": "NJD",
+          "probability": 0.2792,
+          "scored": true
+        },
+        {
+          "rank": 8,
+          "player_id": 8482740,
+          "name": "Wyatt Johnston",
+          "team": "DAL",
+          "probability": 0.2602,
+          "scored": false
+        },
+        {
+          "rank": 9,
+          "player_id": 8479318,
+          "name": "Auston Matthews",
+          "team": "TOR",
+          "probability": 0.2576,
+          "scored": false
+        },
+        {
+          "rank": 10,
+          "player_id": 8482078,
+          "name": "Lucas Raymond",
+          "team": "DET",
+          "probability": 0.2543,
+          "scored": false
+        }
+      ],
+      "hits": 3,
+      "total_predictions": 10,
+      "hit_rate": 30.0
+    }
+  ],
+  "fetched_at": "2026-12-10T16:59:13.877013"
+}
