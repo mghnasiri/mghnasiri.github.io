@@ -1,244 +1,1275 @@
 {
-  "date": "2026-12-09",
-  "games_count": 3,
-  "final_games": 3,
+  "date": "2026-12-10",
+  "games_count": 11,
+  "final_games": 11,
   "partial": false,
   "games": [
     {
-      "game_id": 2026020496,
-      "home_team": "NJD",
-      "away_team": "DET",
+      "game_id": 2026020499,
+      "home_team": "BUF",
+      "away_team": "EDM",
       "game_state": "OFF",
       "schedule_state": "OK"
     },
     {
-      "game_id": 2026020497,
-      "home_team": "DAL",
-      "away_team": "TOR",
+      "game_id": 2026020500,
+      "home_team": "MTL",
+      "away_team": "ANA",
       "game_state": "OFF",
       "schedule_state": "OK"
     },
     {
-      "game_id": 2026020498,
-      "home_team": "LAK",
-      "away_team": "SJS",
+      "game_id": 2026020501,
+      "home_team": "OTT",
+      "away_team": "VGK",
+      "game_state": "OFF",
+      "schedule_state": "OK"
+    },
+    {
+      "game_id": 2026020502,
+      "home_team": "TBL",
+      "away_team": "BOS",
+      "game_state": "OFF",
+      "schedule_state": "OK"
+    },
+    {
+      "game_id": 2026020503,
+      "home_team": "FLA",
+      "away_team": "PIT",
+      "game_state": "OFF",
+      "schedule_state": "OK"
+    },
+    {
+      "game_id": 2026020504,
+      "home_team": "NYI",
+      "away_team": "CGY",
+      "game_state": "OFF",
+      "schedule_state": "OK"
+    },
+    {
+      "game_id": 2026020505,
+      "home_team": "CBJ",
+      "away_team": "MIN",
+      "game_state": "OFF",
+      "schedule_state": "OK"
+    },
+    {
+      "game_id": 2026020506,
+      "home_team": "WPG",
+      "away_team": "CHI",
+      "game_state": "OFF",
+      "schedule_state": "OK"
+    },
+    {
+      "game_id": 2026020507,
+      "home_team": "UTA",
+      "away_team": "STL",
+      "game_state": "OFF",
+      "schedule_state": "OK"
+    },
+    {
+      "game_id": 2026020508,
+      "home_team": "VAN",
+      "away_team": "NSH",
+      "game_state": "OFF",
+      "schedule_state": "OK"
+    },
+    {
+      "game_id": 2026020509,
+      "home_team": "SEA",
+      "away_team": "WSH",
       "game_state": "OFF",
       "schedule_state": "OK"
     }
   ],
   "all_scorers": [
     {
-      "player_id": 8475279,
-      "player_name": "B. Chiarot",
-      "team": "DET",
+      "player_id": 8477934,
+      "player_name": "L. Draisaitl",
+      "team": "EDM",
       "goals": 1,
-      "game_id": 2026020496,
-      "matchup": "DET @ NJD"
+      "game_id": 2026020499,
+      "matchup": "EDM @ BUF"
     },
     {
-      "player_id": 8480002,
-      "player_name": "N. Hischier",
-      "team": "NJD",
-      "goals": 3,
-      "game_id": 2026020496,
-      "matchup": "DET @ NJD"
-    },
-    {
-      "player_id": 8478414,
-      "player_name": "T. Meier",
-      "team": "NJD",
-      "goals": 1,
-      "game_id": 2026020496,
-      "matchup": "DET @ NJD"
-    },
-    {
-      "player_id": 8481721,
-      "player_name": "A. Gritsyuk",
-      "team": "NJD",
+      "player_id": 8478402,
+      "player_name": "C. McDavid",
+      "team": "EDM",
       "goals": 2,
-      "game_id": 2026020496,
-      "matchup": "DET @ NJD"
+      "game_id": 2026020499,
+      "matchup": "EDM @ BUF"
     },
     {
-      "player_id": 8482684,
-      "player_name": "L. Hughes",
-      "team": "NJD",
+      "player_id": 8479420,
+      "player_name": "T. Thompson",
+      "team": "BUF",
       "goals": 1,
-      "game_id": 2026020496,
-      "matchup": "DET @ NJD"
+      "game_id": 2026020499,
+      "matchup": "EDM @ BUF"
     },
     {
-      "player_id": 8480027,
-      "player_name": "J. Robertson",
-      "team": "DAL",
+      "player_id": 8473986,
+      "player_name": "A. Killorn",
+      "team": "ANA",
       "goals": 1,
-      "game_id": 2026020497,
-      "matchup": "TOR @ DAL"
+      "game_id": 2026020500,
+      "matchup": "ANA @ MTL"
     },
     {
-      "player_id": 8475794,
-      "player_name": "T. Seguin",
-      "team": "DAL",
-      "goals": 1,
-      "game_id": 2026020497,
-      "matchup": "TOR @ DAL"
-    },
-    {
-      "player_id": 8480878,
-      "player_name": "N. Lundkvist",
-      "team": "DAL",
-      "goals": 1,
-      "game_id": 2026020497,
-      "matchup": "TOR @ DAL"
-    },
-    {
-      "player_id": 8476624,
-      "player_name": "B. Goodrow",
-      "team": "SJS",
-      "goals": 1,
-      "game_id": 2026020498,
-      "matchup": "SJS @ LAK"
-    },
-    {
-      "player_id": 8486103,
-      "player_name": "I. Stenberg",
-      "team": "SJS",
-      "goals": 1,
-      "game_id": 2026020498,
-      "matchup": "SJS @ LAK"
-    },
-    {
-      "player_id": 8480748,
-      "player_name": "K. Sherwood",
-      "team": "SJS",
-      "goals": 1,
-      "game_id": 2026020498,
-      "matchup": "SJS @ LAK"
-    },
-    {
-      "player_id": 8478550,
-      "player_name": "A. Panarin",
-      "team": "LAK",
-      "goals": 1,
-      "game_id": 2026020498,
-      "matchup": "SJS @ LAK"
-    },
-    {
-      "player_id": 8482155,
-      "player_name": "A. Laferriere",
-      "team": "LAK",
+      "player_id": 8484762,
+      "player_name": "B. Sennecke",
+      "team": "ANA",
       "goals": 2,
-      "game_id": 2026020498,
-      "matchup": "SJS @ LAK"
+      "game_id": 2026020500,
+      "matchup": "ANA @ MTL"
     },
     {
-      "player_id": 8482124,
-      "player_name": "Q. Byfield",
-      "team": "LAK",
-      "goals": 2,
-      "game_id": 2026020498,
-      "matchup": "SJS @ LAK"
-    },
-    {
-      "player_id": 8475208,
-      "player_name": "B. Dumoulin",
-      "team": "LAK",
+      "player_id": 8483445,
+      "player_name": "C. Gauthier",
+      "team": "ANA",
       "goals": 1,
-      "game_id": 2026020498,
-      "matchup": "SJS @ LAK"
+      "game_id": 2026020500,
+      "matchup": "ANA @ MTL"
+    },
+    {
+      "player_id": 8483515,
+      "player_name": "J. Slafkovský",
+      "team": "MTL",
+      "goals": 1,
+      "game_id": 2026020500,
+      "matchup": "ANA @ MTL"
+    },
+    {
+      "player_id": 8477946,
+      "player_name": "D. Larkin",
+      "team": "MTL",
+      "goals": 1,
+      "game_id": 2026020500,
+      "matchup": "ANA @ MTL"
+    },
+    {
+      "player_id": 8482775,
+      "player_name": "O. Kapanen",
+      "team": "MTL",
+      "goals": 1,
+      "game_id": 2026020500,
+      "matchup": "ANA @ MTL"
+    },
+    {
+      "player_id": 8477964,
+      "player_name": "I. Barbashev",
+      "team": "VGK",
+      "goals": 1,
+      "game_id": 2026020501,
+      "matchup": "VGK @ OTT"
+    },
+    {
+      "player_id": 8478396,
+      "player_name": "N. Hanifin",
+      "team": "VGK",
+      "goals": 1,
+      "game_id": 2026020501,
+      "matchup": "VGK @ OTT"
+    },
+    {
+      "player_id": 8481596,
+      "player_name": "S. Pinto",
+      "team": "OTT",
+      "goals": 1,
+      "game_id": 2026020501,
+      "matchup": "VGK @ OTT"
+    },
+    {
+      "player_id": 8480188,
+      "player_name": "F. Zetterlund",
+      "team": "OTT",
+      "goals": 1,
+      "game_id": 2026020501,
+      "matchup": "VGK @ OTT"
+    },
+    {
+      "player_id": 8478020,
+      "player_name": "M. Amadio",
+      "team": "OTT",
+      "goals": 1,
+      "game_id": 2026020501,
+      "matchup": "VGK @ OTT"
+    },
+    {
+      "player_id": 8481528,
+      "player_name": "D. Cozens",
+      "team": "OTT",
+      "goals": 1,
+      "game_id": 2026020501,
+      "matchup": "VGK @ OTT"
+    },
+    {
+      "player_id": 8477444,
+      "player_name": "A. Burakovsky",
+      "team": "OTT",
+      "goals": 1,
+      "game_id": 2026020501,
+      "matchup": "VGK @ OTT"
+    },
+    {
+      "player_id": 8482175,
+      "player_name": "J. Peterka",
+      "team": "BOS",
+      "goals": 1,
+      "game_id": 2026020502,
+      "matchup": "BOS @ TBL"
+    },
+    {
+      "player_id": 8479987,
+      "player_name": "M. Geekie",
+      "team": "BOS",
+      "goals": 1,
+      "game_id": 2026020502,
+      "matchup": "BOS @ TBL"
+    },
+    {
+      "player_id": 8483505,
+      "player_name": "M. Poitras",
+      "team": "BOS",
+      "goals": 1,
+      "game_id": 2026020502,
+      "matchup": "BOS @ TBL"
+    },
+    {
+      "player_id": 8482177,
+      "player_name": "M. Khusnutdinov",
+      "team": "BOS",
+      "goals": 1,
+      "game_id": 2026020502,
+      "matchup": "BOS @ TBL"
+    },
+    {
+      "player_id": 8483489,
+      "player_name": "F. Minten",
+      "team": "BOS",
+      "goals": 1,
+      "game_id": 2026020502,
+      "matchup": "BOS @ TBL"
+    },
+    {
+      "player_id": 8476826,
+      "player_name": "Y. Gourde",
+      "team": "TBL",
+      "goals": 1,
+      "game_id": 2026020502,
+      "matchup": "BOS @ TBL"
+    },
+    {
+      "player_id": 8477493,
+      "player_name": "A. Barkov",
+      "team": "FLA",
+      "goals": 1,
+      "game_id": 2026020503,
+      "matchup": "PIT @ FLA"
+    },
+    {
+      "player_id": 8477409,
+      "player_name": "C. Verhaeghe",
+      "team": "FLA",
+      "goals": 1,
+      "game_id": 2026020503,
+      "matchup": "PIT @ FLA"
+    },
+    {
+      "player_id": 8480028,
+      "player_name": "M. Frost",
+      "team": "CGY",
+      "goals": 1,
+      "game_id": 2026020504,
+      "matchup": "CGY @ NYI"
+    },
+    {
+      "player_id": 8481028,
+      "player_name": "M. Pospisil",
+      "team": "CGY",
+      "goals": 1,
+      "game_id": 2026020504,
+      "matchup": "CGY @ NYI"
+    },
+    {
+      "player_id": 8480797,
+      "player_name": "J. Farabee",
+      "team": "CGY",
+      "goals": 1,
+      "game_id": 2026020504,
+      "matchup": "CGY @ NYI"
+    },
+    {
+      "player_id": 8477500,
+      "player_name": "B. Horvat",
+      "team": "NYI",
+      "goals": 1,
+      "game_id": 2026020504,
+      "matchup": "CGY @ NYI"
+    },
+    {
+      "player_id": 8485388,
+      "player_name": "V. Eklund",
+      "team": "NYI",
+      "goals": 1,
+      "game_id": 2026020504,
+      "matchup": "CGY @ NYI"
+    },
+    {
+      "player_id": 8481553,
+      "player_name": "B. Brink",
+      "team": "MIN",
+      "goals": 1,
+      "game_id": 2026020505,
+      "matchup": "MIN @ CBJ"
+    },
+    {
+      "player_id": 8476399,
+      "player_name": "B. Coleman",
+      "team": "MIN",
+      "goals": 1,
+      "game_id": 2026020505,
+      "matchup": "MIN @ CBJ"
+    },
+    {
+      "player_id": 8477446,
+      "player_name": "M. McCarron",
+      "team": "MIN",
+      "goals": 1,
+      "game_id": 2026020505,
+      "matchup": "MIN @ CBJ"
+    },
+    {
+      "player_id": 8478864,
+      "player_name": "K. Kaprizov",
+      "team": "MIN",
+      "goals": 1,
+      "game_id": 2026020505,
+      "matchup": "MIN @ CBJ"
+    },
+    {
+      "player_id": 8475745,
+      "player_name": "C. Coyle",
+      "team": "CBJ",
+      "goals": 2,
+      "game_id": 2026020505,
+      "matchup": "MIN @ CBJ"
+    },
+    {
+      "player_id": 8484166,
+      "player_name": "A. Fantilli",
+      "team": "CBJ",
+      "goals": 2,
+      "game_id": 2026020505,
+      "matchup": "MIN @ CBJ"
+    },
+    {
+      "player_id": 8480806,
+      "player_name": "I. Lundestrom",
+      "team": "CBJ",
+      "goals": 1,
+      "game_id": 2026020505,
+      "matchup": "MIN @ CBJ"
+    },
+    {
+      "player_id": 8478856,
+      "player_name": "C. Garland",
+      "team": "CBJ",
+      "goals": 1,
+      "game_id": 2026020505,
+      "matchup": "MIN @ CBJ"
+    },
+    {
+      "player_id": 8478460,
+      "player_name": "Z. Werenski",
+      "team": "CBJ",
+      "goals": 1,
+      "game_id": 2026020505,
+      "matchup": "MIN @ CBJ"
+    },
+    {
+      "player_id": 8485391,
+      "player_name": "A. Frondell",
+      "team": "CHI",
+      "goals": 1,
+      "game_id": 2026020506,
+      "matchup": "CHI @ WPG"
+    },
+    {
+      "player_id": 8483450,
+      "player_name": "R. Greene",
+      "team": "CHI",
+      "goals": 1,
+      "game_id": 2026020506,
+      "matchup": "CHI @ WPG"
+    },
+    {
+      "player_id": 8476392,
+      "player_name": "A. Lowry",
+      "team": "WPG",
+      "goals": 1,
+      "game_id": 2026020506,
+      "matchup": "CHI @ WPG"
+    },
+    {
+      "player_id": 8480289,
+      "player_name": "M. Barron",
+      "team": "WPG",
+      "goals": 1,
+      "game_id": 2026020506,
+      "matchup": "CHI @ WPG"
+    },
+    {
+      "player_id": 8476460,
+      "player_name": "M. Scheifele",
+      "team": "WPG",
+      "goals": 1,
+      "game_id": 2026020506,
+      "matchup": "CHI @ WPG"
+    },
+    {
+      "player_id": 8478398,
+      "player_name": "K. Connor",
+      "team": "WPG",
+      "goals": 2,
+      "game_id": 2026020506,
+      "matchup": "CHI @ WPG"
+    },
+    {
+      "player_id": 8482111,
+      "player_name": "J. Barron",
+      "team": "STL",
+      "goals": 1,
+      "game_id": 2026020507,
+      "matchup": "STL @ UTA"
+    },
+    {
+      "player_id": 8477951,
+      "player_name": "N. Schmaltz",
+      "team": "UTA",
+      "goals": 1,
+      "game_id": 2026020507,
+      "matchup": "STL @ UTA"
+    },
+    {
+      "player_id": 8482699,
+      "player_name": "D. Guenther",
+      "team": "UTA",
+      "goals": 1,
+      "game_id": 2026020507,
+      "matchup": "STL @ UTA"
+    },
+    {
+      "player_id": 8483431,
+      "player_name": "L. Cooley",
+      "team": "UTA",
+      "goals": 1,
+      "game_id": 2026020507,
+      "matchup": "STL @ UTA"
+    },
+    {
+      "player_id": 8476539,
+      "player_name": "J. Marchessault",
+      "team": "NSH",
+      "goals": 1,
+      "game_id": 2026020508,
+      "matchup": "NSH @ VAN"
+    },
+    {
+      "player_id": 8475158,
+      "player_name": "R. O'Reilly",
+      "team": "NSH",
+      "goals": 2,
+      "game_id": 2026020508,
+      "matchup": "NSH @ VAN"
+    },
+    {
+      "player_id": 8474600,
+      "player_name": "R. Josi",
+      "team": "NSH",
+      "goals": 2,
+      "game_id": 2026020508,
+      "matchup": "NSH @ VAN"
+    },
+    {
+      "player_id": 8482055,
+      "player_name": "D. O'Connor",
+      "team": "VAN",
+      "goals": 1,
+      "game_id": 2026020508,
+      "matchup": "NSH @ VAN"
+    },
+    {
+      "player_id": 8476432,
+      "player_name": "B. Jenner",
+      "team": "WSH",
+      "goals": 2,
+      "game_id": 2026020509,
+      "matchup": "WSH @ SEA"
+    },
+    {
+      "player_id": 8483573,
+      "player_name": "E. Frank",
+      "team": "WSH",
+      "goals": 1,
+      "game_id": 2026020509,
+      "matchup": "WSH @ SEA"
+    },
+    {
+      "player_id": 8478911,
+      "player_name": "M. Roy",
+      "team": "WSH",
+      "goals": 1,
+      "game_id": 2026020509,
+      "matchup": "WSH @ SEA"
+    },
+    {
+      "player_id": 8484873,
+      "player_name": "C. Hutson",
+      "team": "WSH",
+      "goals": 2,
+      "game_id": 2026020509,
+      "matchup": "WSH @ SEA"
+    },
+    {
+      "player_id": 8483442,
+      "player_name": "J. Firkus",
+      "team": "SEA",
+      "goals": 1,
+      "game_id": 2026020509,
+      "matchup": "WSH @ SEA"
+    },
+    {
+      "player_id": 8482874,
+      "player_name": "J. Melanson",
+      "team": "SEA",
+      "goals": 1,
+      "game_id": 2026020509,
+      "matchup": "WSH @ SEA"
+    },
+    {
+      "player_id": 8478407,
+      "player_name": "V. Dunn",
+      "team": "SEA",
+      "goals": 1,
+      "game_id": 2026020509,
+      "matchup": "WSH @ SEA"
     }
   ],
-  "scorers_count": 15,
+  "scorers_count": 59,
   "model_comparisons": [
     {
-      "model": "monte_carlo",
-      "model_display_name": "Monte Carlo v2",
+      "model": "blend",
+      "model_display_name": "Blend v1",
       "top10_picks": [
         {
           "rank": 1,
-          "player_id": 8478550,
-          "name": "Artemi Panarin",
-          "team": "LAK",
-          "probability": 0.3279,
+          "player_id": 8478398,
+          "name": "Kyle Connor",
+          "team": "WPG",
+          "probability": 0.4474,
           "scored": true
         },
         {
           "rank": 2,
-          "player_id": 8477015,
-          "name": "Connor Brown",
-          "team": "NJD",
-          "probability": 0.3187,
+          "player_id": 8481540,
+          "name": "Cole Caufield",
+          "team": "MTL",
+          "probability": 0.3989,
           "scored": false
         },
         {
           "rank": 3,
-          "player_id": 8480027,
-          "name": "Jason Robertson",
-          "team": "DAL",
-          "probability": 0.3155,
+          "player_id": 8477934,
+          "name": "Leon Draisaitl",
+          "team": "EDM",
+          "probability": 0.392,
           "scored": true
         },
         {
           "rank": 4,
-          "player_id": 8478420,
-          "name": "Mikko Rantanen",
-          "team": "DAL",
-          "probability": 0.3131,
+          "player_id": 8479542,
+          "name": "Brandon Hagel",
+          "team": "TBL",
+          "probability": 0.3893,
           "scored": false
         },
         {
           "rank": 5,
-          "player_id": 8484801,
-          "name": "Macklin Celebrini",
-          "team": "SJS",
-          "probability": 0.3003,
+          "player_id": 8474564,
+          "name": "Steven Stamkos",
+          "team": "NSH",
+          "probability": 0.386,
           "scored": false
         },
         {
           "rank": 6,
-          "player_id": 8481559,
-          "name": "Jack Hughes",
-          "team": "NJD",
-          "probability": 0.2887,
+          "player_id": 8480801,
+          "name": "Brady Tkachuk",
+          "team": "FLA",
+          "probability": 0.3665,
           "scored": false
         },
         {
           "rank": 7,
-          "player_id": 8480002,
-          "name": "Nico Hischier",
-          "team": "NJD",
-          "probability": 0.2792,
+          "player_id": 8478402,
+          "name": "Connor McDavid",
+          "team": "EDM",
+          "probability": 0.3638,
           "scored": true
         },
         {
           "rank": 8,
-          "player_id": 8482740,
-          "name": "Wyatt Johnston",
-          "team": "DAL",
-          "probability": 0.2602,
-          "scored": false
+          "player_id": 8476460,
+          "name": "Mark Scheifele",
+          "team": "WPG",
+          "probability": 0.3598,
+          "scored": true
         },
         {
           "rank": 9,
-          "player_id": 8479318,
-          "name": "Auston Matthews",
-          "team": "TOR",
-          "probability": 0.2576,
+          "player_id": 8477404,
+          "name": "Jake Guentzel",
+          "team": "TBL",
+          "probability": 0.3496,
           "scored": false
         },
         {
           "rank": 10,
-          "player_id": 8482078,
-          "name": "Lucas Raymond",
-          "team": "DET",
-          "probability": 0.2543,
+          "player_id": 8477946,
+          "name": "Dylan Larkin",
+          "team": "MTL",
+          "probability": 0.3436,
+          "scored": true
+        }
+      ],
+      "hits": 5,
+      "total_predictions": 10,
+      "hit_rate": 50.0
+    },
+    {
+      "model": "direct_lr",
+      "model_display_name": "Direct LR v1",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8478864,
+          "name": "Kirill Kaprizov",
+          "team": "MIN",
+          "probability": 0.271,
+          "scored": true
+        },
+        {
+          "rank": 2,
+          "player_id": 8477946,
+          "name": "Dylan Larkin",
+          "team": "MTL",
+          "probability": 0.2464,
+          "scored": true
+        },
+        {
+          "rank": 3,
+          "player_id": 8477933,
+          "name": "Sam Reinhart",
+          "team": "FLA",
+          "probability": 0.2339,
+          "scored": false
+        },
+        {
+          "rank": 4,
+          "player_id": 8477935,
+          "name": "Sam Bennett",
+          "team": "FLA",
+          "probability": 0.2153,
+          "scored": false
+        },
+        {
+          "rank": 5,
+          "player_id": 8478010,
+          "name": "Brayden Point",
+          "team": "TBL",
+          "probability": 0.2092,
+          "scored": false
+        },
+        {
+          "rank": 6,
+          "player_id": 8484166,
+          "name": "Adam Fantilli",
+          "team": "CBJ",
+          "probability": 0.2071,
+          "scored": true
+        },
+        {
+          "rank": 7,
+          "player_id": 8476483,
+          "name": "Rickard Rakell",
+          "team": "PIT",
+          "probability": 0.2014,
+          "scored": false
+        },
+        {
+          "rank": 8,
+          "player_id": 8478445,
+          "name": "Mathew Barzal",
+          "team": "NYI",
+          "probability": 0.1926,
+          "scored": false
+        },
+        {
+          "rank": 9,
+          "player_id": 8482077,
+          "name": "Dylan Holloway",
+          "team": "STL",
+          "probability": 0.1913,
+          "scored": false
+        },
+        {
+          "rank": 10,
+          "player_id": 8477479,
+          "name": "Tyler Bertuzzi",
+          "team": "CHI",
+          "probability": 0.1907,
           "scored": false
         }
       ],
       "hits": 3,
       "total_predictions": 10,
       "hit_rate": 30.0
+    },
+    {
+      "model": "lineup_v1",
+      "model_display_name": "Lineup TOI v1",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8480801,
+          "name": "Brady Tkachuk",
+          "team": "FLA",
+          "probability": 0.365,
+          "scored": false
+        },
+        {
+          "rank": 2,
+          "player_id": 8478398,
+          "name": "Kyle Connor",
+          "team": "WPG",
+          "probability": 0.3596,
+          "scored": true
+        },
+        {
+          "rank": 3,
+          "player_id": 8481540,
+          "name": "Cole Caufield",
+          "team": "MTL",
+          "probability": 0.3582,
+          "scored": false
+        },
+        {
+          "rank": 4,
+          "player_id": 8479542,
+          "name": "Brandon Hagel",
+          "team": "TBL",
+          "probability": 0.3566,
+          "scored": false
+        },
+        {
+          "rank": 5,
+          "player_id": 8477946,
+          "name": "Dylan Larkin",
+          "team": "MTL",
+          "probability": 0.3552,
+          "scored": true
+        },
+        {
+          "rank": 6,
+          "player_id": 8478402,
+          "name": "Connor McDavid",
+          "team": "EDM",
+          "probability": 0.3516,
+          "scored": true
+        },
+        {
+          "rank": 7,
+          "player_id": 8483515,
+          "name": "Juraj Slafkovský",
+          "team": "MTL",
+          "probability": 0.3423,
+          "scored": true
+        },
+        {
+          "rank": 8,
+          "player_id": 8474564,
+          "name": "Steven Stamkos",
+          "team": "NSH",
+          "probability": 0.3397,
+          "scored": false
+        },
+        {
+          "rank": 9,
+          "player_id": 8477934,
+          "name": "Leon Draisaitl",
+          "team": "EDM",
+          "probability": 0.3271,
+          "scored": true
+        },
+        {
+          "rank": 10,
+          "player_id": 8482149,
+          "name": "Cole Perfetti",
+          "team": "WPG",
+          "probability": 0.3229,
+          "scored": false
+        }
+      ],
+      "hits": 5,
+      "total_predictions": 10,
+      "hit_rate": 50.0
+    },
+    {
+      "model": "market_odds",
+      "model_display_name": "Market Odds v1",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8478398,
+          "name": "Kyle Connor",
+          "team": "WPG",
+          "probability": 0.528,
+          "scored": true
+        },
+        {
+          "rank": 2,
+          "player_id": 8477934,
+          "name": "Leon Draisaitl",
+          "team": "EDM",
+          "probability": 0.481,
+          "scored": true
+        },
+        {
+          "rank": 3,
+          "player_id": 8474564,
+          "name": "Steven Stamkos",
+          "team": "NSH",
+          "probability": 0.4713,
+          "scored": false
+        },
+        {
+          "rank": 4,
+          "player_id": 8477404,
+          "name": "Jake Guentzel",
+          "team": "TBL",
+          "probability": 0.4708,
+          "scored": false
+        },
+        {
+          "rank": 5,
+          "player_id": 8481540,
+          "name": "Cole Caufield",
+          "team": "MTL",
+          "probability": 0.4519,
+          "scored": false
+        },
+        {
+          "rank": 6,
+          "player_id": 8478402,
+          "name": "Connor McDavid",
+          "team": "EDM",
+          "probability": 0.4391,
+          "scored": true
+        },
+        {
+          "rank": 7,
+          "player_id": 8478864,
+          "name": "Kirill Kaprizov",
+          "team": "MIN",
+          "probability": 0.4359,
+          "scored": true
+        },
+        {
+          "rank": 8,
+          "player_id": 8476887,
+          "name": "Filip Forsberg",
+          "team": "NSH",
+          "probability": 0.4357,
+          "scored": false
+        },
+        {
+          "rank": 9,
+          "player_id": 8483445,
+          "name": "Cutter Gauthier",
+          "team": "ANA",
+          "probability": 0.4317,
+          "scored": true
+        },
+        {
+          "rank": 10,
+          "player_id": 8476460,
+          "name": "Mark Scheifele",
+          "team": "WPG",
+          "probability": 0.4142,
+          "scored": true
+        }
+      ],
+      "hits": 6,
+      "total_predictions": 10,
+      "hit_rate": 60.0
+    },
+    {
+      "model": "neural_network",
+      "model_display_name": "Weighted Linear v1",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8477934,
+          "name": "Leon Draisaitl",
+          "team": "EDM",
+          "probability": 0.55,
+          "scored": true
+        },
+        {
+          "rank": 2,
+          "player_id": 8483445,
+          "name": "Cutter Gauthier",
+          "team": "ANA",
+          "probability": 0.498,
+          "scored": true
+        },
+        {
+          "rank": 3,
+          "player_id": 8479542,
+          "name": "Brandon Hagel",
+          "team": "TBL",
+          "probability": 0.488,
+          "scored": false
+        },
+        {
+          "rank": 4,
+          "player_id": 8480801,
+          "name": "Brady Tkachuk",
+          "team": "FLA",
+          "probability": 0.475,
+          "scored": false
+        },
+        {
+          "rank": 5,
+          "player_id": 8483516,
+          "name": "Jimmy Snuggerud",
+          "team": "STL",
+          "probability": 0.468,
+          "scored": false
+        },
+        {
+          "rank": 6,
+          "player_id": 8474564,
+          "name": "Steven Stamkos",
+          "team": "NSH",
+          "probability": 0.449,
+          "scored": false
+        },
+        {
+          "rank": 7,
+          "player_id": 8478402,
+          "name": "Connor McDavid",
+          "team": "EDM",
+          "probability": 0.432,
+          "scored": true
+        },
+        {
+          "rank": 8,
+          "player_id": 8478398,
+          "name": "Kyle Connor",
+          "team": "WPG",
+          "probability": 0.429,
+          "scored": true
+        },
+        {
+          "rank": 9,
+          "player_id": 8476432,
+          "name": "Boone Jenner",
+          "team": "WSH",
+          "probability": 0.414,
+          "scored": true
+        },
+        {
+          "rank": 10,
+          "player_id": 8476448,
+          "name": "William Karlsson",
+          "team": "VGK",
+          "probability": 0.409,
+          "scored": false
+        }
+      ],
+      "hits": 5,
+      "total_predictions": 10,
+      "hit_rate": 50.0
+    },
+    {
+      "model": "neural_v2",
+      "model_display_name": "Neural Embed v2",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8478398,
+          "name": "Kyle Connor",
+          "team": "WPG",
+          "probability": 0.4756,
+          "scored": true
+        },
+        {
+          "rank": 2,
+          "player_id": 8481540,
+          "name": "Cole Caufield",
+          "team": "MTL",
+          "probability": 0.404,
+          "scored": false
+        },
+        {
+          "rank": 3,
+          "player_id": 8479542,
+          "name": "Brandon Hagel",
+          "team": "TBL",
+          "probability": 0.4016,
+          "scored": false
+        },
+        {
+          "rank": 4,
+          "player_id": 8477946,
+          "name": "Dylan Larkin",
+          "team": "MTL",
+          "probability": 0.3858,
+          "scored": true
+        },
+        {
+          "rank": 5,
+          "player_id": 8477934,
+          "name": "Leon Draisaitl",
+          "team": "EDM",
+          "probability": 0.3843,
+          "scored": true
+        },
+        {
+          "rank": 6,
+          "player_id": 8476460,
+          "name": "Mark Scheifele",
+          "team": "WPG",
+          "probability": 0.3565,
+          "scored": true
+        },
+        {
+          "rank": 7,
+          "player_id": 8476887,
+          "name": "Filip Forsberg",
+          "team": "NSH",
+          "probability": 0.3514,
+          "scored": false
+        },
+        {
+          "rank": 8,
+          "player_id": 8473419,
+          "name": "Brad Marchand",
+          "team": "FLA",
+          "probability": 0.3447,
+          "scored": false
+        },
+        {
+          "rank": 9,
+          "player_id": 8474564,
+          "name": "Steven Stamkos",
+          "team": "NSH",
+          "probability": 0.3438,
+          "scored": false
+        },
+        {
+          "rank": 10,
+          "player_id": 8477933,
+          "name": "Sam Reinhart",
+          "team": "FLA",
+          "probability": 0.3431,
+          "scored": false
+        }
+      ],
+      "hits": 4,
+      "total_predictions": 10,
+      "hit_rate": 40.0
+    },
+    {
+      "model": "xg_v3",
+      "model_display_name": "xG XGBoost v3",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8477946,
+          "name": "Dylan Larkin",
+          "team": "MTL",
+          "probability": 0.3966,
+          "scored": true
+        },
+        {
+          "rank": 2,
+          "player_id": 8479542,
+          "name": "Brandon Hagel",
+          "team": "TBL",
+          "probability": 0.3771,
+          "scored": false
+        },
+        {
+          "rank": 3,
+          "player_id": 8480801,
+          "name": "Brady Tkachuk",
+          "team": "FLA",
+          "probability": 0.3549,
+          "scored": false
+        },
+        {
+          "rank": 4,
+          "player_id": 8474564,
+          "name": "Steven Stamkos",
+          "team": "NSH",
+          "probability": 0.3473,
+          "scored": false
+        },
+        {
+          "rank": 5,
+          "player_id": 8478402,
+          "name": "Connor McDavid",
+          "team": "EDM",
+          "probability": 0.3469,
+          "scored": true
+        },
+        {
+          "rank": 6,
+          "player_id": 8481540,
+          "name": "Cole Caufield",
+          "team": "MTL",
+          "probability": 0.3435,
+          "scored": false
+        },
+        {
+          "rank": 7,
+          "player_id": 8478398,
+          "name": "Kyle Connor",
+          "team": "WPG",
+          "probability": 0.3434,
+          "scored": true
+        },
+        {
+          "rank": 8,
+          "player_id": 8483515,
+          "name": "Juraj Slafkovský",
+          "team": "MTL",
+          "probability": 0.3335,
+          "scored": true
+        },
+        {
+          "rank": 9,
+          "player_id": 8482149,
+          "name": "Cole Perfetti",
+          "team": "WPG",
+          "probability": 0.3321,
+          "scored": false
+        },
+        {
+          "rank": 10,
+          "player_id": 8477934,
+          "name": "Leon Draisaitl",
+          "team": "EDM",
+          "probability": 0.3166,
+          "scored": true
+        }
+      ],
+      "hits": 5,
+      "total_predictions": 10,
+      "hit_rate": 50.0
+    },
+    {
+      "model": "xg_v3_synthetic",
+      "model_display_name": "xG XGBoost v3 (synthetic shadow)",
+      "top10_picks": [
+        {
+          "rank": 1,
+          "player_id": 8477934,
+          "name": "Leon Draisaitl",
+          "team": "EDM",
+          "probability": 0.7778,
+          "scored": true
+        },
+        {
+          "rank": 2,
+          "player_id": 8474564,
+          "name": "Steven Stamkos",
+          "team": "NSH",
+          "probability": 0.7163,
+          "scored": false
+        },
+        {
+          "rank": 3,
+          "player_id": 8483516,
+          "name": "Jimmy Snuggerud",
+          "team": "STL",
+          "probability": 0.6843,
+          "scored": false
+        },
+        {
+          "rank": 4,
+          "player_id": 8484762,
+          "name": "Beckett Sennecke",
+          "team": "ANA",
+          "probability": 0.6417,
+          "scored": true
+        },
+        {
+          "rank": 5,
+          "player_id": 8483445,
+          "name": "Cutter Gauthier",
+          "team": "ANA",
+          "probability": 0.6304,
+          "scored": true
+        },
+        {
+          "rank": 6,
+          "player_id": 8476432,
+          "name": "Boone Jenner",
+          "team": "WSH",
+          "probability": 0.6294,
+          "scored": true
+        },
+        {
+          "rank": 7,
+          "player_id": 8478402,
+          "name": "Connor McDavid",
+          "team": "EDM",
+          "probability": 0.6064,
+          "scored": true
+        },
+        {
+          "rank": 8,
+          "player_id": 8480801,
+          "name": "Brady Tkachuk",
+          "team": "FLA",
+          "probability": 0.6016,
+          "scored": false
+        },
+        {
+          "rank": 9,
+          "player_id": 8478864,
+          "name": "Kirill Kaprizov",
+          "team": "MIN",
+          "probability": 0.5973,
+          "scored": true
+        },
+        {
+          "rank": 10,
+          "player_id": 8478109,
+          "name": "Victor Olofsson",
+          "team": "VGK",
+          "probability": 0.596,
+          "scored": false
+        }
+      ],
+      "hits": 6,
+      "total_predictions": 10,
+      "hit_rate": 60.0
     }
   ],
-  "fetched_at": "2026-12-10T16:59:13.877013"
+  "fetched_at": "2026-12-11T17:55:15.188624"
 }
