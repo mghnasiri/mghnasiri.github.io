@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-12T03:21:17.493227",
-  "today": "2026-12-12",
-  "real_games_today": 13,
+  "generated_at": "2026-12-13T01:33:01.084151",
+  "today": "2026-12-13",
+  "real_games_today": 4,
   "thresholds": {
     "min_team_coverage": 0.6,
     "min_predictions_if_games": 5,
@@ -15,15 +15,15 @@
       "checks": {
         "freshness": [
           "ok",
-          "date=2026-12-12"
+          "date=2026-12-13"
         ],
         "team_coverage": [
           "ok",
-          "100.0% team coverage (26 pred teams vs 26 game teams)"
+          "100.0% team coverage (8 pred teams vs 8 game teams)"
         ],
         "player_count": [
           "ok",
-          "590 predictions for 13 games"
+          "191 predictions for 4 games"
         ],
         "no_saturation": [
           "ok",
@@ -35,48 +35,7 @@
         ],
         "prob_max_sane": [
           "ok",
-          "top prob = 0.440"
-        ],
-        "no_flat_ties": [
-          "ok",
-          "max tie size = 3"
-        ],
-        "odds_credits": [
-          "ok",
-          "n/a"
-        ],
-        "scheduled_games": [
-          "ok",
-          "13 games scheduled, 590 predictions"
-        ]
-      }
-    },
-    "direct_lr": {
-      "status": "ok",
-      "checks": {
-        "freshness": [
-          "ok",
-          "date=2026-12-12"
-        ],
-        "team_coverage": [
-          "ok",
-          "100.0% team coverage (26 pred teams vs 26 game teams)"
-        ],
-        "player_count": [
-          "ok",
-          "101 predictions for 13 games"
-        ],
-        "no_saturation": [
-          "ok",
-          "no saturated probabilities"
-        ],
-        "no_zero": [
-          "ok",
-          "no zero probabilities"
-        ],
-        "prob_max_sane": [
-          "ok",
-          "top prob = 0.289"
+          "top prob = 0.397"
         ],
         "no_flat_ties": [
           "ok",
@@ -88,65 +47,24 @@
         ],
         "scheduled_games": [
           "ok",
-          "13 games scheduled, 101 predictions"
+          "4 games scheduled, 191 predictions"
         ]
       }
     },
-    "lineup_v1": {
-      "status": "warn",
+    "direct_lr": {
+      "status": "ok",
       "checks": {
         "freshness": [
           "ok",
-          "date=2026-12-12"
+          "date=2026-12-13"
         ],
         "team_coverage": [
           "ok",
-          "100.0% team coverage (26 pred teams vs 26 game teams)"
+          "100.0% team coverage (8 pred teams vs 8 game teams)"
         ],
         "player_count": [
           "ok",
-          "586 predictions for 13 games"
-        ],
-        "no_saturation": [
-          "ok",
-          "no saturated probabilities"
-        ],
-        "no_zero": [
-          "warn",
-          "1 predictions at p<=0.0"
-        ],
-        "prob_max_sane": [
-          "ok",
-          "top prob = 0.415"
-        ],
-        "no_flat_ties": [
-          "ok",
-          "max tie size = 4"
-        ],
-        "odds_credits": [
-          "ok",
-          "n/a"
-        ],
-        "scheduled_games": [
-          "ok",
-          "13 games scheduled, 586 predictions"
-        ]
-      }
-    },
-    "market_odds": {
-      "status": "warn",
-      "checks": {
-        "freshness": [
-          "ok",
-          "date=2026-12-12"
-        ],
-        "team_coverage": [
-          "ok",
-          "100.0% team coverage (24 pred teams vs 24 game teams)"
-        ],
-        "player_count": [
-          "ok",
-          "433 predictions for 12 games"
+          "33 predictions for 4 games"
         ],
         "no_saturation": [
           "ok",
@@ -158,19 +76,101 @@
         ],
         "prob_max_sane": [
           "ok",
-          "top prob = 0.463"
+          "top prob = 0.229"
         ],
         "no_flat_ties": [
           "ok",
-          "max tie size = 3"
+          "max tie size = 1"
         ],
         "odds_credits": [
-          "warn",
-          "364 credits left; ~456 needed for the rest of the month at today's slate size"
+          "ok",
+          "n/a"
         ],
         "scheduled_games": [
           "ok",
-          "13 games scheduled, 433 predictions"
+          "4 games scheduled, 33 predictions"
+        ]
+      }
+    },
+    "lineup_v1": {
+      "status": "ok",
+      "checks": {
+        "freshness": [
+          "ok",
+          "date=2026-12-13"
+        ],
+        "team_coverage": [
+          "ok",
+          "100.0% team coverage (8 pred teams vs 8 game teams)"
+        ],
+        "player_count": [
+          "ok",
+          "188 predictions for 4 games"
+        ],
+        "no_saturation": [
+          "ok",
+          "no saturated probabilities"
+        ],
+        "no_zero": [
+          "ok",
+          "no zero probabilities"
+        ],
+        "prob_max_sane": [
+          "ok",
+          "top prob = 0.364"
+        ],
+        "no_flat_ties": [
+          "ok",
+          "max tie size = 2"
+        ],
+        "odds_credits": [
+          "ok",
+          "n/a"
+        ],
+        "scheduled_games": [
+          "ok",
+          "4 games scheduled, 188 predictions"
+        ]
+      }
+    },
+    "market_odds": {
+      "status": "ok",
+      "checks": {
+        "freshness": [
+          "ok",
+          "date=2026-12-13"
+        ],
+        "team_coverage": [
+          "ok",
+          "100.0% team coverage (6 pred teams vs 6 game teams)"
+        ],
+        "player_count": [
+          "ok",
+          "107 predictions for 3 games"
+        ],
+        "no_saturation": [
+          "ok",
+          "no saturated probabilities"
+        ],
+        "no_zero": [
+          "ok",
+          "no zero probabilities"
+        ],
+        "prob_max_sane": [
+          "ok",
+          "top prob = 0.460"
+        ],
+        "no_flat_ties": [
+          "ok",
+          "max tie size = 2"
+        ],
+        "odds_credits": [
+          "ok",
+          "358 credits left"
+        ],
+        "scheduled_games": [
+          "ok",
+          "4 games scheduled, 107 predictions"
         ]
       }
     },
@@ -179,15 +179,15 @@
       "checks": {
         "freshness": [
           "ok",
-          "date=2026-12-12"
+          "date=2026-12-13"
         ],
         "team_coverage": [
           "ok",
-          "100.0% team coverage (26 pred teams vs 26 game teams)"
+          "100.0% team coverage (8 pred teams vs 8 game teams)"
         ],
         "player_count": [
           "ok",
-          "586 predictions for 13 games"
+          "188 predictions for 4 games"
         ],
         "no_saturation": [
           "ok",
@@ -199,11 +199,11 @@
         ],
         "prob_max_sane": [
           "ok",
-          "top prob = 0.370"
+          "top prob = 0.371"
         ],
         "no_flat_ties": [
           "fail",
-          "10 predictions tied at exactly p=0.0273 \u2014 calibrator flat-region or NaN propagation suspected"
+          "9 predictions tied at exactly p=0.0230 \u2014 calibrator flat-region or NaN propagation suspected"
         ],
         "odds_credits": [
           "ok",
@@ -211,7 +211,7 @@
         ],
         "scheduled_games": [
           "ok",
-          "13 games scheduled, 586 predictions"
+          "4 games scheduled, 188 predictions"
         ]
       }
     },
@@ -220,15 +220,15 @@
       "checks": {
         "freshness": [
           "ok",
-          "date=2026-12-12"
+          "date=2026-12-13"
         ],
         "team_coverage": [
           "ok",
-          "100.0% team coverage (26 pred teams vs 26 game teams)"
+          "100.0% team coverage (8 pred teams vs 8 game teams)"
         ],
         "player_count": [
           "ok",
-          "586 predictions for 13 games"
+          "188 predictions for 4 games"
         ],
         "no_saturation": [
           "ok",
@@ -244,7 +244,7 @@
         ],
         "no_flat_ties": [
           "fail",
-          "12 predictions tied at exactly p=0.0200 \u2014 calibrator flat-region or NaN propagation suspected"
+          "5 predictions tied at exactly p=0.0760 \u2014 calibrator flat-region or NaN propagation suspected"
         ],
         "odds_credits": [
           "ok",
@@ -252,40 +252,40 @@
         ],
         "scheduled_games": [
           "ok",
-          "13 games scheduled, 586 predictions"
+          "4 games scheduled, 188 predictions"
         ]
       }
     },
     "neural_v2": {
-      "status": "warn",
+      "status": "ok",
       "checks": {
         "freshness": [
           "ok",
-          "date=2026-12-12"
+          "date=2026-12-13"
         ],
         "team_coverage": [
           "ok",
-          "100.0% team coverage (26 pred teams vs 26 game teams)"
+          "100.0% team coverage (8 pred teams vs 8 game teams)"
         ],
         "player_count": [
           "ok",
-          "586 predictions for 13 games"
+          "188 predictions for 4 games"
         ],
         "no_saturation": [
           "ok",
           "no saturated probabilities"
         ],
         "no_zero": [
-          "warn",
-          "1 predictions at p<=0.0"
+          "ok",
+          "no zero probabilities"
         ],
         "prob_max_sane": [
           "ok",
-          "top prob = 0.454"
+          "top prob = 0.420"
         ],
         "no_flat_ties": [
           "ok",
-          "max tie size = 4"
+          "max tie size = 2"
         ],
         "odds_credits": [
           "ok",
@@ -293,40 +293,40 @@
         ],
         "scheduled_games": [
           "ok",
-          "13 games scheduled, 586 predictions"
+          "4 games scheduled, 188 predictions"
         ]
       }
     },
     "xg_v3": {
-      "status": "warn",
+      "status": "ok",
       "checks": {
         "freshness": [
           "ok",
-          "date=2026-12-12"
+          "date=2026-12-13"
         ],
         "team_coverage": [
           "ok",
-          "100.0% team coverage (26 pred teams vs 26 game teams)"
+          "100.0% team coverage (8 pred teams vs 8 game teams)"
         ],
         "player_count": [
           "ok",
-          "586 predictions for 13 games"
+          "188 predictions for 4 games"
         ],
         "no_saturation": [
           "ok",
           "no saturated probabilities"
         ],
         "no_zero": [
-          "warn",
-          "1 predictions at p<=0.0"
+          "ok",
+          "no zero probabilities"
         ],
         "prob_max_sane": [
           "ok",
-          "top prob = 0.427"
+          "top prob = 0.385"
         ],
         "no_flat_ties": [
           "ok",
-          "max tie size = 3"
+          "max tie size = 2"
         ],
         "odds_credits": [
           "ok",
@@ -334,40 +334,40 @@
         ],
         "scheduled_games": [
           "ok",
-          "13 games scheduled, 586 predictions"
+          "4 games scheduled, 188 predictions"
         ]
       }
     },
     "xg_v3_synthetic": {
-      "status": "warn",
+      "status": "ok",
       "checks": {
         "freshness": [
           "ok",
-          "date=2026-12-12"
+          "date=2026-12-13"
         ],
         "team_coverage": [
           "ok",
-          "100.0% team coverage (26 pred teams vs 26 game teams)"
+          "100.0% team coverage (8 pred teams vs 8 game teams)"
         ],
         "player_count": [
           "ok",
-          "586 predictions for 13 games"
+          "188 predictions for 4 games"
         ],
         "no_saturation": [
           "ok",
           "no saturated probabilities"
         ],
         "no_zero": [
-          "warn",
-          "1 predictions at p<=0.0"
+          "ok",
+          "no zero probabilities"
         ],
         "prob_max_sane": [
           "ok",
-          "top prob = 0.769 (model exempt \u2014 A/B control)"
+          "top prob = 0.748 (model exempt \u2014 A/B control)"
         ],
         "no_flat_ties": [
           "ok",
-          "max tie size = 4"
+          "max tie size = 2"
         ],
         "odds_credits": [
           "ok",
@@ -375,7 +375,7 @@
         ],
         "scheduled_games": [
           "ok",
-          "13 games scheduled, 586 predictions"
+          "4 games scheduled, 188 predictions"
         ]
       }
     }
