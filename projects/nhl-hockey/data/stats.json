@@ -1,26 +1,239 @@
 {
-  "generated_at": "2026-12-13T15:57:05.559888",
-  "total_days_tracked": 208,
+  "generated_at": "2026-12-14T19:39:48.816278",
+  "total_days_tracked": 209,
   "models": {
-    "lineup_v1": {
-      "total_days": 105,
-      "total_hits": 326,
-      "total_predictions": 1050,
-      "hit_rate": 31.0,
-      "avg_hits_per_day": 3.1,
+    "neural_network": {
+      "total_days": 206,
+      "total_hits": 610,
+      "total_predictions": 2020,
+      "hit_rate": 30.2,
+      "avg_hits_per_day": 2.96,
       "last_7_days": {
         "days": 7,
-        "hits": 22,
-        "total": 70,
-        "hit_rate": 31.4
+        "hits": 26,
+        "total": 67,
+        "hit_rate": 38.8
       },
       "daily_results": [
         {
-          "date": "2026-11-09",
+          "date": "2026-11-11",
+          "hits": 6,
+          "total": 10,
+          "hit_rate": 60.0
+        },
+        {
+          "date": "2026-11-12",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-11-13",
           "hits": 1,
           "total": 10,
           "hit_rate": 10.0
         },
+        {
+          "date": "2026-11-14",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-11-15",
+          "hits": 7,
+          "total": 10,
+          "hit_rate": 70.0
+        },
+        {
+          "date": "2026-11-16",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
+        },
+        {
+          "date": "2026-11-17",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-18",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-19",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
+        },
+        {
+          "date": "2026-11-21",
+          "hits": 6,
+          "total": 10,
+          "hit_rate": 60.0
+        },
+        {
+          "date": "2026-11-22",
+          "hits": 6,
+          "total": 10,
+          "hit_rate": 60.0
+        },
+        {
+          "date": "2026-11-23",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-24",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-11-25",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-27",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-11-28",
+          "hits": 6,
+          "total": 10,
+          "hit_rate": 60.0
+        },
+        {
+          "date": "2026-11-29",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-30",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-12-01",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-12-02",
+          "hits": 0,
+          "total": 10,
+          "hit_rate": 0.0
+        },
+        {
+          "date": "2026-12-03",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
+        },
+        {
+          "date": "2026-12-04",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
+        },
+        {
+          "date": "2026-12-05",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
+        },
+        {
+          "date": "2026-12-06",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-12-07",
+          "hits": 6,
+          "total": 10,
+          "hit_rate": 60.0
+        },
+        {
+          "date": "2026-12-08",
+          "hits": 2,
+          "total": 8,
+          "hit_rate": 25.0
+        },
+        {
+          "date": "2026-12-10",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
+        },
+        {
+          "date": "2026-12-11",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
+        },
+        {
+          "date": "2026-12-12",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
+        },
+        {
+          "date": "2026-12-13",
+          "hits": 3,
+          "total": 9,
+          "hit_rate": 33.3
+        }
+      ],
+      "group_top1": {
+        "hits": 43,
+        "groups": 150,
+        "days": 50,
+        "rate": 28.7,
+        "baseline_rate": 24.3,
+        "lift": 4.4,
+        "lift_ci90": [
+          -1.6,
+          10.2
+        ],
+        "season": {
+          "hits": 53,
+          "groups": 204,
+          "days": 68,
+          "rate": 26.0,
+          "baseline_rate": 22.8,
+          "lift": 3.2,
+          "lift_ci90": [
+            -2.0,
+            8.1
+          ]
+        }
+      }
+    },
+    "lineup_v1": {
+      "total_days": 106,
+      "total_hits": 329,
+      "total_predictions": 1059,
+      "hit_rate": 31.1,
+      "avg_hits_per_day": 3.1,
+      "last_7_days": {
+        "days": 7,
+        "hits": 22,
+        "total": 69,
+        "hit_rate": 31.9
+      },
+      "daily_results": [
         {
           "date": "2026-11-10",
           "hits": 1,
@@ -194,81 +407,81 @@
           "hits": 2,
           "total": 10,
           "hit_rate": 20.0
+        },
+        {
+          "date": "2026-12-13",
+          "hits": 3,
+          "total": 9,
+          "hit_rate": 33.3
         }
       ],
       "group_top1": {
-        "hits": 34,
+        "hits": 35,
         "groups": 150,
         "days": 50,
-        "rate": 22.7,
+        "rate": 23.3,
         "baseline_rate": 24.0,
-        "lift": -1.3,
+        "lift": -0.7,
         "lift_ci90": [
-          -6.7,
-          3.9
+          -5.9,
+          4.6
         ],
         "season": {
-          "hits": 47,
-          "groups": 198,
-          "days": 66,
-          "rate": 23.7,
-          "baseline_rate": 22.6,
+          "hits": 48,
+          "groups": 201,
+          "days": 67,
+          "rate": 23.9,
+          "baseline_rate": 22.8,
           "lift": 1.1,
           "lift_ci90": [
-            -3.4,
-            5.8
+            -3.3,
+            5.5
           ]
         }
       }
     },
-    "market_odds": {
-      "total_days": 115,
-      "total_hits": 345,
-      "total_predictions": 1141,
-      "hit_rate": 30.2,
-      "avg_hits_per_day": 3.0,
+    "xg_v3_synthetic": {
+      "total_days": 104,
+      "total_hits": 318,
+      "total_predictions": 1039,
+      "hit_rate": 30.6,
+      "avg_hits_per_day": 3.06,
       "last_7_days": {
         "days": 7,
         "hits": 25,
-        "total": 70,
-        "hit_rate": 35.7
+        "total": 69,
+        "hit_rate": 36.2
       },
       "daily_results": [
         {
-          "date": "2026-11-09",
-          "hits": 1,
-          "total": 10,
-          "hit_rate": 10.0
-        },
-        {
           "date": "2026-11-10",
-          "hits": 2,
+          "hits": 3,
           "total": 10,
-          "hit_rate": 20.0
+          "hit_rate": 30.0
         },
         {
           "date": "2026-11-11",
-          "hits": 6,
-          "total": 10,
-          "hit_rate": 60.0
-        },
-        {
-          "date": "2026-11-12",
           "hits": 5,
           "total": 10,
           "hit_rate": 50.0
         },
         {
-          "date": "2026-11-13",
+          "date": "2026-11-12",
           "hits": 2,
           "total": 10,
           "hit_rate": 20.0
         },
         {
-          "date": "2026-11-14",
+          "date": "2026-11-13",
           "hits": 4,
           "total": 10,
           "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-14",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
         },
         {
           "date": "2026-11-15",
@@ -278,15 +491,15 @@
         },
         {
           "date": "2026-11-16",
-          "hits": 2,
+          "hits": 1,
           "total": 10,
-          "hit_rate": 20.0
+          "hit_rate": 10.0
         },
         {
           "date": "2026-11-17",
-          "hits": 3,
+          "hits": 4,
           "total": 10,
-          "hit_rate": 30.0
+          "hit_rate": 40.0
         },
         {
           "date": "2026-11-18",
@@ -296,9 +509,9 @@
         },
         {
           "date": "2026-11-19",
-          "hits": 6,
+          "hits": 5,
           "total": 10,
-          "hit_rate": 60.0
+          "hit_rate": 50.0
         },
         {
           "date": "2026-11-21",
@@ -308,9 +521,9 @@
         },
         {
           "date": "2026-11-22",
-          "hits": 3,
+          "hits": 6,
           "total": 10,
-          "hit_rate": 30.0
+          "hit_rate": 60.0
         },
         {
           "date": "2026-11-23",
@@ -320,27 +533,27 @@
         },
         {
           "date": "2026-11-24",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-11-25",
-          "hits": 2,
-          "total": 10,
-          "hit_rate": 20.0
-        },
-        {
-          "date": "2026-11-27",
           "hits": 4,
           "total": 10,
           "hit_rate": 40.0
         },
         {
-          "date": "2026-11-28",
-          "hits": 7,
+          "date": "2026-11-25",
+          "hits": 4,
           "total": 10,
-          "hit_rate": 70.0
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-27",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-11-28",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
         },
         {
           "date": "2026-11-29",
@@ -350,9 +563,9 @@
         },
         {
           "date": "2026-11-30",
-          "hits": 1,
-          "total": 7,
-          "hit_rate": 14.3
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
         },
         {
           "date": "2026-12-02",
@@ -362,33 +575,33 @@
         },
         {
           "date": "2026-12-03",
-          "hits": 6,
-          "total": 10,
-          "hit_rate": 60.0
-        },
-        {
-          "date": "2026-12-04",
           "hits": 5,
           "total": 10,
           "hit_rate": 50.0
         },
         {
-          "date": "2026-12-05",
-          "hits": 1,
+          "date": "2026-12-04",
+          "hits": 4,
           "total": 10,
-          "hit_rate": 10.0
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-12-05",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
         },
         {
           "date": "2026-12-06",
-          "hits": 2,
+          "hits": 3,
           "total": 10,
-          "hit_rate": 20.0
+          "hit_rate": 30.0
         },
         {
           "date": "2026-12-07",
-          "hits": 2,
+          "hits": 4,
           "total": 10,
-          "hit_rate": 20.0
+          "hit_rate": 40.0
         },
         {
           "date": "2026-12-08",
@@ -404,476 +617,44 @@
         },
         {
           "date": "2026-12-11",
-          "hits": 7,
-          "total": 10,
-          "hit_rate": 70.0
-        },
-        {
-          "date": "2026-12-12",
           "hits": 4,
           "total": 10,
           "hit_rate": 40.0
-        }
-      ],
-      "group_top1": {
-        "hits": 42,
-        "groups": 150,
-        "days": 50,
-        "rate": 28.0,
-        "baseline_rate": 24.1,
-        "lift": 3.9,
-        "lift_ci90": [
-          -2.0,
-          9.8
-        ],
-        "season": {
-          "hits": 51,
-          "groups": 198,
-          "days": 66,
-          "rate": 25.8,
-          "baseline_rate": 22.8,
-          "lift": 3.0,
-          "lift_ci90": [
-            -2.3,
-            8.4
-          ]
-        }
-      }
-    },
-    "monte_carlo": {
-      "total_days": 152,
-      "total_hits": 427,
-      "total_predictions": 1486,
-      "hit_rate": 28.7,
-      "avg_hits_per_day": 2.81,
-      "last_7_days": {
-        "days": 7,
-        "hits": 25,
-        "total": 70,
-        "hit_rate": 35.7
-      },
-      "daily_results": [
-        {
-          "date": "2026-11-09",
-          "hits": 1,
-          "total": 10,
-          "hit_rate": 10.0
-        },
-        {
-          "date": "2026-11-10",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-11",
-          "hits": 6,
-          "total": 10,
-          "hit_rate": 60.0
-        },
-        {
-          "date": "2026-11-12",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-11-13",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-11-14",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-15",
-          "hits": 6,
-          "total": 10,
-          "hit_rate": 60.0
-        },
-        {
-          "date": "2026-11-16",
-          "hits": 1,
-          "total": 10,
-          "hit_rate": 10.0
-        },
-        {
-          "date": "2026-11-17",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-18",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-11-19",
-          "hits": 6,
-          "total": 10,
-          "hit_rate": 60.0
-        },
-        {
-          "date": "2026-11-21",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-11-22",
-          "hits": 6,
-          "total": 10,
-          "hit_rate": 60.0
-        },
-        {
-          "date": "2026-11-23",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-24",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-11-25",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-27",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-11-28",
-          "hits": 6,
-          "total": 10,
-          "hit_rate": 60.0
-        },
-        {
-          "date": "2026-11-29",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-11-30",
-          "hits": 1,
-          "total": 10,
-          "hit_rate": 10.0
-        },
-        {
-          "date": "2026-12-02",
-          "hits": 0,
-          "total": 10,
-          "hit_rate": 0.0
-        },
-        {
-          "date": "2026-12-03",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-12-04",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-12-05",
-          "hits": 2,
-          "total": 10,
-          "hit_rate": 20.0
-        },
-        {
-          "date": "2026-12-06",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-12-07",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-12-08",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-12-09",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-12-11",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
         },
         {
           "date": "2026-12-12",
           "hits": 2,
           "total": 10,
           "hit_rate": 20.0
+        },
+        {
+          "date": "2026-12-13",
+          "hits": 3,
+          "total": 9,
+          "hit_rate": 33.3
         }
       ],
       "group_top1": {
-        "hits": 41,
+        "hits": 39,
         "groups": 150,
         "days": 50,
-        "rate": 27.3,
+        "rate": 26.0,
         "baseline_rate": 24.0,
-        "lift": 3.3,
+        "lift": 2.0,
         "lift_ci90": [
-          -2.1,
-          8.9
+          -3.8,
+          7.6
         ],
         "season": {
           "hits": 49,
-          "groups": 198,
-          "days": 66,
-          "rate": 24.7,
-          "baseline_rate": 22.7,
-          "lift": 2.1,
+          "groups": 201,
+          "days": 67,
+          "rate": 24.4,
+          "baseline_rate": 22.8,
+          "lift": 1.6,
           "lift_ci90": [
-            -2.6,
-            6.7
-          ]
-        }
-      }
-    },
-    "xg_v3": {
-      "total_days": 151,
-      "total_hits": 424,
-      "total_predictions": 1461,
-      "hit_rate": 29.0,
-      "avg_hits_per_day": 2.81,
-      "last_7_days": {
-        "days": 7,
-        "hits": 21,
-        "total": 70,
-        "hit_rate": 30.0
-      },
-      "daily_results": [
-        {
-          "date": "2026-11-09",
-          "hits": 0,
-          "total": 10,
-          "hit_rate": 0.0
-        },
-        {
-          "date": "2026-11-10",
-          "hits": 1,
-          "total": 10,
-          "hit_rate": 10.0
-        },
-        {
-          "date": "2026-11-11",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-11-12",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-13",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-11-14",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-15",
-          "hits": 7,
-          "total": 10,
-          "hit_rate": 70.0
-        },
-        {
-          "date": "2026-11-16",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-11-17",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-18",
-          "hits": 2,
-          "total": 10,
-          "hit_rate": 20.0
-        },
-        {
-          "date": "2026-11-19",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-21",
-          "hits": 6,
-          "total": 10,
-          "hit_rate": 60.0
-        },
-        {
-          "date": "2026-11-22",
-          "hits": 6,
-          "total": 10,
-          "hit_rate": 60.0
-        },
-        {
-          "date": "2026-11-23",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-24",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-25",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-11-27",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-28",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-11-29",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-30",
-          "hits": 2,
-          "total": 10,
-          "hit_rate": 20.0
-        },
-        {
-          "date": "2026-12-02",
-          "hits": 1,
-          "total": 10,
-          "hit_rate": 10.0
-        },
-        {
-          "date": "2026-12-03",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-12-04",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-12-05",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-12-06",
-          "hits": 2,
-          "total": 10,
-          "hit_rate": 20.0
-        },
-        {
-          "date": "2026-12-07",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-12-08",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-12-10",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-12-11",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-12-12",
-          "hits": 2,
-          "total": 10,
-          "hit_rate": 20.0
-        }
-      ],
-      "group_top1": {
-        "hits": 33,
-        "groups": 150,
-        "days": 50,
-        "rate": 22.0,
-        "baseline_rate": 24.0,
-        "lift": -2.0,
-        "lift_ci90": [
-          -7.8,
-          3.7
-        ],
-        "season": {
-          "hits": 45,
-          "groups": 198,
-          "days": 66,
-          "rate": 22.7,
-          "baseline_rate": 22.6,
-          "lift": 0.1,
-          "lift_ci90": [
-            -4.7,
-            4.9
+            -3.1,
+            6.3
           ]
         }
       }
@@ -1097,36 +878,30 @@
         }
       }
     },
-    "direct_lr": {
-      "total_days": 58,
-      "total_hits": 205,
-      "total_predictions": 580,
-      "hit_rate": 35.3,
-      "avg_hits_per_day": 3.53,
+    "monte_carlo": {
+      "total_days": 153,
+      "total_hits": 430,
+      "total_predictions": 1495,
+      "hit_rate": 28.8,
+      "avg_hits_per_day": 2.81,
       "last_7_days": {
         "days": 7,
-        "hits": 19,
-        "total": 70,
-        "hit_rate": 27.1
+        "hits": 26,
+        "total": 69,
+        "hit_rate": 37.7
       },
       "daily_results": [
         {
-          "date": "2026-11-09",
-          "hits": 1,
-          "total": 10,
-          "hit_rate": 10.0
-        },
-        {
           "date": "2026-11-10",
-          "hits": 2,
+          "hits": 4,
           "total": 10,
-          "hit_rate": 20.0
+          "hit_rate": 40.0
         },
         {
           "date": "2026-11-11",
-          "hits": 5,
+          "hits": 6,
           "total": 10,
-          "hit_rate": 50.0
+          "hit_rate": 60.0
         },
         {
           "date": "2026-11-12",
@@ -1136,9 +911,9 @@
         },
         {
           "date": "2026-11-13",
-          "hits": 1,
+          "hits": 3,
           "total": 10,
-          "hit_rate": 10.0
+          "hit_rate": 30.0
         },
         {
           "date": "2026-11-14",
@@ -1148,15 +923,15 @@
         },
         {
           "date": "2026-11-15",
-          "hits": 8,
+          "hits": 6,
           "total": 10,
-          "hit_rate": 80.0
+          "hit_rate": 60.0
         },
         {
           "date": "2026-11-16",
-          "hits": 2,
+          "hits": 1,
           "total": 10,
-          "hit_rate": 20.0
+          "hit_rate": 10.0
         },
         {
           "date": "2026-11-17",
@@ -1184,9 +959,9 @@
         },
         {
           "date": "2026-11-22",
-          "hits": 4,
+          "hits": 6,
           "total": 10,
-          "hit_rate": 40.0
+          "hit_rate": 60.0
         },
         {
           "date": "2026-11-23",
@@ -1202,57 +977,57 @@
         },
         {
           "date": "2026-11-25",
-          "hits": 3,
+          "hits": 4,
           "total": 10,
-          "hit_rate": 30.0
+          "hit_rate": 40.0
         },
         {
           "date": "2026-11-27",
-          "hits": 4,
+          "hits": 3,
           "total": 10,
-          "hit_rate": 40.0
+          "hit_rate": 30.0
         },
         {
           "date": "2026-11-28",
-          "hits": 5,
+          "hits": 6,
           "total": 10,
-          "hit_rate": 50.0
+          "hit_rate": 60.0
         },
         {
           "date": "2026-11-29",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-30",
           "hits": 3,
           "total": 10,
           "hit_rate": 30.0
         },
         {
-          "date": "2026-12-02",
-          "hits": 2,
+          "date": "2026-11-30",
+          "hits": 1,
           "total": 10,
-          "hit_rate": 20.0
+          "hit_rate": 10.0
+        },
+        {
+          "date": "2026-12-02",
+          "hits": 0,
+          "total": 10,
+          "hit_rate": 0.0
         },
         {
           "date": "2026-12-03",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-12-04",
           "hits": 5,
           "total": 10,
           "hit_rate": 50.0
         },
         {
-          "date": "2026-12-05",
-          "hits": 3,
+          "date": "2026-12-04",
+          "hits": 4,
           "total": 10,
-          "hit_rate": 30.0
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-12-05",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
         },
         {
           "date": "2026-12-06",
@@ -1262,126 +1037,126 @@
         },
         {
           "date": "2026-12-07",
-          "hits": 2,
+          "hits": 5,
           "total": 10,
-          "hit_rate": 20.0
+          "hit_rate": 50.0
         },
         {
           "date": "2026-12-08",
-          "hits": 3,
+          "hits": 5,
           "total": 10,
-          "hit_rate": 30.0
+          "hit_rate": 50.0
         },
         {
-          "date": "2026-12-10",
+          "date": "2026-12-09",
           "hits": 3,
           "total": 10,
           "hit_rate": 30.0
         },
         {
           "date": "2026-12-11",
-          "hits": 3,
+          "hits": 5,
           "total": 10,
-          "hit_rate": 30.0
+          "hit_rate": 50.0
         },
         {
           "date": "2026-12-12",
           "hits": 2,
           "total": 10,
           "hit_rate": 20.0
+        },
+        {
+          "date": "2026-12-13",
+          "hits": 3,
+          "total": 9,
+          "hit_rate": 33.3
         }
       ],
       "group_top1": {
-        "hits": 44,
+        "hits": 42,
         "groups": 150,
         "days": 50,
-        "rate": 29.3,
-        "baseline_rate": 23.9,
-        "lift": 5.5,
+        "rate": 28.0,
+        "baseline_rate": 24.1,
+        "lift": 3.9,
         "lift_ci90": [
-          -0.5,
-          11.5
+          -1.6,
+          9.1
         ],
         "season": {
-          "hits": 48,
-          "groups": 168,
-          "days": 56,
-          "rate": 28.6,
-          "baseline_rate": 23.6,
-          "lift": 5.0,
+          "hits": 50,
+          "groups": 201,
+          "days": 67,
+          "rate": 24.9,
+          "baseline_rate": 22.8,
+          "lift": 2.0,
           "lift_ci90": [
-            -0.3,
-            10.4
+            -2.6,
+            6.5
           ]
         }
       }
     },
-    "xg_v3_synthetic": {
-      "total_days": 103,
-      "total_hits": 315,
-      "total_predictions": 1030,
-      "hit_rate": 30.6,
-      "avg_hits_per_day": 3.06,
+    "neural_v2": {
+      "total_days": 106,
+      "total_hits": 316,
+      "total_predictions": 1059,
+      "hit_rate": 29.8,
+      "avg_hits_per_day": 2.98,
       "last_7_days": {
         "days": 7,
-        "hits": 24,
-        "total": 70,
-        "hit_rate": 34.3
+        "hits": 20,
+        "total": 69,
+        "hit_rate": 29.0
       },
       "daily_results": [
         {
-          "date": "2026-11-09",
-          "hits": 1,
-          "total": 10,
-          "hit_rate": 10.0
-        },
-        {
           "date": "2026-11-10",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-11-11",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-11-12",
           "hits": 2,
           "total": 10,
           "hit_rate": 20.0
         },
         {
-          "date": "2026-11-13",
+          "date": "2026-11-11",
+          "hits": 6,
+          "total": 10,
+          "hit_rate": 60.0
+        },
+        {
+          "date": "2026-11-12",
           "hits": 4,
           "total": 10,
           "hit_rate": 40.0
         },
         {
-          "date": "2026-11-14",
+          "date": "2026-11-13",
           "hits": 3,
           "total": 10,
           "hit_rate": 30.0
         },
         {
-          "date": "2026-11-15",
-          "hits": 8,
-          "total": 10,
-          "hit_rate": 80.0
-        },
-        {
-          "date": "2026-11-16",
-          "hits": 1,
-          "total": 10,
-          "hit_rate": 10.0
-        },
-        {
-          "date": "2026-11-17",
+          "date": "2026-11-14",
           "hits": 4,
           "total": 10,
           "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-15",
+          "hits": 7,
+          "total": 10,
+          "hit_rate": 70.0
+        },
+        {
+          "date": "2026-11-16",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
+        },
+        {
+          "date": "2026-11-17",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
         },
         {
           "date": "2026-11-18",
@@ -1403,9 +1178,9 @@
         },
         {
           "date": "2026-11-22",
-          "hits": 6,
+          "hits": 3,
           "total": 10,
-          "hit_rate": 60.0
+          "hit_rate": 30.0
         },
         {
           "date": "2026-11-23",
@@ -1421,21 +1196,21 @@
         },
         {
           "date": "2026-11-25",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-27",
           "hits": 3,
           "total": 10,
           "hit_rate": 30.0
         },
         {
-          "date": "2026-11-28",
+          "date": "2026-11-27",
           "hits": 4,
           "total": 10,
           "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-28",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
         },
         {
           "date": "2026-11-29",
@@ -1445,21 +1220,21 @@
         },
         {
           "date": "2026-11-30",
-          "hits": 2,
+          "hits": 3,
           "total": 10,
-          "hit_rate": 20.0
+          "hit_rate": 30.0
         },
         {
           "date": "2026-12-02",
-          "hits": 1,
+          "hits": 0,
           "total": 10,
-          "hit_rate": 10.0
+          "hit_rate": 0.0
         },
         {
           "date": "2026-12-03",
-          "hits": 5,
+          "hits": 6,
           "total": 10,
-          "hit_rate": 50.0
+          "hit_rate": 60.0
         },
         {
           "date": "2026-12-04",
@@ -1469,9 +1244,9 @@
         },
         {
           "date": "2026-12-05",
-          "hits": 2,
+          "hits": 3,
           "total": 10,
-          "hit_rate": 20.0
+          "hit_rate": 30.0
         },
         {
           "date": "2026-12-06",
@@ -1481,56 +1256,62 @@
         },
         {
           "date": "2026-12-07",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-12-08",
           "hits": 3,
           "total": 10,
           "hit_rate": 30.0
         },
         {
-          "date": "2026-12-10",
-          "hits": 6,
+          "date": "2026-12-08",
+          "hits": 2,
           "total": 10,
-          "hit_rate": 60.0
+          "hit_rate": 20.0
         },
         {
-          "date": "2026-12-11",
+          "date": "2026-12-10",
           "hits": 4,
           "total": 10,
           "hit_rate": 40.0
+        },
+        {
+          "date": "2026-12-11",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
         },
         {
           "date": "2026-12-12",
           "hits": 2,
           "total": 10,
           "hit_rate": 20.0
+        },
+        {
+          "date": "2026-12-13",
+          "hits": 3,
+          "total": 9,
+          "hit_rate": 33.3
         }
       ],
       "group_top1": {
-        "hits": 38,
+        "hits": 36,
         "groups": 150,
         "days": 50,
-        "rate": 25.3,
+        "rate": 24.0,
         "baseline_rate": 24.0,
-        "lift": 1.4,
+        "lift": -0.0,
         "lift_ci90": [
-          -4.7,
-          6.8
+          -6.0,
+          6.3
         ],
         "season": {
-          "hits": 48,
-          "groups": 198,
-          "days": 66,
-          "rate": 24.2,
-          "baseline_rate": 22.6,
-          "lift": 1.6,
+          "hits": 50,
+          "groups": 201,
+          "days": 67,
+          "rate": 24.9,
+          "baseline_rate": 22.8,
+          "lift": 2.1,
           "lift_ci90": [
-            -3.3,
-            6.5
+            -3.5,
+            7.6
           ]
         }
       }
@@ -1743,25 +1524,19 @@
         "season": null
       }
     },
-    "neural_v2": {
-      "total_days": 105,
-      "total_hits": 313,
-      "total_predictions": 1050,
-      "hit_rate": 29.8,
-      "avg_hits_per_day": 2.98,
+    "direct_lr": {
+      "total_days": 59,
+      "total_hits": 208,
+      "total_predictions": 589,
+      "hit_rate": 35.3,
+      "avg_hits_per_day": 3.53,
       "last_7_days": {
         "days": 7,
-        "hits": 20,
-        "total": 70,
-        "hit_rate": 28.6
+        "hits": 19,
+        "total": 69,
+        "hit_rate": 27.5
       },
       "daily_results": [
-        {
-          "date": "2026-11-09",
-          "hits": 1,
-          "total": 10,
-          "hit_rate": 10.0
-        },
         {
           "date": "2026-11-10",
           "hits": 2,
@@ -1770,21 +1545,21 @@
         },
         {
           "date": "2026-11-11",
-          "hits": 6,
+          "hits": 5,
           "total": 10,
-          "hit_rate": 60.0
+          "hit_rate": 50.0
         },
         {
           "date": "2026-11-12",
-          "hits": 4,
+          "hits": 5,
           "total": 10,
-          "hit_rate": 40.0
+          "hit_rate": 50.0
         },
         {
           "date": "2026-11-13",
-          "hits": 3,
+          "hits": 1,
           "total": 10,
-          "hit_rate": 30.0
+          "hit_rate": 10.0
         },
         {
           "date": "2026-11-14",
@@ -1794,9 +1569,9 @@
         },
         {
           "date": "2026-11-15",
-          "hits": 7,
+          "hits": 8,
           "total": 10,
-          "hit_rate": 70.0
+          "hit_rate": 80.0
         },
         {
           "date": "2026-11-16",
@@ -1806,21 +1581,21 @@
         },
         {
           "date": "2026-11-17",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-18",
           "hits": 3,
           "total": 10,
           "hit_rate": 30.0
         },
         {
-          "date": "2026-11-18",
-          "hits": 2,
-          "total": 10,
-          "hit_rate": 20.0
-        },
-        {
           "date": "2026-11-19",
-          "hits": 5,
+          "hits": 6,
           "total": 10,
-          "hit_rate": 50.0
+          "hit_rate": 60.0
         },
         {
           "date": "2026-11-21",
@@ -1830,9 +1605,9 @@
         },
         {
           "date": "2026-11-22",
-          "hits": 3,
+          "hits": 4,
           "total": 10,
-          "hit_rate": 30.0
+          "hit_rate": 40.0
         },
         {
           "date": "2026-11-23",
@@ -1842,9 +1617,9 @@
         },
         {
           "date": "2026-11-24",
-          "hits": 4,
+          "hits": 3,
           "total": 10,
-          "hit_rate": 40.0
+          "hit_rate": 30.0
         },
         {
           "date": "2026-11-25",
@@ -1866,9 +1641,9 @@
         },
         {
           "date": "2026-11-29",
-          "hits": 3,
+          "hits": 4,
           "total": 10,
-          "hit_rate": 30.0
+          "hit_rate": 40.0
         },
         {
           "date": "2026-11-30",
@@ -1878,21 +1653,21 @@
         },
         {
           "date": "2026-12-02",
-          "hits": 0,
+          "hits": 2,
           "total": 10,
-          "hit_rate": 0.0
+          "hit_rate": 20.0
         },
         {
           "date": "2026-12-03",
-          "hits": 6,
-          "total": 10,
-          "hit_rate": 60.0
-        },
-        {
-          "date": "2026-12-04",
           "hits": 4,
           "total": 10,
           "hit_rate": 40.0
+        },
+        {
+          "date": "2026-12-04",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
         },
         {
           "date": "2026-12-05",
@@ -1908,21 +1683,21 @@
         },
         {
           "date": "2026-12-07",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-12-08",
           "hits": 2,
           "total": 10,
           "hit_rate": 20.0
         },
         {
-          "date": "2026-12-10",
-          "hits": 4,
+          "date": "2026-12-08",
+          "hits": 3,
           "total": 10,
-          "hit_rate": 40.0
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-12-10",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
         },
         {
           "date": "2026-12-11",
@@ -1935,271 +1710,52 @@
           "hits": 2,
           "total": 10,
           "hit_rate": 20.0
+        },
+        {
+          "date": "2026-12-13",
+          "hits": 3,
+          "total": 9,
+          "hit_rate": 33.3
         }
       ],
       "group_top1": {
-        "hits": 35,
+        "hits": 45,
         "groups": 150,
         "days": 50,
-        "rate": 23.3,
-        "baseline_rate": 24.0,
-        "lift": -0.6,
+        "rate": 30.0,
+        "baseline_rate": 24.3,
+        "lift": 5.7,
         "lift_ci90": [
-          -7.0,
-          6.0
+          -0.3,
+          11.9
         ],
         "season": {
           "hits": 49,
-          "groups": 198,
-          "days": 66,
-          "rate": 24.7,
-          "baseline_rate": 22.6,
-          "lift": 2.1,
+          "groups": 171,
+          "days": 57,
+          "rate": 28.7,
+          "baseline_rate": 23.8,
+          "lift": 4.9,
           "lift_ci90": [
-            -3.5,
-            7.8
-          ]
-        }
-      }
-    },
-    "neural_network": {
-      "total_days": 205,
-      "total_hits": 607,
-      "total_predictions": 2011,
-      "hit_rate": 30.2,
-      "avg_hits_per_day": 2.96,
-      "last_7_days": {
-        "days": 7,
-        "hits": 25,
-        "total": 68,
-        "hit_rate": 36.8
-      },
-      "daily_results": [
-        {
-          "date": "2026-11-10",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-11",
-          "hits": 6,
-          "total": 10,
-          "hit_rate": 60.0
-        },
-        {
-          "date": "2026-11-12",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-11-13",
-          "hits": 1,
-          "total": 10,
-          "hit_rate": 10.0
-        },
-        {
-          "date": "2026-11-14",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-11-15",
-          "hits": 7,
-          "total": 10,
-          "hit_rate": 70.0
-        },
-        {
-          "date": "2026-11-16",
-          "hits": 2,
-          "total": 10,
-          "hit_rate": 20.0
-        },
-        {
-          "date": "2026-11-17",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-18",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-19",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-11-21",
-          "hits": 6,
-          "total": 10,
-          "hit_rate": 60.0
-        },
-        {
-          "date": "2026-11-22",
-          "hits": 6,
-          "total": 10,
-          "hit_rate": 60.0
-        },
-        {
-          "date": "2026-11-23",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-24",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-11-25",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-27",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-11-28",
-          "hits": 6,
-          "total": 10,
-          "hit_rate": 60.0
-        },
-        {
-          "date": "2026-11-29",
-          "hits": 4,
-          "total": 10,
-          "hit_rate": 40.0
-        },
-        {
-          "date": "2026-11-30",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-12-01",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-12-02",
-          "hits": 0,
-          "total": 10,
-          "hit_rate": 0.0
-        },
-        {
-          "date": "2026-12-03",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-12-04",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-12-05",
-          "hits": 2,
-          "total": 10,
-          "hit_rate": 20.0
-        },
-        {
-          "date": "2026-12-06",
-          "hits": 3,
-          "total": 10,
-          "hit_rate": 30.0
-        },
-        {
-          "date": "2026-12-07",
-          "hits": 6,
-          "total": 10,
-          "hit_rate": 60.0
-        },
-        {
-          "date": "2026-12-08",
-          "hits": 2,
-          "total": 8,
-          "hit_rate": 25.0
-        },
-        {
-          "date": "2026-12-10",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-12-11",
-          "hits": 5,
-          "total": 10,
-          "hit_rate": 50.0
-        },
-        {
-          "date": "2026-12-12",
-          "hits": 2,
-          "total": 10,
-          "hit_rate": 20.0
-        }
-      ],
-      "group_top1": {
-        "hits": 42,
-        "groups": 150,
-        "days": 50,
-        "rate": 28.0,
-        "baseline_rate": 23.9,
-        "lift": 4.1,
-        "lift_ci90": [
-          -1.7,
-          9.8
-        ],
-        "season": {
-          "hits": 52,
-          "groups": 201,
-          "days": 67,
-          "rate": 25.9,
-          "baseline_rate": 22.7,
-          "lift": 3.2,
-          "lift_ci90": [
-            -2.0,
-            8.4
+            -0.5,
+            10.3
           ]
         }
       }
     },
     "blend": {
-      "total_days": 58,
-      "total_hits": 199,
-      "total_predictions": 580,
+      "total_days": 59,
+      "total_hits": 202,
+      "total_predictions": 589,
       "hit_rate": 34.3,
-      "avg_hits_per_day": 3.43,
+      "avg_hits_per_day": 3.42,
       "last_7_days": {
         "days": 7,
-        "hits": 21,
-        "total": 70,
-        "hit_rate": 30.0
+        "hits": 22,
+        "total": 69,
+        "hit_rate": 31.9
       },
       "daily_results": [
-        {
-          "date": "2026-11-09",
-          "hits": 1,
-          "total": 10,
-          "hit_rate": 10.0
-        },
         {
           "date": "2026-11-10",
           "hits": 2,
@@ -2373,6 +1929,231 @@
           "hits": 2,
           "total": 10,
           "hit_rate": 20.0
+        },
+        {
+          "date": "2026-12-13",
+          "hits": 3,
+          "total": 9,
+          "hit_rate": 33.3
+        }
+      ],
+      "group_top1": {
+        "hits": 43,
+        "groups": 150,
+        "days": 50,
+        "rate": 28.7,
+        "baseline_rate": 24.3,
+        "lift": 4.4,
+        "lift_ci90": [
+          -1.5,
+          10.4
+        ],
+        "season": {
+          "hits": 47,
+          "groups": 171,
+          "days": 57,
+          "rate": 27.5,
+          "baseline_rate": 23.8,
+          "lift": 3.7,
+          "lift_ci90": [
+            -1.9,
+            9.2
+          ]
+        }
+      }
+    },
+    "market_odds": {
+      "total_days": 116,
+      "total_hits": 348,
+      "total_predictions": 1151,
+      "hit_rate": 30.2,
+      "avg_hits_per_day": 3.0,
+      "last_7_days": {
+        "days": 7,
+        "hits": 27,
+        "total": 70,
+        "hit_rate": 38.6
+      },
+      "daily_results": [
+        {
+          "date": "2026-11-10",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
+        },
+        {
+          "date": "2026-11-11",
+          "hits": 6,
+          "total": 10,
+          "hit_rate": 60.0
+        },
+        {
+          "date": "2026-11-12",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
+        },
+        {
+          "date": "2026-11-13",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
+        },
+        {
+          "date": "2026-11-14",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-15",
+          "hits": 8,
+          "total": 10,
+          "hit_rate": 80.0
+        },
+        {
+          "date": "2026-11-16",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
+        },
+        {
+          "date": "2026-11-17",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-11-18",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
+        },
+        {
+          "date": "2026-11-19",
+          "hits": 6,
+          "total": 10,
+          "hit_rate": 60.0
+        },
+        {
+          "date": "2026-11-21",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
+        },
+        {
+          "date": "2026-11-22",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-11-23",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-24",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-11-25",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
+        },
+        {
+          "date": "2026-11-27",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-28",
+          "hits": 7,
+          "total": 10,
+          "hit_rate": 70.0
+        },
+        {
+          "date": "2026-11-29",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-11-30",
+          "hits": 1,
+          "total": 7,
+          "hit_rate": 14.3
+        },
+        {
+          "date": "2026-12-02",
+          "hits": 1,
+          "total": 10,
+          "hit_rate": 10.0
+        },
+        {
+          "date": "2026-12-03",
+          "hits": 6,
+          "total": 10,
+          "hit_rate": 60.0
+        },
+        {
+          "date": "2026-12-04",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
+        },
+        {
+          "date": "2026-12-05",
+          "hits": 1,
+          "total": 10,
+          "hit_rate": 10.0
+        },
+        {
+          "date": "2026-12-06",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
+        },
+        {
+          "date": "2026-12-07",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
+        },
+        {
+          "date": "2026-12-08",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-12-10",
+          "hits": 6,
+          "total": 10,
+          "hit_rate": 60.0
+        },
+        {
+          "date": "2026-12-11",
+          "hits": 7,
+          "total": 10,
+          "hit_rate": 70.0
+        },
+        {
+          "date": "2026-12-12",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-12-13",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
         }
       ],
       "group_top1": {
@@ -2380,22 +2161,241 @@
         "groups": 150,
         "days": 50,
         "rate": 28.0,
-        "baseline_rate": 23.9,
-        "lift": 4.1,
+        "baseline_rate": 24.1,
+        "lift": 3.9,
         "lift_ci90": [
-          -2.1,
-          10.0
+          -2.0,
+          9.8
+        ],
+        "season": {
+          "hits": 51,
+          "groups": 198,
+          "days": 66,
+          "rate": 25.8,
+          "baseline_rate": 22.8,
+          "lift": 3.0,
+          "lift_ci90": [
+            -2.3,
+            8.4
+          ]
+        }
+      }
+    },
+    "xg_v3": {
+      "total_days": 152,
+      "total_hits": 427,
+      "total_predictions": 1470,
+      "hit_rate": 29.0,
+      "avg_hits_per_day": 2.81,
+      "last_7_days": {
+        "days": 7,
+        "hits": 21,
+        "total": 69,
+        "hit_rate": 30.4
+      },
+      "daily_results": [
+        {
+          "date": "2026-11-10",
+          "hits": 1,
+          "total": 10,
+          "hit_rate": 10.0
+        },
+        {
+          "date": "2026-11-11",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
+        },
+        {
+          "date": "2026-11-12",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-13",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-11-14",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-15",
+          "hits": 7,
+          "total": 10,
+          "hit_rate": 70.0
+        },
+        {
+          "date": "2026-11-16",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
+        },
+        {
+          "date": "2026-11-17",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-18",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
+        },
+        {
+          "date": "2026-11-19",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-21",
+          "hits": 6,
+          "total": 10,
+          "hit_rate": 60.0
+        },
+        {
+          "date": "2026-11-22",
+          "hits": 6,
+          "total": 10,
+          "hit_rate": 60.0
+        },
+        {
+          "date": "2026-11-23",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-24",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-25",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
+        },
+        {
+          "date": "2026-11-27",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-28",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
+        },
+        {
+          "date": "2026-11-29",
+          "hits": 4,
+          "total": 10,
+          "hit_rate": 40.0
+        },
+        {
+          "date": "2026-11-30",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
+        },
+        {
+          "date": "2026-12-02",
+          "hits": 1,
+          "total": 10,
+          "hit_rate": 10.0
+        },
+        {
+          "date": "2026-12-03",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
+        },
+        {
+          "date": "2026-12-04",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
+        },
+        {
+          "date": "2026-12-05",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-12-06",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
+        },
+        {
+          "date": "2026-12-07",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-12-08",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-12-10",
+          "hits": 5,
+          "total": 10,
+          "hit_rate": 50.0
+        },
+        {
+          "date": "2026-12-11",
+          "hits": 3,
+          "total": 10,
+          "hit_rate": 30.0
+        },
+        {
+          "date": "2026-12-12",
+          "hits": 2,
+          "total": 10,
+          "hit_rate": 20.0
+        },
+        {
+          "date": "2026-12-13",
+          "hits": 3,
+          "total": 9,
+          "hit_rate": 33.3
+        }
+      ],
+      "group_top1": {
+        "hits": 34,
+        "groups": 150,
+        "days": 50,
+        "rate": 22.7,
+        "baseline_rate": 24.0,
+        "lift": -1.3,
+        "lift_ci90": [
+          -6.8,
+          4.0
         ],
         "season": {
           "hits": 46,
-          "groups": 168,
-          "days": 56,
-          "rate": 27.4,
-          "baseline_rate": 23.6,
-          "lift": 3.8,
+          "groups": 201,
+          "days": 67,
+          "rate": 22.9,
+          "baseline_rate": 22.8,
+          "lift": 0.1,
           "lift_ci90": [
-            -1.9,
-            9.2
+            -4.4,
+            4.7
           ]
         }
       }
