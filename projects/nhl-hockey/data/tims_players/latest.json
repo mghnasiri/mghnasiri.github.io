@@ -1,1006 +1,604 @@
 {
   "date": "2026-12-16",
-  "source": "cached_pool",
-  "players_count": 166,
-  "groups": {},
+  "source": "timnhlassist.com",
+  "players_count": 42,
+  "groups": {
+    "1": [
+      {
+        "name": "Cutter Gauthier",
+        "player_id": 8483445,
+        "team": "ANA",
+        "position": "Forward"
+      },
+      {
+        "name": "Artturi Lehkonen",
+        "player_id": 8477476,
+        "team": "COL",
+        "position": "Forward"
+      },
+      {
+        "name": "Beckett Sennecke",
+        "player_id": 8484762,
+        "team": "ANA",
+        "position": "Forward"
+      },
+      {
+        "name": "Macklin Celebrini",
+        "player_id": 8484801,
+        "team": "SJS",
+        "position": "Forward"
+      },
+      {
+        "name": "Jack Eichel",
+        "player_id": 8478403,
+        "team": "VGK",
+        "position": "Forward"
+      },
+      {
+        "name": "Mark Stone",
+        "player_id": 8475913,
+        "team": "VGK",
+        "position": "Forward"
+      },
+      {
+        "name": "Brock Nelson",
+        "player_id": 8475754,
+        "team": "COL",
+        "position": "Forward"
+      },
+      {
+        "name": "Martin Necas",
+        "player_id": 8480039,
+        "team": "COL",
+        "position": "Forward"
+      },
+      {
+        "name": "Tomas Hertl",
+        "player_id": 8476881,
+        "team": "VGK",
+        "position": "Forward"
+      },
+      {
+        "name": "Leo Carlsson",
+        "player_id": 8484153,
+        "team": "ANA",
+        "position": "Forward"
+      },
+      {
+        "name": "Nazem Kadri",
+        "player_id": 8475172,
+        "team": "COL",
+        "position": "Forward"
+      },
+      {
+        "name": "Mitchell Marner",
+        "player_id": 8478483,
+        "team": "VGK",
+        "position": "Forward"
+      }
+    ],
+    "2": [
+      {
+        "name": "Matvei Michkov",
+        "player_id": 8484387,
+        "team": "PHI",
+        "position": "Forward"
+      },
+      {
+        "name": "Ivar Stenberg",
+        "player_id": 8486103,
+        "team": "SJS",
+        "position": "Forward"
+      },
+      {
+        "name": "Bo Horvat",
+        "player_id": 8477500,
+        "team": "NYI",
+        "position": "Forward"
+      },
+      {
+        "name": "Alexis Lafrenière",
+        "player_id": 8482109,
+        "team": "NYR",
+        "position": "Forward"
+      },
+      {
+        "name": "Simon Holmstrom",
+        "player_id": 8481601,
+        "team": "NYI",
+        "position": "Forward"
+      },
+      {
+        "name": "Mikael Granlund",
+        "player_id": 8475798,
+        "team": "ANA",
+        "position": "Forward"
+      },
+      {
+        "name": "Brock Boeser",
+        "player_id": 8478444,
+        "team": "VAN",
+        "position": "Forward"
+      },
+      {
+        "name": "Travis Konecny",
+        "player_id": 8478439,
+        "team": "PHI",
+        "position": "Forward"
+      },
+      {
+        "name": "Ryan Poehling",
+        "player_id": 8480068,
+        "team": "ANA",
+        "position": "Forward"
+      },
+      {
+        "name": "Nicolas Roy",
+        "player_id": 8478462,
+        "team": "COL",
+        "position": "Forward"
+      },
+      {
+        "name": "Adam Fox",
+        "player_id": 8479323,
+        "team": "NYR",
+        "position": "Defenseman"
+      },
+      {
+        "name": "Filip Hronek",
+        "player_id": 8479425,
+        "team": "VAN",
+        "position": "Defenseman"
+      },
+      {
+        "name": "Jamie Drysdale",
+        "player_id": 8482142,
+        "team": "PHI",
+        "position": "Defenseman"
+      },
+      {
+        "name": "Jackson LaCombe",
+        "player_id": 8481605,
+        "team": "ANA",
+        "position": "Defenseman"
+      },
+      {
+        "name": "Nic Dowd",
+        "player_id": 8475343,
+        "team": "VGK",
+        "position": "Forward"
+      }
+    ],
+    "3": [
+      {
+        "name": "Tristan Luneau",
+        "player_id": 8483482,
+        "team": "ANA",
+        "position": "Defenseman"
+      },
+      {
+        "name": "Travis Sanheim",
+        "player_id": 8477948,
+        "team": "PHI",
+        "position": "Defenseman"
+      },
+      {
+        "name": "Vladislav Gavrikov",
+        "player_id": 8478882,
+        "team": "NYR",
+        "position": "Defenseman"
+      },
+      {
+        "name": "Tony DeAngelo",
+        "player_id": 8477950,
+        "team": "NYI",
+        "position": "Defenseman"
+      },
+      {
+        "name": "Ian Moore",
+        "player_id": 8482178,
+        "team": "ANA",
+        "position": "Defensemen"
+      },
+      {
+        "name": "Noah Hanifin",
+        "player_id": 8478396,
+        "team": "VGK",
+        "position": "Defenseman"
+      },
+      {
+        "name": "Rasmus Ristolainen",
+        "player_id": 8477499,
+        "team": "PHI",
+        "position": "Defenseman"
+      },
+      {
+        "name": "Zack Ostapchuk",
+        "player_id": 8482859,
+        "team": "SJS",
+        "position": "Forward"
+      },
+      {
+        "name": "Brayden McNabb",
+        "player_id": 8475188,
+        "team": "VGK",
+        "position": "Defenseman"
+      },
+      {
+        "name": "Brent Burns",
+        "player_id": 8470613,
+        "team": "COL",
+        "position": "Defenseman"
+      },
+      {
+        "name": "Noah Laba",
+        "player_id": 8483690,
+        "team": "NYR",
+        "position": "Forward"
+      },
+      {
+        "name": "Oliver Bonk",
+        "player_id": 8484148,
+        "team": "PHI",
+        "position": "Defensemen"
+      },
+      {
+        "name": "Scott Morrow",
+        "player_id": 8482666,
+        "team": "NYR",
+        "position": "Defensemen"
+      },
+      {
+        "name": "Barclay Goodrow",
+        "player_id": 8476624,
+        "team": "SJS",
+        "position": "Forward"
+      },
+      {
+        "name": "Zachary L'Heureux",
+        "player_id": 8482742,
+        "team": "COL",
+        "position": "Forward"
+      }
+    ]
+  },
   "all_players": [
     {
-      "name": "Owen Tippett",
-      "player_id": 8480015,
-      "team": "PHI",
-      "position": "Forward"
-    },
-    {
-      "name": "Jake DeBrusk",
-      "player_id": 8478498,
-      "team": "VAN",
-      "position": "Forward"
-    },
-    {
-      "name": "Elias Pettersson",
-      "player_id": 8480012,
-      "team": "VAN",
-      "position": "Forward"
-    },
-    {
-      "name": "Nazem Kadri",
-      "player_id": 8475172,
-      "team": "COL",
-      "position": "Forward"
-    },
-    {
-      "name": "Brock Boeser",
-      "player_id": 8478444,
-      "team": "VAN",
-      "position": "Forward"
-    },
-    {
-      "name": "Brent Burns",
-      "player_id": 8470613,
-      "team": "COL",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Marcus Pettersson",
-      "player_id": 8477969,
-      "team": "VAN",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Bo Horvat",
-      "player_id": 8477500,
-      "team": "NYI",
-      "position": "Forward"
-    },
-    {
-      "name": "Mathew Barzal",
-      "player_id": 8478445,
-      "team": "NYI",
-      "position": "Forward"
-    },
-    {
-      "name": "Brayden Schenn",
-      "player_id": 8475170,
-      "team": "NYI",
-      "position": "Forward"
-    },
-    {
-      "name": "Jean-Gabriel Pageau",
-      "player_id": 8476419,
-      "team": "NYI",
-      "position": "Forward"
-    },
-    {
-      "name": "Casey Cizikas",
-      "player_id": 8475231,
-      "team": "NYI",
-      "position": "Forward"
-    },
-    {
-      "name": "Ondrej Palat",
-      "player_id": 8476292,
-      "team": "NYI",
-      "position": "Forward"
-    },
-    {
-      "name": "Emil Heineman",
-      "player_id": 8482476,
-      "team": "NYI",
-      "position": "Forward"
-    },
-    {
-      "name": "Anthony Duclair",
-      "player_id": 8477407,
-      "team": "NYI",
-      "position": "Forward"
-    },
-    {
-      "name": "Adam Pelech",
-      "player_id": 8476917,
-      "team": "NYI",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Ryan Pulock",
-      "player_id": 8477506,
-      "team": "NYI",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Scott Mayfield",
-      "player_id": 8476429,
-      "team": "NYI",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Adam Boqvist",
-      "player_id": 8480871,
-      "team": "NYI",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Reilly Smith",
-      "player_id": 8475191,
-      "team": "VGK",
-      "position": "Forward"
-    },
-    {
-      "name": "Filip Hronek",
-      "player_id": 8479425,
-      "team": "VAN",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Christian Dvorak",
-      "player_id": 8477989,
-      "team": "PHI",
-      "position": "Forward"
-    },
-    {
-      "name": "Aatu Raty",
-      "player_id": 8482691,
-      "team": "VAN",
-      "position": "Forward"
-    },
-    {
-      "name": "Eeli Tolvanen",
-      "player_id": 8480009,
-      "team": "NYR",
-      "position": "Forward"
-    },
-    {
-      "name": "Brendan Gallagher",
-      "player_id": 8475848,
-      "team": "VAN",
-      "position": "Forward"
-    },
-    {
-      "name": "Ryan Poehling",
-      "player_id": 8480068,
+      "name": "Cutter Gauthier",
+      "player_id": 8483445,
       "team": "ANA",
-      "position": "Forward"
-    },
-    {
-      "name": "Philipp Kurashev",
-      "player_id": 8480798,
-      "team": "SJS",
-      "position": "Forward"
-    },
-    {
-      "name": "Nathan MacKinnon",
-      "player_id": 8477492,
-      "team": "COL",
-      "position": "Forward"
-    },
-    {
-      "name": "Martin Necas",
-      "player_id": 8480039,
-      "team": "COL",
-      "position": "Forward"
-    },
-    {
-      "name": "Brock Nelson",
-      "player_id": 8475754,
-      "team": "COL",
-      "position": "Forward"
-    },
-    {
-      "name": "Will Cuylle",
-      "player_id": 8482157,
-      "team": "NYR",
-      "position": "Forward"
-    },
-    {
-      "name": "Nicolas Roy",
-      "player_id": 8478462,
-      "team": "COL",
-      "position": "Forward"
-    },
-    {
-      "name": "Braden Schneider",
-      "player_id": 8482073,
-      "team": "NYR",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Brett Kulak",
-      "player_id": 8476967,
-      "team": "COL",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Evander Kane",
-      "player_id": 8475169,
-      "team": "VAN",
-      "position": "Forward"
-    },
-    {
-      "name": "Mario Ferraro",
-      "player_id": 8479983,
-      "team": "SJS",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Drew O'Connor",
-      "player_id": 8482055,
-      "team": "VAN",
-      "position": "Forward"
-    },
-    {
-      "name": "Cale Makar",
-      "player_id": 8480069,
-      "team": "COL",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Troy Terry",
-      "player_id": 8478873,
-      "team": "ANA",
-      "position": "Forward"
-    },
-    {
-      "name": "J.T. Miller",
-      "player_id": 8476468,
-      "team": "NYR",
-      "position": "Forward"
-    },
-    {
-      "name": "Matvei Michkov",
-      "player_id": 8484387,
-      "team": "PHI",
-      "position": "Forward"
-    },
-    {
-      "name": "Alex Killorn",
-      "player_id": 8473986,
-      "team": "ANA",
-      "position": "Forward"
-    },
-    {
-      "name": "Devon Toews",
-      "player_id": 8478038,
-      "team": "COL",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Noah Cates",
-      "player_id": 8480220,
-      "team": "PHI",
-      "position": "Forward"
-    },
-    {
-      "name": "Jacob Trouba",
-      "player_id": 8476885,
-      "team": "SJS",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Travis Sanheim",
-      "player_id": 8477948,
-      "team": "PHI",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Mika Zibanejad",
-      "player_id": 8476459,
-      "team": "NYR",
-      "position": "Forward"
-    },
-    {
-      "name": "Liam Ohgren",
-      "player_id": 8483499,
-      "team": "VAN",
-      "position": "Forward"
-    },
-    {
-      "name": "Jeremy Lauzon",
-      "player_id": 8478468,
-      "team": "VGK",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Jackson LaCombe",
-      "player_id": 8481605,
-      "team": "ANA",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Paul Cotter",
-      "player_id": 8481032,
-      "team": "VAN",
-      "position": "Forward"
-    },
-    {
-      "name": "Sean Durzi",
-      "player_id": 8480434,
-      "team": "NYR",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Alexis Lafrenière",
-      "player_id": 8482109,
-      "team": "NYR",
-      "position": "Forward"
-    },
-    {
-      "name": "Mitchell Marner",
-      "player_id": 8478483,
-      "team": "VGK",
-      "position": "Forward"
-    },
-    {
-      "name": "Victor Olofsson",
-      "player_id": 8478109,
-      "team": "VGK",
-      "position": "Forward"
-    },
-    {
-      "name": "Noah Hanifin",
-      "player_id": 8478396,
-      "team": "VGK",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Mason Marchment",
-      "player_id": 8478975,
-      "team": "SJS",
-      "position": "Forward"
-    },
-    {
-      "name": "Adam Fox",
-      "player_id": 8479323,
-      "team": "NYR",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Matthew Robertson",
-      "player_id": 8481525,
-      "team": "NYR",
-      "position": "Defensemen"
-    },
-    {
-      "name": "Vladislav Gavrikov",
-      "player_id": 8478882,
-      "team": "NYR",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Tye Kartye",
-      "player_id": 8481789,
-      "team": "NYR",
-      "position": "Forward"
-    },
-    {
-      "name": "Will Borgen",
-      "player_id": 8478840,
-      "team": "NYR",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Conor Sheary",
-      "player_id": 8477839,
-      "team": "NYR",
-      "position": "Forward"
-    },
-    {
-      "name": "Marco Rossi",
-      "player_id": 8482079,
-      "team": "VAN",
-      "position": "Forward"
-    },
-    {
-      "name": "Max Sasson",
-      "player_id": 8484136,
-      "team": "NYR",
-      "position": "Forward"
-    },
-    {
-      "name": "Matias Maccelli",
-      "player_id": 8481711,
-      "team": "NYI",
-      "position": "Forward"
-    },
-    {
-      "name": "Alex Wennberg",
-      "player_id": 8477505,
-      "team": "SJS",
-      "position": "Forward"
-    },
-    {
-      "name": "Pavol Regenda",
-      "player_id": 8483630,
-      "team": "SJS",
-      "position": "Forward"
-    },
-    {
-      "name": "Sam Malinski",
-      "player_id": 8484258,
-      "team": "COL",
-      "position": "Defensemen"
-    },
-    {
-      "name": "Gabe Perreault",
-      "player_id": 8484210,
-      "team": "NYR",
-      "position": "Forward"
-    },
-    {
-      "name": "Will Smith",
-      "player_id": 8484227,
-      "team": "SJS",
-      "position": "Forward"
-    },
-    {
-      "name": "Leo Carlsson",
-      "player_id": 8484153,
-      "team": "ANA",
-      "position": "Forward"
-    },
-    {
-      "name": "Mark Stone",
-      "player_id": 8475913,
-      "team": "VGK",
-      "position": "Forward"
+      "position": "Forward",
+      "goals": 28,
+      "shots": 137
     },
     {
       "name": "Artturi Lehkonen",
       "player_id": 8477476,
       "team": "COL",
-      "position": "Forward"
-    },
-    {
-      "name": "Brett Howden",
-      "player_id": 8479353,
-      "team": "VGK",
-      "position": "Forward"
-    },
-    {
-      "name": "Gabriel Landeskog",
-      "player_id": 8476455,
-      "team": "COL",
-      "position": "Forward"
-    },
-    {
-      "name": "Noel Acciari",
-      "player_id": 8478569,
-      "team": "PHI",
-      "position": "Forward"
-    },
-    {
-      "name": "Nick Blankenburg",
-      "player_id": 8483565,
-      "team": "COL",
-      "position": "Defensemen"
-    },
-    {
-      "name": "Brayden McNabb",
-      "player_id": 8475188,
-      "team": "VGK",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Travis Konecny",
-      "player_id": 8478439,
-      "team": "PHI",
-      "position": "Forward"
-    },
-    {
-      "name": "Tyler Toffoli",
-      "player_id": 8475726,
-      "team": "SJS",
-      "position": "Forward"
+      "position": "Forward",
+      "goals": 20,
+      "shots": 77
     },
     {
       "name": "Beckett Sennecke",
       "player_id": 8484762,
       "team": "ANA",
-      "position": "Forward"
-    },
-    {
-      "name": "Kiefer Sherwood",
-      "player_id": 8480748,
-      "team": "SJS",
-      "position": "Forward"
-    },
-    {
-      "name": "Collin Graf",
-      "player_id": 8484911,
-      "team": "SJS",
-      "position": "Forward"
-    },
-    {
-      "name": "Parker Kelly",
-      "player_id": 8480448,
-      "team": "COL",
-      "position": "Forward"
-    },
-    {
-      "name": "Frank Vatrano",
-      "player_id": 8478366,
-      "team": "ANA",
-      "position": "Forward"
-    },
-    {
-      "name": "Radko Gudas",
-      "player_id": 8475462,
-      "team": "ANA",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Josh Manson",
-      "player_id": 8476312,
-      "team": "COL",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Barclay Goodrow",
-      "player_id": 8476624,
-      "team": "SJS",
-      "position": "Forward"
-    },
-    {
-      "name": "Trevor Zegras",
-      "player_id": 8481533,
-      "team": "PHI",
-      "position": "Forward"
-    },
-    {
-      "name": "Mikael Granlund",
-      "player_id": 8475798,
-      "team": "ANA",
-      "position": "Forward"
-    },
-    {
-      "name": "Cam York",
-      "player_id": 8481546,
-      "team": "PHI",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Carson Soucy",
-      "player_id": 8477369,
-      "team": "NYI",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Rasmus Ristolainen",
-      "player_id": 8477499,
-      "team": "PHI",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Noah Juulsen",
-      "player_id": 8478454,
-      "team": "PHI",
-      "position": "Defenseman"
-    },
-    {
-      "name": "A.J. Greer",
-      "player_id": 8478421,
-      "team": "ANA",
-      "position": "Forward"
-    },
-    {
-      "name": "Ty Dellandrea",
-      "player_id": 8480848,
-      "team": "SJS",
-      "position": "Forward"
-    },
-    {
-      "name": "Jack Eichel",
-      "player_id": 8478403,
-      "team": "VGK",
-      "position": "Forward"
-    },
-    {
-      "name": "Shea Theodore",
-      "player_id": 8477447,
-      "team": "VGK",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Dmitry Orlov",
-      "player_id": 8475200,
-      "team": "SJS",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Sean Couturier",
-      "player_id": 8476461,
-      "team": "PHI",
-      "position": "Forward"
-    },
-    {
-      "name": "Tomas Hertl",
-      "player_id": 8476881,
-      "team": "VGK",
-      "position": "Forward"
-    },
-    {
-      "name": "Ivan Barbashev",
-      "player_id": 8477964,
-      "team": "VGK",
-      "position": "Forward"
-    },
-    {
-      "name": "Oliver Bjorkstrand",
-      "player_id": 8477416,
-      "team": "NYR",
-      "position": "Forward"
-    },
-    {
-      "name": "Nic Dowd",
-      "player_id": 8475343,
-      "team": "VGK",
-      "position": "Forward"
-    },
-    {
-      "name": "Denver Barkey",
-      "player_id": 8484142,
-      "team": "PHI",
-      "position": "Forward"
-    },
-    {
-      "name": "Rasmus Andersson",
-      "player_id": 8478397,
-      "team": "VGK",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Nick Seeler",
-      "player_id": 8476372,
-      "team": "PHI",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Jamie Drysdale",
-      "player_id": 8482142,
-      "team": "PHI",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Logan O'Connor",
-      "player_id": 8481186,
-      "team": "COL",
-      "position": "Forward"
-    },
-    {
-      "name": "William Karlsson",
-      "player_id": 8476448,
-      "team": "VGK",
-      "position": "Forward"
-    },
-    {
-      "name": "Pavel Mintyukov",
-      "player_id": 8483490,
-      "team": "ANA",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Ben Hutton",
-      "player_id": 8477018,
-      "team": "VGK",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Kaedan Korczak",
-      "player_id": 8481527,
-      "team": "VGK",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Drew Helleson",
-      "player_id": 8481563,
-      "team": "ANA",
-      "position": "Defensemen"
-    },
-    {
-      "name": "Carl Grundstrom",
-      "player_id": 8479336,
-      "team": "PHI",
-      "position": "Forward"
-    },
-    {
-      "name": "Tyson Hinds",
-      "player_id": 8482731,
-      "team": "ANA",
-      "position": "Defensemen"
-    },
-    {
-      "name": "Dylan Coghlan",
-      "player_id": 8479639,
-      "team": "VGK",
-      "position": "Defensemen"
-    },
-    {
-      "name": "Brandon Saad",
-      "player_id": 8476438,
-      "team": "VGK",
-      "position": "Forward"
-    },
-    {
-      "name": "Pavel Dorofeyev",
-      "player_id": 8481604,
-      "team": "NYR",
-      "position": "Forward"
-    },
-    {
-      "name": "Luca Cagnoni",
-      "player_id": 8484152,
-      "team": "SJS",
-      "position": "Defensemen"
-    },
-    {
-      "name": "Cutter Gauthier",
-      "player_id": 8483445,
-      "team": "ANA",
-      "position": "Forward"
-    },
-    {
-      "name": "Trevor Connelly",
-      "player_id": 8484803,
-      "team": "VGK",
-      "position": "Forward"
-    },
-    {
-      "name": "Braeden Bowman",
-      "player_id": 8483890,
-      "team": "VGK",
-      "position": "Forward"
-    },
-    {
-      "name": "Nikita Nesterenko",
-      "player_id": 8481754,
-      "team": "ANA",
-      "position": "Forward"
-    },
-    {
-      "name": "Linus Karlsson",
-      "player_id": 8481024,
-      "team": "VAN",
-      "position": "Forward"
-    },
-    {
-      "name": "Tom Willander",
-      "player_id": 8484240,
-      "team": "VAN",
-      "position": "Defensemen"
-    },
-    {
-      "name": "Tim Washe",
-      "player_id": 8485512,
-      "team": "ANA",
-      "position": "Forward"
-    },
-    {
-      "name": "Zeev Buium",
-      "player_id": 8484798,
-      "team": "VAN",
-      "position": "Defensemen"
-    },
-    {
-      "name": "Sam Colangelo",
-      "player_id": 8482118,
-      "team": "ANA",
-      "position": "Forward"
-    },
-    {
-      "name": "Noah Laba",
-      "player_id": 8483690,
-      "team": "NYR",
-      "position": "Forward"
-    },
-    {
-      "name": "Marc Gatcomb",
-      "player_id": 8483553,
-      "team": "VGK",
-      "position": "Forward"
-    },
-    {
-      "name": "Tristan Luneau",
-      "player_id": 8483482,
-      "team": "ANA",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Michael Misa",
-      "player_id": 8485402,
-      "team": "SJS",
-      "position": "Forward"
-    },
-    {
-      "name": "Tyson Foerster",
-      "player_id": 8482159,
-      "team": "PHI",
-      "position": "Forward"
-    },
-    {
-      "name": "Tony DeAngelo",
-      "player_id": 8477950,
-      "team": "NYI",
-      "position": "Defenseman"
-    },
-    {
-      "name": "Jaden Schwartz",
-      "player_id": 8475768,
-      "team": "COL",
-      "position": "Forward"
-    },
-    {
-      "name": "Fedor Svechkov",
-      "player_id": 8482768,
-      "team": "COL",
-      "position": "Forward"
-    },
-    {
-      "name": "Simon Holmstrom",
-      "player_id": 8481601,
-      "team": "NYI",
-      "position": "Forward"
-    },
-    {
-      "name": "Calum Ritchie",
-      "player_id": 8484221,
-      "team": "NYI",
-      "position": "Forward"
-    },
-    {
-      "name": "Jaroslav Chmelar",
-      "player_id": 8482877,
-      "team": "NYR",
-      "position": "Forward"
-    },
-    {
-      "name": "Raphael Lavoie",
-      "player_id": 8481534,
-      "team": "VGK",
-      "position": "Forward"
-    },
-    {
-      "name": "Ivar Stenberg",
-      "player_id": 8486103,
-      "team": "SJS",
-      "position": "Forward"
-    },
-    {
-      "name": "Victor Eklund",
-      "player_id": 8485388,
-      "team": "NYI",
-      "position": "Forward"
-    },
-    {
-      "name": "Judd Caulfield",
-      "player_id": 8481538,
-      "team": "ANA",
-      "position": "Forward"
-    },
-    {
-      "name": "Gavin Brindley",
-      "player_id": 8484149,
-      "team": "COL",
-      "position": "Forward"
-    },
-    {
-      "name": "Kyle Palmieri",
-      "player_id": 8475151,
-      "team": "NYI",
-      "position": "Forward"
+      "position": "Forward",
+      "goals": 17,
+      "shots": 77
     },
     {
       "name": "Macklin Celebrini",
       "player_id": 8484801,
       "team": "SJS",
-      "position": "Forward"
+      "position": "Forward",
+      "goals": 15,
+      "shots": 131
     },
     {
-      "name": "Igor Chernyshov",
-      "player_id": 8484994,
-      "team": "SJS",
-      "position": "Forward"
+      "name": "Jack Eichel",
+      "player_id": 8478403,
+      "team": "VGK",
+      "position": "Forward",
+      "goals": 13,
+      "shots": 98
     },
     {
-      "name": "Zack Ostapchuk",
-      "player_id": 8482859,
-      "team": "SJS",
-      "position": "Forward"
+      "name": "Mark Stone",
+      "player_id": 8475913,
+      "team": "VGK",
+      "position": "Forward",
+      "goals": 13,
+      "shots": 53
     },
     {
-      "name": "Jonathan Lekkerimäki",
-      "player_id": 8483476,
-      "team": "VAN",
-      "position": "Forward"
-    },
-    {
-      "name": "Porter Martone",
-      "player_id": 8485406,
-      "team": "PHI",
-      "position": "Forward"
-    },
-    {
-      "name": "Alex Bump",
-      "player_id": 8483731,
-      "team": "PHI",
-      "position": "Forward"
-    },
-    {
-      "name": "Filip Chytil",
-      "player_id": 8480078,
-      "team": "VAN",
-      "position": "Forward"
-    },
-    {
-      "name": "Adam Gaudette",
-      "player_id": 8478874,
-      "team": "SJS",
-      "position": "Forward"
-    },
-    {
-      "name": "Filip Bystedt",
-      "player_id": 8483428,
-      "team": "SJS",
-      "position": "Forward"
-    },
-    {
-      "name": "Nico Myatovic",
-      "player_id": 8484201,
-      "team": "ANA",
-      "position": "Forward"
-    },
-    {
-      "name": "Matthew Schaefer",
-      "player_id": 8485366,
-      "team": "NYI",
-      "position": "Defensemen"
-    },
-    {
-      "name": "Jeff Malott",
-      "player_id": 8482408,
-      "team": "ANA",
-      "position": "Forward"
-    },
-    {
-      "name": "Arshdeep Bains",
-      "player_id": 8483395,
-      "team": "VAN",
-      "position": "Forward"
-    },
-    {
-      "name": "Glenn Gawdin",
-      "player_id": 8478446,
-      "team": "NYR",
-      "position": "Forward"
-    },
-    {
-      "name": "Adam Beckman",
-      "player_id": 8481550,
+      "name": "Brock Nelson",
+      "player_id": 8475754,
       "team": "COL",
-      "position": "Forward"
+      "position": "Forward",
+      "goals": 13,
+      "shots": 72
+    },
+    {
+      "name": "Martin Necas",
+      "player_id": 8480039,
+      "team": "COL",
+      "position": "Forward",
+      "goals": 12,
+      "shots": 69
+    },
+    {
+      "name": "Tomas Hertl",
+      "player_id": 8476881,
+      "team": "VGK",
+      "position": "Forward",
+      "goals": 12,
+      "shots": 81
+    },
+    {
+      "name": "Leo Carlsson",
+      "player_id": 8484153,
+      "team": "ANA",
+      "position": "Forward",
+      "goals": 9,
+      "shots": 55
+    },
+    {
+      "name": "Nazem Kadri",
+      "player_id": 8475172,
+      "team": "COL",
+      "position": "Forward",
+      "goals": 9,
+      "shots": 85
+    },
+    {
+      "name": "Mitchell Marner",
+      "player_id": 8478483,
+      "team": "VGK",
+      "position": "Forward",
+      "goals": 6,
+      "shots": 74
+    },
+    {
+      "name": "Matvei Michkov",
+      "player_id": 8484387,
+      "team": "PHI",
+      "position": "Forward",
+      "goals": 15,
+      "shots": 54
+    },
+    {
+      "name": "Ivar Stenberg",
+      "player_id": 8486103,
+      "team": "SJS",
+      "position": "Forward",
+      "goals": 14,
+      "shots": 67
+    },
+    {
+      "name": "Bo Horvat",
+      "player_id": 8477500,
+      "team": "NYI",
+      "position": "Forward",
+      "goals": 13,
+      "shots": 98
+    },
+    {
+      "name": "Alexis Lafrenière",
+      "player_id": 8482109,
+      "team": "NYR",
+      "position": "Forward",
+      "goals": 12,
+      "shots": 77
+    },
+    {
+      "name": "Simon Holmstrom",
+      "player_id": 8481601,
+      "team": "NYI",
+      "position": "Forward",
+      "goals": 11,
+      "shots": 55
+    },
+    {
+      "name": "Mikael Granlund",
+      "player_id": 8475798,
+      "team": "ANA",
+      "position": "Forward",
+      "goals": 9,
+      "shots": 64
+    },
+    {
+      "name": "Brock Boeser",
+      "player_id": 8478444,
+      "team": "VAN",
+      "position": "Forward",
+      "goals": 8,
+      "shots": 65
+    },
+    {
+      "name": "Travis Konecny",
+      "player_id": 8478439,
+      "team": "PHI",
+      "position": "Forward",
+      "goals": 7,
+      "shots": 56
+    },
+    {
+      "name": "Ryan Poehling",
+      "player_id": 8480068,
+      "team": "ANA",
+      "position": "Forward",
+      "goals": 5,
+      "shots": 19
+    },
+    {
+      "name": "Nicolas Roy",
+      "player_id": 8478462,
+      "team": "COL",
+      "position": "Forward",
+      "goals": 4,
+      "shots": 37
+    },
+    {
+      "name": "Adam Fox",
+      "player_id": 8479323,
+      "team": "NYR",
+      "position": "Defenseman",
+      "goals": 3,
+      "shots": 50
+    },
+    {
+      "name": "Filip Hronek",
+      "player_id": 8479425,
+      "team": "VAN",
+      "position": "Defenseman",
+      "goals": 3,
+      "shots": 54
+    },
+    {
+      "name": "Jamie Drysdale",
+      "player_id": 8482142,
+      "team": "PHI",
+      "position": "Defenseman",
+      "goals": 3,
+      "shots": 46
+    },
+    {
+      "name": "Jackson LaCombe",
+      "player_id": 8481605,
+      "team": "ANA",
+      "position": "Defenseman",
+      "goals": 2,
+      "shots": 30
+    },
+    {
+      "name": "Nic Dowd",
+      "player_id": 8475343,
+      "team": "VGK",
+      "position": "Forward",
+      "goals": 2,
+      "shots": 16
+    },
+    {
+      "name": "Tristan Luneau",
+      "player_id": 8483482,
+      "team": "ANA",
+      "position": "Defenseman",
+      "goals": 5,
+      "shots": 52
+    },
+    {
+      "name": "Travis Sanheim",
+      "player_id": 8477948,
+      "team": "PHI",
+      "position": "Defenseman",
+      "goals": 4,
+      "shots": 56
+    },
+    {
+      "name": "Vladislav Gavrikov",
+      "player_id": 8478882,
+      "team": "NYR",
+      "position": "Defenseman",
+      "goals": 3,
+      "shots": 51
+    },
+    {
+      "name": "Tony DeAngelo",
+      "player_id": 8477950,
+      "team": "NYI",
+      "position": "Defenseman",
+      "goals": 3,
+      "shots": 49
     },
     {
       "name": "Ian Moore",
       "player_id": 8482178,
       "team": "ANA",
-      "position": "Defensemen"
+      "position": "Defensemen",
+      "goals": 3,
+      "shots": 28
     },
     {
-      "name": "Stian Solberg",
-      "player_id": 8484859,
-      "team": "ANA",
-      "position": "Defensemen"
+      "name": "Noah Hanifin",
+      "player_id": 8478396,
+      "team": "VGK",
+      "position": "Defenseman",
+      "goals": 3,
+      "shots": 31
+    },
+    {
+      "name": "Rasmus Ristolainen",
+      "player_id": 8477499,
+      "team": "PHI",
+      "position": "Defenseman",
+      "goals": 3,
+      "shots": 24
+    },
+    {
+      "name": "Zack Ostapchuk",
+      "player_id": 8482859,
+      "team": "SJS",
+      "position": "Forward",
+      "goals": 3,
+      "shots": 26
+    },
+    {
+      "name": "Brayden McNabb",
+      "player_id": 8475188,
+      "team": "VGK",
+      "position": "Defenseman",
+      "goals": 1,
+      "shots": 37
+    },
+    {
+      "name": "Brent Burns",
+      "player_id": 8470613,
+      "team": "COL",
+      "position": "Defenseman",
+      "goals": 1,
+      "shots": 47
+    },
+    {
+      "name": "Noah Laba",
+      "player_id": 8483690,
+      "team": "NYR",
+      "position": "Forward",
+      "goals": 1,
+      "shots": 30
+    },
+    {
+      "name": "Oliver Bonk",
+      "player_id": 8484148,
+      "team": "PHI",
+      "position": "Defensemen",
+      "goals": 1,
+      "shots": 24
     },
     {
       "name": "Scott Morrow",
       "player_id": 8482666,
       "team": "NYR",
-      "position": "Defensemen"
+      "position": "Defensemen",
+      "goals": 1,
+      "shots": 32
     },
     {
-      "name": "Matt Rempe",
-      "player_id": 8482460,
-      "team": "NYR",
-      "position": "Forward"
+      "name": "Barclay Goodrow",
+      "player_id": 8476624,
+      "team": "SJS",
+      "position": "Forward",
+      "goals": 1,
+      "shots": 25
+    },
+    {
+      "name": "Zachary L'Heureux",
+      "player_id": 8482742,
+      "team": "COL",
+      "position": "Forward",
+      "goals": 0,
+      "shots": 7
     }
   ],
-  "scraped_at": "2026-12-16T02:16:48.436258",
-  "note": "Scraped from cache — source was unavailable"
+  "scraped_at": "2026-12-16T17:01:44.081828"
 }
