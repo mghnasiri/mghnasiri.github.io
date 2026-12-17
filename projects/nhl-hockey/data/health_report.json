@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T18:10:36.427484",
-  "today": "2026-12-16",
-  "real_games_today": 4,
+  "generated_at": "2026-12-17T15:42:12.178140",
+  "today": "2026-12-17",
+  "real_games_today": 8,
   "thresholds": {
     "min_team_coverage": 0.6,
     "min_predictions_if_games": 5,
@@ -15,15 +15,15 @@
       "checks": {
         "freshness": [
           "ok",
-          "date=2026-12-16"
+          "date=2026-12-17"
         ],
         "team_coverage": [
           "ok",
-          "100.0% of the Tims pool's 8 teams covered"
+          "100.0% of the Tims pool's 16 teams covered"
         ],
         "player_count": [
           "ok",
-          "42 predictions for 4 games"
+          "40 predictions for 7 games"
         ],
         "no_saturation": [
           "ok",
@@ -35,7 +35,7 @@
         ],
         "prob_max_sane": [
           "ok",
-          "top prob = 0.409"
+          "top prob = 0.400"
         ],
         "no_flat_ties": [
           "ok",
@@ -47,16 +47,16 @@
         ],
         "scheduled_games": [
           "ok",
-          "4 games scheduled, 42 predictions"
+          "8 games scheduled, 40 predictions"
         ]
       }
     },
     "direct_lr": {
-      "status": "ok",
+      "status": "fail",
       "checks": {
         "freshness": [
-          "ok",
-          "date=2026-12-16"
+          "fail",
+          "date=2026-12-16 (expected 2026-12-17) \u2014 workflow may have failed"
         ],
         "team_coverage": [
           "ok",
@@ -88,7 +88,7 @@
         ],
         "scheduled_games": [
           "ok",
-          "4 games scheduled, 42 predictions"
+          "8 games scheduled, 42 predictions"
         ]
       }
     },
@@ -97,15 +97,15 @@
       "checks": {
         "freshness": [
           "ok",
-          "date=2026-12-16"
+          "date=2026-12-17"
         ],
         "team_coverage": [
           "ok",
-          "100.0% of the Tims pool's 8 teams covered"
+          "100.0% of the Tims pool's 16 teams covered"
         ],
         "player_count": [
           "ok",
-          "42 predictions for 4 games"
+          "40 predictions for 8 games"
         ],
         "no_saturation": [
           "ok",
@@ -117,7 +117,7 @@
         ],
         "prob_max_sane": [
           "ok",
-          "top prob = 0.343"
+          "top prob = 0.434"
         ],
         "no_flat_ties": [
           "ok",
@@ -129,24 +129,24 @@
         ],
         "scheduled_games": [
           "ok",
-          "4 games scheduled, 42 predictions"
+          "8 games scheduled, 40 predictions"
         ]
       }
     },
     "market_odds": {
-      "status": "warn",
+      "status": "ok",
       "checks": {
         "freshness": [
           "ok",
-          "date=2026-12-16"
+          "date=2026-12-17"
         ],
         "team_coverage": [
           "ok",
-          "100.0% of the Tims pool's 8 teams covered"
+          "87.5% of the Tims pool's 16 teams covered"
         ],
         "player_count": [
           "ok",
-          "42 predictions for 4 games"
+          "36 predictions for 7 games"
         ],
         "no_saturation": [
           "ok",
@@ -157,20 +157,20 @@
           "no zero probabilities"
         ],
         "prob_max_sane": [
-          "warn",
-          "top prob = 0.564 (high but plausible)"
+          "ok",
+          "top prob = 0.470"
         ],
         "no_flat_ties": [
           "ok",
-          "max tie size = 2"
+          "max tie size = 1"
         ],
         "odds_credits": [
           "ok",
-          "312 credits left"
+          "298 credits left"
         ],
         "scheduled_games": [
           "ok",
-          "4 games scheduled, 42 predictions"
+          "8 games scheduled, 36 predictions"
         ]
       }
     },
@@ -179,15 +179,15 @@
       "checks": {
         "freshness": [
           "ok",
-          "date=2026-12-16"
+          "date=2026-12-17"
         ],
         "team_coverage": [
           "ok",
-          "100.0% of the Tims pool's 8 teams covered"
+          "100.0% of the Tims pool's 16 teams covered"
         ],
         "player_count": [
           "ok",
-          "42 predictions for 4 games"
+          "40 predictions for 8 games"
         ],
         "no_saturation": [
           "ok",
@@ -199,7 +199,7 @@
         ],
         "prob_max_sane": [
           "ok",
-          "top prob = 0.416"
+          "top prob = 0.345"
         ],
         "no_flat_ties": [
           "ok",
@@ -211,7 +211,7 @@
         ],
         "scheduled_games": [
           "ok",
-          "4 games scheduled, 42 predictions"
+          "8 games scheduled, 40 predictions"
         ]
       }
     },
@@ -220,15 +220,15 @@
       "checks": {
         "freshness": [
           "ok",
-          "date=2026-12-16"
+          "date=2026-12-17"
         ],
         "team_coverage": [
           "ok",
-          "100.0% of the Tims pool's 8 teams covered"
+          "100.0% of the Tims pool's 16 teams covered"
         ],
         "player_count": [
           "ok",
-          "42 predictions for 4 games"
+          "40 predictions for 8 games"
         ],
         "no_saturation": [
           "ok",
@@ -240,7 +240,7 @@
         ],
         "prob_max_sane": [
           "ok",
-          "top prob = 0.550"
+          "top prob = 0.531"
         ],
         "no_flat_ties": [
           "ok",
@@ -252,7 +252,7 @@
         ],
         "scheduled_games": [
           "ok",
-          "4 games scheduled, 42 predictions"
+          "8 games scheduled, 40 predictions"
         ]
       }
     },
@@ -261,15 +261,15 @@
       "checks": {
         "freshness": [
           "ok",
-          "date=2026-12-16"
+          "date=2026-12-17"
         ],
         "team_coverage": [
           "ok",
-          "100.0% of the Tims pool's 8 teams covered"
+          "100.0% of the Tims pool's 16 teams covered"
         ],
         "player_count": [
           "ok",
-          "42 predictions for 4 games"
+          "40 predictions for 8 games"
         ],
         "no_saturation": [
           "ok",
@@ -281,11 +281,11 @@
         ],
         "prob_max_sane": [
           "ok",
-          "top prob = 0.455"
+          "top prob = 0.393"
         ],
         "no_flat_ties": [
           "ok",
-          "max tie size = 1"
+          "max tie size = 2"
         ],
         "odds_credits": [
           "ok",
@@ -293,7 +293,7 @@
         ],
         "scheduled_games": [
           "ok",
-          "4 games scheduled, 42 predictions"
+          "8 games scheduled, 40 predictions"
         ]
       }
     },
@@ -302,15 +302,15 @@
       "checks": {
         "freshness": [
           "ok",
-          "date=2026-12-16"
+          "date=2026-12-17"
         ],
         "team_coverage": [
           "ok",
-          "100.0% of the Tims pool's 8 teams covered"
+          "100.0% of the Tims pool's 16 teams covered"
         ],
         "player_count": [
           "ok",
-          "42 predictions for 4 games"
+          "40 predictions for 8 games"
         ],
         "no_saturation": [
           "ok",
@@ -322,11 +322,11 @@
         ],
         "prob_max_sane": [
           "ok",
-          "top prob = 0.352"
+          "top prob = 0.429"
         ],
         "no_flat_ties": [
           "ok",
-          "max tie size = 1"
+          "max tie size = 2"
         ],
         "odds_credits": [
           "ok",
@@ -334,7 +334,7 @@
         ],
         "scheduled_games": [
           "ok",
-          "4 games scheduled, 42 predictions"
+          "8 games scheduled, 40 predictions"
         ]
       }
     },
@@ -343,15 +343,15 @@
       "checks": {
         "freshness": [
           "ok",
-          "date=2026-12-16"
+          "date=2026-12-17"
         ],
         "team_coverage": [
           "ok",
-          "100.0% of the Tims pool's 8 teams covered"
+          "100.0% of the Tims pool's 16 teams covered"
         ],
         "player_count": [
           "ok",
-          "42 predictions for 4 games"
+          "40 predictions for 8 games"
         ],
         "no_saturation": [
           "ok",
@@ -363,11 +363,11 @@
         ],
         "prob_max_sane": [
           "ok",
-          "top prob = 0.669 (model exempt \u2014 A/B control)"
+          "top prob = 0.678 (model exempt \u2014 A/B control)"
         ],
         "no_flat_ties": [
           "ok",
-          "max tie size = 1"
+          "max tie size = 2"
         ],
         "odds_credits": [
           "ok",
@@ -375,7 +375,7 @@
         ],
         "scheduled_games": [
           "ok",
-          "4 games scheduled, 42 predictions"
+          "8 games scheduled, 40 predictions"
         ]
       }
     }
