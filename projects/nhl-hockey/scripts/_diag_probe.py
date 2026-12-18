@@ -1,27 +1,42 @@
 import urllib.request, urllib.parse, urllib.error, json
 B="https://api.nhle.com/stats/rest/en"
 def q(s): return urllib.parse.quote(s)
+def S(*ps): return json.dumps([{"property":p,"direction":d} for p,d in ps],separators=(",",":"))
+D='gameDate<="2025-12-10 23:59:59" and gameDate>="2025-12-01"'
+D2='gameDate<="2025-12-10" and gameDate>="2025-12-01"'
+D3='gameTypeId=2 and gameDate<="2025-12-10 23:59:59" and gameDate>="2025-12-01"'
+SEAS='gameTypeId=2 and seasonId<=20252026 and seasonId>=20252026'
+s_pts=S(("points","DESC"),("gamesPlayed","ASC"),("playerId","ASC"))
+s_pts2=S(("points","DESC"),("goals","DESC"),("assists","DESC"),("playerId","ASC"))
+s_pid=S(("playerId","ASC"))
+s_toi=S(("timeOnIce","DESC"),("playerId","ASC"))
+s_g=S(("wins","DESC"),("savePct","DESC"),("playerId","ASC"))
+fe='gamesPlayed>=1'
+def u(rep,sort,exp,limit=50,fact=fe,game="true"):
+    x=f"{B}/{rep}?isAggregate=false&isGame={game}&sort={q(sort)}&start=0&limit={limit}"
+    if fact: x+=f"&factCayenneExp={q(fact)}"
+    return x+f"&cayenneExp={q(exp)}"
 V={
- "noexp_game": f"{B}/skater/summary?isAggregate=false&isGame=true&start=0&limit=5",
- "noexp_season": f"{B}/skater/summary?isAggregate=false&isGame=false&start=0&limit=5",
- "plain": f"{B}/skater/summary?limit=5",
- "plain_exp_season": f"{B}/skater/summary?limit=5&cayenneExp={q('seasonId=20252026')}",
- "plain_exp_season_gt": f"{B}/skater/summary?limit=5&cayenneExp={q('seasonId=20252026 and gameTypeId=2')}",
- "exp_gametype": f"{B}/skater/summary?isAggregate=false&isGame=true&limit=5&cayenneExp={q('gameTypeId=2')}",
- "exp_gameid": f"{B}/skater/summary?isAggregate=false&isGame=true&limit=50&cayenneExp={q('gameId=2025020500')}",
- "exp_player": f"{B}/skater/summary?isAggregate=false&isGame=true&limit=5&cayenneExp={q('playerId=8478402 and seasonId=20252026')}",
- "factCayenne": f"{B}/skater/summary?isAggregate=false&isGame=true&limit=5&factCayenneExp={q('gamesPlayed>=1')}&cayenneExp={q('gameDate<=\"2025-12-10\" and gameDate>=\"2025-12-01\"')}",
- "date_sort": f"{B}/skater/summary?isAggregate=false&isGame=true&sort={q('[{\"property\":\"points\",\"direction\":\"DESC\"}]')}&start=0&limit=5&factCayenneExp={q('gamesPlayed>=1')}&cayenneExp={q('gameDate<=\"2025-12-10 23:59:59\" and gameDate>=\"2025-12-01\" and gameTypeId=2')}",
- "fr_lang": f"https://api.nhle.com/stats/rest/fr/skater/summary?isAggregate=false&isGame=true&limit=5&cayenneExp={q('seasonId=20252026')}",
- "season_cfg": "https://api.nhle.com/stats/rest/en/season?limit=2",
- "web_score": "https://api-web.nhle.com/v1/score/2026-12-17",
- "web_box": "https://api-web.nhle.com/v1/gamecenter/2025020500/boxscore",
+ "pts_D": u("skater/summary",s_pts,D),
+ "pts2_D": u("skater/summary",s_pts2,D),
+ "pid_D": u("skater/summary",s_pid,D),
+ "pts_D2": u("skater/summary",s_pts,D2),
+ "pts_D3": u("skater/summary",s_pts,D3),
+ "pts_D_nofact": u("skater/summary",s_pts,D,fact=None),
+ "pts_D_lim100": u("skater/summary",s_pts,D,limit=100),
+ "pts_D_lim-1": u("skater/summary",s_pts,D,limit=-1),
+ "pts_D_lim1000": u("skater/summary",s_pts,D,limit=1000),
+ "pts_SEAS_game": u("skater/summary",s_pts,SEAS),
+ "pts_SEAS_agg": u("skater/summary",s_pts,SEAS,game="false"),
+ "toi_D": u("skater/timeonice",s_toi,D),
+ "toi_D_pts": u("skater/timeonice",s_pts,D),
+ "g_D": u("goalie/summary",s_g,D),
+ "g_D_pid": u("goalie/summary",s_pid,D),
 }
-for n,u in V.items():
+for n,x in V.items():
     try:
-        r=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=60)
-        b=r.read().decode(); d=json.loads(b)
-        if isinstance(d,dict) and "data" in d: print(n,r.status,"rows",len(d["data"]),"total",d.get("total"), json.dumps(d["data"][:1])[:300])
-        else: print(n,r.status,b[:300])
-    except urllib.error.HTTPError as e: print(n,e.code,e.read()[:300])
+        r=urllib.request.urlopen(urllib.request.Request(x,headers={"User-Agent":"Mozilla/5.0"}),timeout=60)
+        d=json.loads(r.read().decode())
+        print(n,r.status,"rows",len(d["data"]),"total",d.get("total"),json.dumps(d["data"][:1])[:250])
+    except urllib.error.HTTPError as e: print(n,e.code,e.read()[:200])
     except Exception as e: print(n,"EXC",e)
