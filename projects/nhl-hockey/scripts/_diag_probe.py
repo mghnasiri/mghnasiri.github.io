@@ -1,48 +1,39 @@
-import urllib.request, urllib.parse, urllib.error, json
+import urllib.request, urllib.parse, urllib.error, json, time
 B="https://api.nhle.com/stats/rest/en"
 def q(s): return urllib.parse.quote(s)
 def S(*ps): return json.dumps([{"property":p,"direction":d} for p,d in ps],separators=(",",":"))
-D='gameDate<="2025-12-10 23:59:59" and gameDate>="2025-12-01"'
-D2='gameDate<="2025-12-10" and gameDate>="2025-12-01"'
-D3='gameTypeId=2 and gameDate<="2025-12-10 23:59:59" and gameDate>="2025-12-01"'
-SEAS='gameTypeId=2 and seasonId<=20252026 and seasonId>=20252026'
-s_pts=S(("points","DESC"),("gamesPlayed","ASC"),("playerId","ASC"))
-s_pts2=S(("points","DESC"),("goals","DESC"),("assists","DESC"),("playerId","ASC"))
-s_pid=S(("playerId","ASC"))
-s_toi=S(("timeOnIce","DESC"),("playerId","ASC"))
-s_g=S(("wins","DESC"),("savePct","DESC"),("playerId","ASC"))
-fe='gamesPlayed>=1'
-def u(rep,sort,exp,limit=50,fact=fe,game="true"):
-    x=f"{B}/{rep}?isAggregate=false&isGame={game}&sort={q(sort)}&start=0&limit={limit}"
-    if fact: x+=f"&factCayenneExp={q(fact)}"
-    return x+f"&cayenneExp={q(exp)}"
-V={}
-D4='gameDate<="2025-12-10 23:59:59" and gameDate>="2025-12-01" and gameTypeId=2'
-D5='gameDate<="2025-12-30 23:59:59" and gameDate>="2025-12-01" and gameTypeId=2'
-D6='gameDate<="2026-05-30 23:59:59" and gameDate>="2026-05-01" and gameTypeId=3'
-D7='gameDate<="2026-08-30 23:59:59" and gameDate>="2026-08-01" and gameTypeId=2'
-s_toi2=S(("timeOnIce","DESC"),("playerId","ASC"))
-s_toi3=S(("timeOnIce","DESC"),("gamesPlayed","ASC"),("playerId","ASC"))
-s_g2=S(("wins","DESC"),("savePct","DESC"),("playerId","ASC"))
-s_g3=S(("wins","DESC"),("savePct","DESC"),("gamesPlayed","ASC"),("playerId","ASC"))
-for lim in (50,100,1000,-1,10000): V[f"D4_lim{lim}"]=u("skater/summary",s_pts,D4,limit=lim)
-V["D4_nofact"]=u("skater/summary",s_pts,D4,fact=None)
-V["D4_pid_sort"]=u("skater/summary",s_pid,D4)
-V["D5_lim-1"]=u("skater/summary",s_pts,D5,limit=-1)
-V["D5_lim10000"]=u("skater/summary",s_pts,D5,limit=10000)
-V["D6_po"]=u("skater/summary",s_pts,D6,limit=10000)
-V["D7_aug"]=u("skater/summary",s_pts,D7,limit=10000)
-V["toi_s2"]=u("skater/timeonice",s_toi2,D4)
-V["toi_s3"]=u("skater/timeonice",s_toi3,D4)
-V["toi_pts"]=u("skater/timeonice",s_pts,D4)
-V["g_s2"]=u("goalie/summary",s_g2,D4)
-V["g_s3"]=u("goalie/summary",s_g3,D4)
-V["g_pts"]=u("goalie/summary",s_pts,D4)
-V["start10000"]=u("skater/summary",s_pts,SEAS,limit=100).replace("start=0","start=10000")
+def u(rep,sort,exp,limit=100,start=0):
+    return f"{B}/{rep}?isAggregate=false&isGame=true&sort={q(sort)}&start={start}&limit={limit}&cayenneExp={q(exp)}"
+def get(x):
+    r=urllib.request.urlopen(urllib.request.Request(x,headers={"User-Agent":"Mozilla/5.0"}),timeout=60)
+    return json.loads(r.read().decode())
+def W(a,b,t=2): return f'gameDate<="{b} 23:59:59" and gameDate>="{a}" and gameTypeId={t}'
+pg=S(("playerId","ASC"),("gameId","ASC"))
+gp=S(("gameId","ASC"),("playerId","ASC"))
+V={
+ "sk_pg": u("skater/summary",pg,W("2025-12-01","2025-12-10")),
+ "sk_gp": u("skater/summary",gp,W("2025-12-01","2025-12-10")),
+ "toi_pg": u("skater/timeonice",pg,W("2025-12-01","2025-12-10")),
+ "g_pg": u("goalie/summary",pg,W("2025-12-01","2025-12-10")),
+ "lim200": u("skater/summary",pg,W("2025-12-01","2025-12-10"),limit=200),
+ "lim101": u("skater/summary",pg,W("2025-12-01","2025-12-10"),limit=101),
+ "aug": u("skater/summary",pg,W("2026-08-01","2026-08-30")),
+ "po": u("skater/summary",pg,W("2026-05-01","2026-05-30",3)),
+ "cur": u("skater/summary",pg,W("2026-12-01","2026-12-17")),
+}
 for n,x in V.items():
     try:
-        r=urllib.request.urlopen(urllib.request.Request(x,headers={"User-Agent":"Mozilla/5.0"}),timeout=60)
-        d=json.loads(r.read().decode())
-        print(n,r.status,"rows",len(d["data"]),"total",d.get("total"),json.dumps(d["data"][:1])[:250])
+        d=get(x); print(n,"200 rows",len(d["data"]),"total",d.get("total"))
     except urllib.error.HTTPError as e: print(n,e.code,e.read()[:200])
     except Exception as e: print(n,"EXC",e)
+# full paginated pull of a 30-day window, check completeness
+for rep in ("skater/summary","skater/timeonice","goalie/summary"):
+    t=time.time(); rows=[]; start=0
+    try:
+        while True:
+            d=get(u(rep,pg,W("2025-11-01","2025-11-30"),start=start))
+            rows+=d["data"]; start+=100
+            if start>=d["total"] or not d["data"]: break
+        keys={(r["playerId"],r["gameId"]) for r in rows}
+        print("FULL",rep,"rows",len(rows),"unique",len(keys),"total",d["total"],"secs",round(time.time()-t,1),"calls",start//100)
+    except urllib.error.HTTPError as e: print("FULL",rep,e.code,e.read()[:200],"at",start)
