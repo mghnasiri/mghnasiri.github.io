@@ -1,32 +1,27 @@
-import urllib.request, urllib.parse, urllib.error
+import urllib.request, urllib.parse, urllib.error, json
 B="https://api.nhle.com/stats/rest/en"
 def q(s): return urllib.parse.quote(s)
-exp_aug='gameDate>="2026-08-01" and gameDate<="2026-08-30" and (gameTypeId=2 or gameTypeId=3)'
-exp_dec='gameDate>="2026-12-01" and gameDate<="2026-12-10" and (gameTypeId=2 or gameTypeId=3)'
-exp_oct='gameDate>="2026-10-01" and gameDate<="2026-10-30" and (gameTypeId=2 or gameTypeId=3)'
-exp_old='gameDate>="2025-12-01" and gameDate<="2025-12-10" and (gameTypeId=2 or gameTypeId=3)'
-variants={
- "aug_lim-1": f"{B}/skater/summary?isAggregate=false&isGame=true&start=0&limit=-1&cayenneExp={q(exp_aug)}",
- "dec_lim-1": f"{B}/skater/summary?isAggregate=false&isGame=true&start=0&limit=-1&cayenneExp={q(exp_dec)}",
- "oct_lim-1": f"{B}/skater/summary?isAggregate=false&isGame=true&start=0&limit=-1&cayenneExp={q(exp_oct)}",
- "old_lim-1": f"{B}/skater/summary?isAggregate=false&isGame=true&start=0&limit=-1&cayenneExp={q(exp_old)}",
- "dec_lim100": f"{B}/skater/summary?isAggregate=false&isGame=true&start=0&limit=100&cayenneExp={q(exp_dec)}",
- "dec_lim1000": f"{B}/skater/summary?isAggregate=false&isGame=true&start=0&limit=1000&cayenneExp={q(exp_dec)}",
- "dec_lim10000": f"{B}/skater/summary?isAggregate=false&isGame=true&start=0&limit=10000&cayenneExp={q(exp_dec)}",
- "dec_lim-1_sort": f"{B}/skater/summary?isAggregate=false&isGame=true&sort={q('[{\"property\":\"gameId\",\"direction\":\"ASC\"}]')}&start=0&limit=-1&cayenneExp={q(exp_dec)}",
- "aug_lim100": f"{B}/skater/summary?isAggregate=false&isGame=true&start=0&limit=100&cayenneExp={q(exp_aug)}",
- "toi_dec_lim-1": f"{B}/skater/timeonice?isAggregate=false&isGame=true&start=0&limit=-1&cayenneExp={q(exp_dec)}",
- "goalie_dec_lim-1": f"{B}/goalie/summary?isAggregate=false&isGame=true&start=0&limit=-1&cayenneExp={q(exp_dec)}",
- "season_agg": f"{B}/skater/summary?isAggregate=false&isGame=false&cayenneExp=seasonId=20252026%20and%20gameTypeId=2&limit=-1",
+V={
+ "noexp_game": f"{B}/skater/summary?isAggregate=false&isGame=true&start=0&limit=5",
+ "noexp_season": f"{B}/skater/summary?isAggregate=false&isGame=false&start=0&limit=5",
+ "plain": f"{B}/skater/summary?limit=5",
+ "plain_exp_season": f"{B}/skater/summary?limit=5&cayenneExp={q('seasonId=20252026')}",
+ "plain_exp_season_gt": f"{B}/skater/summary?limit=5&cayenneExp={q('seasonId=20252026 and gameTypeId=2')}",
+ "exp_gametype": f"{B}/skater/summary?isAggregate=false&isGame=true&limit=5&cayenneExp={q('gameTypeId=2')}",
+ "exp_gameid": f"{B}/skater/summary?isAggregate=false&isGame=true&limit=50&cayenneExp={q('gameId=2025020500')}",
+ "exp_player": f"{B}/skater/summary?isAggregate=false&isGame=true&limit=5&cayenneExp={q('playerId=8478402 and seasonId=20252026')}",
+ "factCayenne": f"{B}/skater/summary?isAggregate=false&isGame=true&limit=5&factCayenneExp={q('gamesPlayed>=1')}&cayenneExp={q('gameDate<=\"2025-12-10\" and gameDate>=\"2025-12-01\"')}",
+ "date_sort": f"{B}/skater/summary?isAggregate=false&isGame=true&sort={q('[{\"property\":\"points\",\"direction\":\"DESC\"}]')}&start=0&limit=5&factCayenneExp={q('gamesPlayed>=1')}&cayenneExp={q('gameDate<=\"2025-12-10 23:59:59\" and gameDate>=\"2025-12-01\" and gameTypeId=2')}",
+ "fr_lang": f"https://api.nhle.com/stats/rest/fr/skater/summary?isAggregate=false&isGame=true&limit=5&cayenneExp={q('seasonId=20252026')}",
+ "season_cfg": "https://api.nhle.com/stats/rest/en/season?limit=2",
+ "web_score": "https://api-web.nhle.com/v1/score/2026-12-17",
+ "web_box": "https://api-web.nhle.com/v1/gamecenter/2025020500/boxscore",
 }
-for name,url in variants.items():
-    for ua in ["Mozilla/5.0"]:
-        try:
-            r=urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":ua}),timeout=60)
-            body=r.read().decode()
-            import json; d=json.loads(body)
-            print(name,r.status,"rows",len(d.get("data",[])),"total",d.get("total"))
-        except urllib.error.HTTPError as e:
-            print(name,e.code,e.read()[:400])
-        except Exception as e:
-            print(name,"EXC",e)
+for n,u in V.items():
+    try:
+        r=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=60)
+        b=r.read().decode(); d=json.loads(b)
+        if isinstance(d,dict) and "data" in d: print(n,r.status,"rows",len(d["data"]),"total",d.get("total"), json.dumps(d["data"][:1])[:300])
+        else: print(n,r.status,b[:300])
+    except urllib.error.HTTPError as e: print(n,e.code,e.read()[:300])
+    except Exception as e: print(n,"EXC",e)
