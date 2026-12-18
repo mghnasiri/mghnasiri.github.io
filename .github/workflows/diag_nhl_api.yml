@@ -1,0 +1,13 @@
+name: TEMP diag NHL stats API
+on:
+  push:
+    branches: [diag-nhl-api]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 projects/nhl-hockey/scripts/_diag_probe.py
