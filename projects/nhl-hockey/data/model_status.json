@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T07:26:39.164379",
+  "generated_at": "2026-12-18T07:01:08.365667",
   "rules": {
     "metric": "season group top-1 lift over a random pick from the same group, 90% day-bootstrap CI",
     "grace_tims_days": 10,
@@ -9,29 +9,130 @@
     "champion_rule": "the Telegram pick source (pick_policy.SOURCE_ORDER[0])"
   },
   "models": {
-    "monte_carlo": {
+    "blend": {
       "status": "active",
+      "total_days": 63,
+      "season_days": 30,
+      "last_graded": "2026-12-17",
+      "trailing_14_hit_rate": 33.8,
+      "trailing_14_sample_size": 14,
+      "trailing_30_hit_rate": 35.8,
+      "trailing_30_sample_size": 30,
+      "overall_hit_rate": 34.0,
+      "group_top1_rate": 30.7,
+      "group_top1_n": 150,
+      "group_top1_baseline": 23.9,
+      "group_top1_lift": 6.8,
+      "group_top1_lift_ci90": [
+        1.0,
+        12.8
+      ],
+      "season_tims_days": 60,
+      "season_lift": 4.3,
+      "season_lift_ci90": [
+        -1.0,
+        9.2
+      ]
+    },
+    "neural_v2": {
+      "status": "active",
+      "total_days": 110,
+      "season_days": 30,
+      "last_graded": "2026-12-17",
+      "trailing_14_hit_rate": 31.7,
+      "trailing_14_sample_size": 14,
+      "trailing_30_hit_rate": 33.8,
+      "trailing_30_sample_size": 30,
+      "overall_hit_rate": 29.8,
+      "group_top1_rate": 25.3,
+      "group_top1_n": 150,
+      "group_top1_baseline": 23.8,
+      "group_top1_lift": 1.5,
+      "group_top1_lift_ci90": [
+        -4.6,
+        7.6
+      ],
+      "season_tims_days": 70,
+      "season_lift": 2.2,
+      "season_lift_ci90": [
+        -2.8,
+        7.6
+      ]
+    },
+    "xg_v3": {
+      "status": "champion",
       "total_days": 155,
       "season_days": 30,
-      "last_graded": "2026-12-16",
+      "last_graded": "2026-12-17",
       "trailing_14_hit_rate": 32.4,
       "trailing_14_sample_size": 14,
-      "trailing_30_hit_rate": 37.1,
+      "trailing_30_hit_rate": 38.1,
       "trailing_30_sample_size": 30,
-      "overall_hit_rate": 28.8,
-      "group_top1_rate": 28.0,
+      "overall_hit_rate": 29.1,
+      "group_top1_rate": 24.7,
       "group_top1_n": 150,
-      "group_top1_baseline": 24.0,
-      "group_top1_lift": 4.0,
+      "group_top1_baseline": 23.8,
+      "group_top1_lift": 0.9,
       "group_top1_lift_ci90": [
-        -1.5,
-        9.6
+        -5.0,
+        6.5
+      ],
+      "season_tims_days": 70,
+      "season_lift": 0.8,
+      "season_lift_ci90": [
+        -3.7,
+        5.3
+      ],
+      "is_champion": true
+    },
+    "lineup_v1": {
+      "status": "active",
+      "total_days": 110,
+      "season_days": 30,
+      "last_graded": "2026-12-17",
+      "trailing_14_hit_rate": 33.8,
+      "trailing_14_sample_size": 14,
+      "trailing_30_hit_rate": 37.8,
+      "trailing_30_sample_size": 30,
+      "overall_hit_rate": 31.0,
+      "group_top1_rate": 25.3,
+      "group_top1_n": 150,
+      "group_top1_baseline": 23.8,
+      "group_top1_lift": 1.5,
+      "group_top1_lift_ci90": [
+        -3.9,
+        6.8
+      ],
+      "season_tims_days": 70,
+      "season_lift": 1.7,
+      "season_lift_ci90": [
+        -2.6,
+        6.1
+      ]
+    },
+    "market_odds": {
+      "status": "active",
+      "total_days": 120,
+      "season_days": 30,
+      "last_graded": "2026-12-17",
+      "trailing_14_hit_rate": 36.4,
+      "trailing_14_sample_size": 14,
+      "trailing_30_hit_rate": 36.7,
+      "trailing_30_sample_size": 30,
+      "overall_hit_rate": 30.2,
+      "group_top1_rate": 30.0,
+      "group_top1_n": 150,
+      "group_top1_baseline": 23.9,
+      "group_top1_lift": 6.1,
+      "group_top1_lift_ci90": [
+        -0.1,
+        12.2
       ],
       "season_tims_days": 69,
-      "season_lift": 2.5,
+      "season_lift": 4.0,
       "season_lift_ci90": [
-        -2.2,
-        7.0
+        -1.2,
+        9.2
       ]
     },
     "direct_lr": {
@@ -59,180 +160,79 @@
         10.3
       ]
     },
-    "lineup_v1": {
-      "status": "active",
-      "total_days": 109,
-      "season_days": 30,
-      "last_graded": "2026-12-16",
-      "trailing_14_hit_rate": 31.7,
-      "trailing_14_sample_size": 14,
-      "trailing_30_hit_rate": 37.5,
-      "trailing_30_sample_size": 30,
-      "overall_hit_rate": 30.9,
-      "group_top1_rate": 24.7,
-      "group_top1_n": 150,
-      "group_top1_baseline": 23.9,
-      "group_top1_lift": 0.7,
-      "group_top1_lift_ci90": [
-        -4.5,
-        6.0
-      ],
-      "season_tims_days": 69,
-      "season_lift": 1.6,
-      "season_lift_ci90": [
-        -2.7,
-        6.0
-      ]
-    },
-    "xg_v3_synthetic": {
-      "status": "active",
-      "total_days": 107,
-      "season_days": 30,
-      "last_graded": "2026-12-16",
-      "trailing_14_hit_rate": 35.3,
-      "trailing_14_sample_size": 14,
-      "trailing_30_hit_rate": 37.1,
-      "trailing_30_sample_size": 30,
-      "overall_hit_rate": 30.9,
-      "group_top1_rate": 28.0,
-      "group_top1_n": 150,
-      "group_top1_baseline": 23.9,
-      "group_top1_lift": 4.1,
-      "group_top1_lift_ci90": [
-        -1.6,
-        9.6
-      ],
-      "season_tims_days": 69,
-      "season_lift": 2.6,
-      "season_lift_ci90": [
-        -2.2,
-        7.3
-      ]
-    },
-    "xg_v3": {
-      "status": "champion",
-      "total_days": 154,
-      "season_days": 30,
-      "last_graded": "2026-12-16",
-      "trailing_14_hit_rate": 30.2,
-      "trailing_14_sample_size": 14,
-      "trailing_30_hit_rate": 37.8,
-      "trailing_30_sample_size": 30,
-      "overall_hit_rate": 29.0,
-      "group_top1_rate": 24.0,
-      "group_top1_n": 150,
-      "group_top1_baseline": 23.9,
-      "group_top1_lift": 0.1,
-      "group_top1_lift_ci90": [
-        -5.5,
-        5.6
-      ],
-      "season_tims_days": 69,
-      "season_lift": 0.7,
-      "season_lift_ci90": [
-        -4.0,
-        5.2
-      ],
-      "is_champion": true
-    },
     "neural_network": {
       "status": "active",
-      "total_days": 209,
+      "total_days": 210,
       "season_days": 30,
-      "last_graded": "2026-12-16",
-      "trailing_14_hit_rate": 34.3,
+      "last_graded": "2026-12-17",
+      "trailing_14_hit_rate": 37.2,
       "trailing_14_sample_size": 14,
-      "trailing_30_hit_rate": 38.4,
+      "trailing_30_hit_rate": 38.7,
       "trailing_30_sample_size": 30,
       "overall_hit_rate": 30.2,
       "group_top1_rate": 28.7,
       "group_top1_n": 150,
-      "group_top1_baseline": 23.8,
-      "group_top1_lift": 4.9,
+      "group_top1_baseline": 23.9,
+      "group_top1_lift": 4.8,
       "group_top1_lift_ci90": [
-        -1.1,
+        -1.0,
         10.6
       ],
-      "season_tims_days": 70,
-      "season_lift": 3.1,
+      "season_tims_days": 71,
+      "season_lift": 3.2,
       "season_lift_ci90": [
-        -1.6,
+        -1.5,
         8.0
       ]
     },
-    "market_odds": {
+    "monte_carlo": {
       "status": "active",
-      "total_days": 119,
+      "total_days": 156,
       "season_days": 30,
-      "last_graded": "2026-12-16",
-      "trailing_14_hit_rate": 34.3,
+      "last_graded": "2026-12-17",
+      "trailing_14_hit_rate": 35.3,
       "trailing_14_sample_size": 14,
-      "trailing_30_hit_rate": 36.0,
+      "trailing_30_hit_rate": 37.1,
       "trailing_30_sample_size": 30,
-      "overall_hit_rate": 30.1,
-      "group_top1_rate": 29.3,
+      "overall_hit_rate": 29.0,
+      "group_top1_rate": 28.7,
       "group_top1_n": 150,
       "group_top1_baseline": 23.9,
-      "group_top1_lift": 5.5,
+      "group_top1_lift": 4.8,
       "group_top1_lift_ci90": [
-        -0.7,
-        11.6
+        -0.9,
+        10.0
       ],
-      "season_tims_days": 68,
-      "season_lift": 4.0,
+      "season_tims_days": 70,
+      "season_lift": 2.6,
       "season_lift_ci90": [
-        -1.4,
-        9.3
+        -2.0,
+        7.1
       ]
     },
-    "neural_v2": {
+    "xg_v3_synthetic": {
       "status": "active",
-      "total_days": 109,
+      "total_days": 108,
       "season_days": 30,
-      "last_graded": "2026-12-16",
-      "trailing_14_hit_rate": 28.8,
+      "last_graded": "2026-12-17",
+      "trailing_14_hit_rate": 37.4,
       "trailing_14_sample_size": 14,
-      "trailing_30_hit_rate": 33.4,
+      "trailing_30_hit_rate": 37.1,
       "trailing_30_sample_size": 30,
-      "overall_hit_rate": 29.7,
-      "group_top1_rate": 24.7,
-      "group_top1_n": 150,
-      "group_top1_baseline": 23.9,
-      "group_top1_lift": 0.7,
-      "group_top1_lift_ci90": [
-        -5.3,
-        7.4
-      ],
-      "season_tims_days": 69,
-      "season_lift": 2.1,
-      "season_lift_ci90": [
-        -3.1,
-        7.6
-      ]
-    },
-    "blend": {
-      "status": "active",
-      "total_days": 62,
-      "season_days": 30,
-      "last_graded": "2026-12-16",
-      "trailing_14_hit_rate": 30.2,
-      "trailing_14_sample_size": 14,
-      "trailing_30_hit_rate": 34.4,
-      "trailing_30_sample_size": 30,
-      "overall_hit_rate": 33.6,
-      "group_top1_rate": 30.0,
+      "overall_hit_rate": 31.0,
+      "group_top1_rate": 27.3,
       "group_top1_n": 150,
       "group_top1_baseline": 23.8,
-      "group_top1_lift": 6.2,
+      "group_top1_lift": 3.5,
       "group_top1_lift_ci90": [
-        0.7,
-        11.9
+        -2.2,
+        9.5
       ],
-      "season_tims_days": 59,
-      "season_lift": 4.2,
+      "season_tims_days": 70,
+      "season_lift": 2.2,
       "season_lift_ci90": [
-        -1.3,
-        9.6
+        -2.5,
+        7.1
       ]
     }
   }
