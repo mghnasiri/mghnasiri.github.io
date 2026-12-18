@@ -1,9 +1,14 @@
 """
 Per-game history for every skater and goalie, from the NHL stats API.
 
-api.nhle.com/stats/rest returns one row per player-game (isGame=true) for a
-whole date range in a single call (limit=-1), so a season is ~36 calls (30-day
-windows x 3 reports) and the full history a couple of minutes. Completed seasons never change: they
+api.nhle.com/stats/rest returns one row per player-game (isGame=true). Since
+Dec 2026 it only accepts the query shape the NHL.com stats pages send: one
+gameTypeId per request, `gameDate<="end 23:59:59" and gameDate>="start" and
+gameTypeId=N` in that order, a sort, and pages of at most 100 rows (limit=-1
+and seasonId filters now answer 400 "Unsupported request"), and it stops
+counting at 10000 rows. So each 14-day window is paged 100 rows at a time,
+sorted by (playerId, gameId) so the pages never overlap or skip a row; the
+current season is a few hundred calls, about a minute. Completed seasons never change: they
 are cached in data/cache/history (kept between CI runs by actions/cache)
 and only the current season is fetched each run. Nothing here is
 committed; a day's history in git would add ~10MB to the repo daily.
@@ -12,6 +17,7 @@ committed; a day's history in git would add ~10MB to the repo daily.
 import json
 import os
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, timedelta
@@ -36,20 +42,51 @@ def season_of(d):
     return d.year if d.month >= 8 else d.year - 1
 
 
-def _get(report, start, end, attempts=6):
-    exp = (f'gameDate>="{start}" and gameDate<="{end}" '
-           f'and (gameTypeId=2 or gameTypeId=3)')
-    url = (f"{BASE}/{report}?isAggregate=false&isGame=true&start=0&limit=-1"
-           f"&cayenneExp={urllib.parse.quote(exp)}")
+PAGE = 100          # the API's largest accepted page
+WINDOW_DAYS = 14    # keeps every window far below the API's 10000-row cap
+ROW_CAP = 10000
+SORT = json.dumps([{"property": "playerId", "direction": "ASC"},
+                   {"property": "gameId", "direction": "ASC"}], separators=(",", ":"))
+
+
+def _get_page(url, what, attempts=6):
     for attempt in range(attempts):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=60) as resp:
-                return json.load(resp)["data"]
+                return json.load(resp)
+        except urllib.error.HTTPError as e:
+            body = e.read()[:200].decode("utf-8", "replace")
+            # A 400 is the API refusing the query shape; retrying won't help.
+            if e.code == 400 or attempt == attempts - 1:
+                raise RuntimeError(f"{what}: HTTP {e.code} {body}") from e
         except Exception as e:
             if attempt == attempts - 1:
-                raise RuntimeError(f"{report} {start}..{end}: {e}") from e
-            time.sleep(5 * (attempt + 1))
+                raise RuntimeError(f"{what}: {e}") from e
+        time.sleep(5 * (attempt + 1))
+
+
+def _get(report, start, end):
+    """Every player-game of `report` from `start` to `end` (ISO dates)."""
+    rows = []
+    for game_type in (2, 3):  # regular season, playoffs: one per request
+        exp = (f'gameDate<="{end} 23:59:59" and gameDate>="{start}" '
+               f'and gameTypeId={game_type}')
+        offset = 0
+        while True:
+            url = (f"{BASE}/{report}?isAggregate=false&isGame=true"
+                   f"&sort={urllib.parse.quote(SORT)}&start={offset}&limit={PAGE}"
+                   f"&cayenneExp={urllib.parse.quote(exp)}")
+            page = _get_page(url, f"{report} {start}..{end} type {game_type}")
+            total = page.get("total", 0)
+            if total >= ROW_CAP:
+                raise RuntimeError(f"{report} {start}..{end}: {total} rows hits the "
+                                   f"API cap; shorten WINDOW_DAYS")
+            rows += page["data"]
+            offset += PAGE
+            if offset >= total or not page["data"]:
+                break
+    return rows
 
 
 def _fetch_season(y0, until):
@@ -59,7 +96,7 @@ def _fetch_season(y0, until):
         rows = []
         d, stop = date(y0, 8, 1), min(date(y0 + 1, 7, 31), until)
         while d <= stop:
-            e = min(d + timedelta(days=29), stop)
+            e = min(d + timedelta(days=WINDOW_DAYS - 1), stop)
             rows += _get(report, d.isoformat(), e.isoformat())
             d = e + timedelta(days=1)
         frames[report] = pd.DataFrame(rows, columns=cols)
