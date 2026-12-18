@@ -10,4 +10,4 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 projects/nhl-hockey/scripts/_diag_probe.py
+      - run: pip install -q pandas && python3 projects/nhl-hockey/scripts/_diag_probe.py
