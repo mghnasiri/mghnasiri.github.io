@@ -1,7 +1,7 @@
 {
   "date": "2026-12-20",
   "source": "timnhlassist.com",
-  "players_count": 43,
+  "players_count": 42,
   "groups": {
     "1": [
       {
@@ -71,12 +71,6 @@
         "position": "Forward"
       },
       {
-        "name": "David Pastrnak",
-        "player_id": 8477956,
-        "team": "BOS",
-        "position": "Forward"
-      },
-      {
         "name": "Nazem Kadri",
         "player_id": 8475172,
         "team": "COL",
@@ -97,15 +91,15 @@
         "position": "Forward"
       },
       {
-        "name": "Matvei Michkov",
-        "player_id": 8484387,
-        "team": "PHI",
-        "position": "Forward"
-      },
-      {
         "name": "Artemi Panarin",
         "player_id": 8478550,
         "team": "LAK",
+        "position": "Forward"
+      },
+      {
+        "name": "Nikita Kucherov",
+        "player_id": 8476453,
+        "team": "TBL",
         "position": "Forward"
       },
       {
@@ -151,6 +145,12 @@
         "position": "Defenseman"
       },
       {
+        "name": "Jesper Boqvist",
+        "player_id": 8480003,
+        "team": "NJD",
+        "position": "Forward"
+      },
+      {
         "name": "Kaapo Kakko",
         "player_id": 8481554,
         "team": "SEA",
@@ -161,12 +161,6 @@
         "player_id": 8476392,
         "team": "WPG",
         "position": "Forward"
-      },
-      {
-        "name": "Charlie McAvoy",
-        "player_id": 8479325,
-        "team": "BOS",
-        "position": "Defenseman"
       },
       {
         "name": "Nico Myatovic",
@@ -189,10 +183,10 @@
         "position": "Defensemen"
       },
       {
-        "name": "Travis Sanheim",
-        "player_id": 8477948,
-        "team": "PHI",
-        "position": "Defenseman"
+        "name": "A.J. Greer",
+        "player_id": 8478421,
+        "team": "ANA",
+        "position": "Forward"
       },
       {
         "name": "Vladislav Gavrikov",
@@ -231,22 +225,22 @@
         "position": "Forward"
       },
       {
-        "name": "Jaroslav Chmelar",
-        "player_id": 8482877,
-        "team": "NYR",
-        "position": "Forward"
-      },
-      {
         "name": "Beck Malenstyn",
         "player_id": 8479359,
         "team": "BUF",
         "position": "Forward"
       },
       {
-        "name": "Frederic Brunet",
-        "player_id": 8483017,
-        "team": "BOS",
-        "position": "Defensemen"
+        "name": "Brent Burns",
+        "player_id": 8470613,
+        "team": "COL",
+        "position": "Defenseman"
+      },
+      {
+        "name": "Tyson Kozak",
+        "player_id": 8482896,
+        "team": "BUF",
+        "position": "Forward"
       },
       {
         "name": "Scott Sabourin",
@@ -358,14 +352,6 @@
       "shots": 76
     },
     {
-      "name": "David Pastrnak",
-      "player_id": 8477956,
-      "team": "BOS",
-      "position": "Forward",
-      "goals": 11,
-      "shots": 96
-    },
-    {
       "name": "Nazem Kadri",
       "player_id": 8475172,
       "team": "COL",
@@ -390,19 +376,19 @@
       "shots": 82
     },
     {
-      "name": "Matvei Michkov",
-      "player_id": 8484387,
-      "team": "PHI",
-      "position": "Forward",
-      "goals": 16,
-      "shots": 56
-    },
-    {
       "name": "Artemi Panarin",
       "player_id": 8478550,
       "team": "LAK",
       "position": "Forward",
       "goals": 13,
+      "shots": 87
+    },
+    {
+      "name": "Nikita Kucherov",
+      "player_id": 8476453,
+      "team": "TBL",
+      "position": "Forward",
+      "goals": 12,
       "shots": 87
     },
     {
@@ -462,6 +448,14 @@
       "shots": 98
     },
     {
+      "name": "Jesper Boqvist",
+      "player_id": 8480003,
+      "team": "NJD",
+      "position": "Forward",
+      "goals": 8,
+      "shots": 42
+    },
+    {
       "name": "Kaapo Kakko",
       "player_id": 8481554,
       "team": "SEA",
@@ -476,14 +470,6 @@
       "position": "Forward",
       "goals": 7,
       "shots": 35
-    },
-    {
-      "name": "Charlie McAvoy",
-      "player_id": 8479325,
-      "team": "BOS",
-      "position": "Defenseman",
-      "goals": 3,
-      "shots": 44
     },
     {
       "name": "Nico Myatovic",
@@ -510,12 +496,12 @@
       "shots": 31
     },
     {
-      "name": "Travis Sanheim",
-      "player_id": 8477948,
-      "team": "PHI",
-      "position": "Defenseman",
+      "name": "A.J. Greer",
+      "player_id": 8478421,
+      "team": "ANA",
+      "position": "Forward",
       "goals": 4,
-      "shots": 60
+      "shots": 31
     },
     {
       "name": "Vladislav Gavrikov",
@@ -566,14 +552,6 @@
       "shots": 22
     },
     {
-      "name": "Jaroslav Chmelar",
-      "player_id": 8482877,
-      "team": "NYR",
-      "position": "Forward",
-      "goals": 2,
-      "shots": 26
-    },
-    {
       "name": "Beck Malenstyn",
       "player_id": 8479359,
       "team": "BUF",
@@ -582,12 +560,20 @@
       "shots": 23
     },
     {
-      "name": "Frederic Brunet",
-      "player_id": 8483017,
-      "team": "BOS",
-      "position": "Defensemen",
+      "name": "Brent Burns",
+      "player_id": 8470613,
+      "team": "COL",
+      "position": "Defenseman",
       "goals": 1,
-      "shots": 19
+      "shots": 49
+    },
+    {
+      "name": "Tyson Kozak",
+      "player_id": 8482896,
+      "team": "BUF",
+      "position": "Forward",
+      "goals": 1,
+      "shots": 9
     },
     {
       "name": "Scott Sabourin",
@@ -614,5 +600,5 @@
       "shots": 19
     }
   ],
-  "scraped_at": "2026-12-20T10:37:47.527688"
+  "scraped_at": "2026-12-20T13:08:14.195779"
 }
