@@ -68,7 +68,7 @@
       "game_type": 2
     }
   ],
-  "players_count": 43,
+  "players_count": 42,
   "predictions": [
     {
       "player_id": 8477934,
@@ -330,43 +330,6 @@
       "tims_rank": 7
     },
     {
-      "player_id": 8477956,
-      "name": "David Pastrnak",
-      "position": "R",
-      "team": "BOS",
-      "games_played": 29,
-      "season_goals": 11,
-      "season_shots": 96,
-      "season_assists": 24,
-      "season_points": 35,
-      "pp_goals": 3,
-      "pp_points": 12,
-      "avg_toi_minutes": 19.6,
-      "recent_toi_minutes": 17.3,
-      "avg_goals": 0.3793,
-      "avg_shots": 3.31,
-      "shooting_pct": 0.1146,
-      "last5_goals": 0,
-      "last5_shots": 8,
-      "last5_games": 5,
-      "recent_gpg": 0.0,
-      "prior_games": 0,
-      "opponent": "PHI",
-      "is_home": true,
-      "game_id": 2026020576,
-      "matchup": "BOS vs PHI",
-      "tims_group": "1",
-      "goal_probability": 0.3419,
-      "raw_goal_probability": 0.8305,
-      "player_xg": 0.4184,
-      "expected_shots": 3.53,
-      "avg_shot_xg": 0.0847,
-      "xg_source": "real",
-      "known_in_embedding": true,
-      "rank": 12,
-      "tims_rank": 8
-    },
-    {
       "player_id": 8479337,
       "name": "Alex DeBrincat",
       "position": "R",
@@ -401,7 +364,7 @@
       "xg_source": "real",
       "known_in_embedding": true,
       "rank": 14,
-      "tims_rank": 9
+      "tims_rank": 8
     },
     {
       "player_id": 8477404,
@@ -438,7 +401,7 @@
       "xg_source": "real",
       "known_in_embedding": true,
       "rank": 16,
-      "tims_rank": 10
+      "tims_rank": 9
     },
     {
       "player_id": 8475172,
@@ -474,8 +437,8 @@
       "avg_shot_xg": 0.0861,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 18,
-      "tims_rank": 11
+      "rank": 19,
+      "tims_rank": 10
     },
     {
       "player_id": 8483445,
@@ -512,7 +475,7 @@
       "xg_source": "real",
       "known_in_embedding": true,
       "rank": 20,
-      "tims_rank": 12
+      "tims_rank": 11
     },
     {
       "player_id": 8478550,
@@ -549,6 +512,43 @@
       "xg_source": "real",
       "known_in_embedding": true,
       "rank": 21,
+      "tims_rank": 12
+    },
+    {
+      "player_id": 8476453,
+      "name": "Nikita Kucherov",
+      "position": "R",
+      "team": "TBL",
+      "games_played": 28,
+      "season_goals": 12,
+      "season_shots": 87,
+      "season_assists": 25,
+      "season_points": 37,
+      "pp_goals": 5,
+      "pp_points": 13,
+      "avg_toi_minutes": 20.7,
+      "recent_toi_minutes": 19.6,
+      "avg_goals": 0.4286,
+      "avg_shots": 3.11,
+      "shooting_pct": 0.1379,
+      "last5_goals": 2,
+      "last5_shots": 16,
+      "last5_games": 5,
+      "recent_gpg": 0.4,
+      "prior_games": 0,
+      "opponent": "DET",
+      "is_home": false,
+      "game_id": 2026020578,
+      "matchup": "TBL @ DET",
+      "tims_group": "2",
+      "goal_probability": 0.2993,
+      "raw_goal_probability": 0.789,
+      "player_xg": 0.3557,
+      "expected_shots": 3.13,
+      "avg_shot_xg": 0.0812,
+      "xg_source": "real",
+      "known_in_embedding": true,
+      "rank": 24,
       "tims_rank": 13
     },
     {
@@ -585,7 +585,7 @@
       "avg_shot_xg": 0.0967,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 24,
+      "rank": 25,
       "tims_rank": 14
     },
     {
@@ -848,43 +848,6 @@
       "tims_rank": 21
     },
     {
-      "player_id": 8484387,
-      "name": "Matvei Michkov",
-      "position": "R",
-      "team": "PHI",
-      "games_played": 35,
-      "season_goals": 16,
-      "season_shots": 56,
-      "season_assists": 11,
-      "season_points": 27,
-      "pp_goals": 6,
-      "pp_points": 9,
-      "avg_toi_minutes": 16.3,
-      "recent_toi_minutes": 16.6,
-      "avg_goals": 0.4571,
-      "avg_shots": 1.6,
-      "shooting_pct": 0.2857,
-      "last5_goals": 3,
-      "last5_shots": 12,
-      "last5_games": 5,
-      "recent_gpg": 0.6,
-      "prior_games": 0,
-      "opponent": "BOS",
-      "is_home": false,
-      "game_id": 2026020576,
-      "matchup": "PHI @ BOS",
-      "tims_group": "2",
-      "goal_probability": 0.1777,
-      "raw_goal_probability": 0.5592,
-      "player_xg": 0.1956,
-      "expected_shots": 1.6,
-      "avg_shot_xg": 0.0876,
-      "xg_source": "real",
-      "known_in_embedding": true,
-      "rank": 103,
-      "tims_rank": 22
-    },
-    {
       "player_id": 8475798,
       "name": "Mikael Granlund",
       "position": "C",
@@ -919,7 +882,7 @@
       "xg_source": "real",
       "known_in_embedding": true,
       "rank": 124,
-      "tims_rank": 23
+      "tims_rank": 22
     },
     {
       "player_id": 8485388,
@@ -955,44 +918,81 @@
       "avg_shot_xg": 0.0909,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 129,
-      "tims_rank": 24
+      "rank": 130,
+      "tims_rank": 23
     },
     {
-      "player_id": 8477948,
-      "name": "Travis Sanheim",
-      "position": "D",
-      "team": "PHI",
-      "games_played": 37,
+      "player_id": 8478421,
+      "name": "A.J. Greer",
+      "position": "L",
+      "team": "ANA",
+      "games_played": 20,
       "season_goals": 4,
-      "season_shots": 60,
-      "season_assists": 8,
-      "season_points": 12,
+      "season_shots": 31,
+      "season_assists": 3,
+      "season_points": 7,
       "pp_goals": 0,
-      "pp_points": 1,
-      "avg_toi_minutes": 24.3,
-      "recent_toi_minutes": 24.2,
-      "avg_goals": 0.1081,
-      "avg_shots": 1.62,
-      "shooting_pct": 0.0667,
+      "pp_points": 0,
+      "avg_toi_minutes": 12.1,
+      "recent_toi_minutes": 11.6,
+      "avg_goals": 0.2,
+      "avg_shots": 1.55,
+      "shooting_pct": 0.129,
       "last5_goals": 0,
-      "last5_shots": 8,
+      "last5_shots": 5,
       "last5_games": 5,
       "recent_gpg": 0.0,
       "prior_games": 0,
-      "opponent": "BOS",
+      "opponent": "EDM",
       "is_home": false,
-      "game_id": 2026020576,
-      "matchup": "PHI @ BOS",
+      "game_id": 2026020583,
+      "matchup": "ANA @ EDM",
       "tims_group": "3",
-      "goal_probability": 0.1173,
-      "raw_goal_probability": 0.4369,
-      "player_xg": 0.1247,
-      "expected_shots": 1.62,
-      "avg_shot_xg": 0.0551,
+      "goal_probability": 0.1542,
+      "raw_goal_probability": 0.4906,
+      "player_xg": 0.1675,
+      "expected_shots": 1.33,
+      "avg_shot_xg": 0.0897,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 178,
+      "rank": 137,
+      "tims_rank": 24
+    },
+    {
+      "player_id": 8480003,
+      "name": "Jesper Boqvist",
+      "position": "C",
+      "team": "NJD",
+      "games_played": 34,
+      "season_goals": 8,
+      "season_shots": 42,
+      "season_assists": 7,
+      "season_points": 15,
+      "pp_goals": 0,
+      "pp_points": 1,
+      "avg_toi_minutes": 11.4,
+      "recent_toi_minutes": 10.5,
+      "avg_goals": 0.2353,
+      "avg_shots": 1.24,
+      "shooting_pct": 0.1905,
+      "last5_goals": 0,
+      "last5_shots": 5,
+      "last5_games": 5,
+      "recent_gpg": 0.0,
+      "prior_games": 0,
+      "opponent": "NSH",
+      "is_home": true,
+      "game_id": 2026020581,
+      "matchup": "NJD vs NSH",
+      "tims_group": "2",
+      "goal_probability": 0.1425,
+      "raw_goal_probability": 0.4672,
+      "player_xg": 0.1538,
+      "expected_shots": 1.26,
+      "avg_shot_xg": 0.0875,
+      "xg_source": "real",
+      "known_in_embedding": true,
+      "rank": 149,
       "tims_rank": 25
     },
     {
@@ -1029,7 +1029,7 @@
       "avg_shot_xg": 0.078,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 185,
+      "rank": 187,
       "tims_rank": 26
     },
     {
@@ -1066,45 +1066,8 @@
       "avg_shot_xg": 0.0808,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 191,
+      "rank": 192,
       "tims_rank": 27
-    },
-    {
-      "player_id": 8479325,
-      "name": "Charlie McAvoy",
-      "position": "D",
-      "team": "BOS",
-      "games_played": 29,
-      "season_goals": 3,
-      "season_shots": 44,
-      "season_assists": 18,
-      "season_points": 21,
-      "pp_goals": 2,
-      "pp_points": 9,
-      "avg_toi_minutes": 24.6,
-      "recent_toi_minutes": 24.8,
-      "avg_goals": 0.1034,
-      "avg_shots": 1.52,
-      "shooting_pct": 0.0682,
-      "last5_goals": 2,
-      "last5_shots": 7,
-      "last5_games": 5,
-      "recent_gpg": 0.4,
-      "prior_games": 0,
-      "opponent": "PHI",
-      "is_home": true,
-      "game_id": 2026020576,
-      "matchup": "BOS vs PHI",
-      "tims_group": "2",
-      "goal_probability": 0.0949,
-      "raw_goal_probability": 0.4095,
-      "player_xg": 0.0997,
-      "expected_shots": 1.62,
-      "avg_shot_xg": 0.044,
-      "xg_source": "real",
-      "known_in_embedding": true,
-      "rank": 217,
-      "tims_rank": 28
     },
     {
       "player_id": 8484859,
@@ -1140,8 +1103,8 @@
       "avg_shot_xg": 0.0389,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 224,
-      "tims_rank": 29
+      "rank": 225,
+      "tims_rank": 28
     },
     {
       "player_id": 8483570,
@@ -1177,8 +1140,8 @@
       "avg_shot_xg": 0.0994,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 226,
-      "tims_rank": 30
+      "rank": 227,
+      "tims_rank": 29
     },
     {
       "player_id": 8482803,
@@ -1215,7 +1178,7 @@
       "xg_source": "real",
       "known_in_embedding": true,
       "rank": 245,
-      "tims_rank": 31
+      "tims_rank": 30
     },
     {
       "player_id": 8476392,
@@ -1251,8 +1214,8 @@
       "avg_shot_xg": 0.0724,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 246,
-      "tims_rank": 32
+      "rank": 247,
+      "tims_rank": 31
     },
     {
       "player_id": 8482802,
@@ -1288,45 +1251,8 @@
       "avg_shot_xg": 0.0642,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 247,
-      "tims_rank": 33
-    },
-    {
-      "player_id": 8482877,
-      "name": "Jaroslav Chmelar",
-      "position": "R",
-      "team": "NYR",
-      "games_played": 28,
-      "season_goals": 2,
-      "season_shots": 26,
-      "season_assists": 2,
-      "season_points": 4,
-      "pp_goals": 0,
-      "pp_points": 0,
-      "avg_toi_minutes": 10.3,
-      "recent_toi_minutes": 13.0,
-      "avg_goals": 0.0714,
-      "avg_shots": 0.93,
-      "shooting_pct": 0.0769,
-      "last5_goals": 0,
-      "last5_shots": 6,
-      "last5_games": 5,
-      "recent_gpg": 0.0,
-      "prior_games": 0,
-      "opponent": "NYI",
-      "is_home": false,
-      "game_id": 2026020582,
-      "matchup": "NYR @ NYI",
-      "tims_group": "3",
-      "goal_probability": 0.0829,
-      "raw_goal_probability": 0.3177,
-      "player_xg": 0.0865,
-      "expected_shots": 0.85,
-      "avg_shot_xg": 0.0726,
-      "xg_source": "real",
-      "known_in_embedding": true,
       "rank": 248,
-      "tims_rank": 34
+      "tims_rank": 32
     },
     {
       "player_id": 8484201,
@@ -1362,8 +1288,8 @@
       "avg_shot_xg": 0.0864,
       "xg_source": "position_prior",
       "known_in_embedding": true,
-      "rank": 257,
-      "tims_rank": 35
+      "rank": 258,
+      "tims_rank": 33
     },
     {
       "player_id": 8478882,
@@ -1399,8 +1325,8 @@
       "avg_shot_xg": 0.0386,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 269,
-      "tims_rank": 36
+      "rank": 270,
+      "tims_rank": 34
     },
     {
       "player_id": 8479359,
@@ -1436,45 +1362,8 @@
       "avg_shot_xg": 0.067,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 277,
-      "tims_rank": 37
-    },
-    {
-      "player_id": 8483017,
-      "name": "Frederic Brunet",
-      "position": "D",
-      "team": "BOS",
-      "games_played": 20,
-      "season_goals": 1,
-      "season_shots": 19,
-      "season_assists": 7,
-      "season_points": 8,
-      "pp_goals": 1,
-      "pp_points": 2,
-      "avg_toi_minutes": 16.9,
-      "recent_toi_minutes": 18.1,
-      "avg_goals": 0.05,
-      "avg_shots": 0.95,
-      "shooting_pct": 0.0526,
-      "last5_goals": 0,
-      "last5_shots": 7,
-      "last5_games": 5,
-      "recent_gpg": 0.0,
-      "prior_games": 0,
-      "opponent": "PHI",
-      "is_home": true,
-      "game_id": 2026020576,
-      "matchup": "BOS vs PHI",
-      "tims_group": "3",
-      "goal_probability": 0.064,
-      "raw_goal_probability": 0.2913,
-      "player_xg": 0.0662,
-      "expected_shots": 1.01,
-      "avg_shot_xg": 0.0467,
-      "xg_source": "real",
-      "known_in_embedding": true,
-      "rank": 283,
-      "tims_rank": 38
+      "rank": 278,
+      "tims_rank": 35
     },
     {
       "player_id": 8480840,
@@ -1510,8 +1399,8 @@
       "avg_shot_xg": 0.0605,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 286,
-      "tims_rank": 39
+      "rank": 287,
+      "tims_rank": 36
     },
     {
       "player_id": 8475218,
@@ -1547,8 +1436,45 @@
       "avg_shot_xg": 0.0217,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 289,
-      "tims_rank": 40
+      "rank": 290,
+      "tims_rank": 37
+    },
+    {
+      "player_id": 8470613,
+      "name": "Brent Burns",
+      "position": "D",
+      "team": "COL",
+      "games_played": 35,
+      "season_goals": 1,
+      "season_shots": 49,
+      "season_assists": 9,
+      "season_points": 10,
+      "pp_goals": 0,
+      "pp_points": 0,
+      "avg_toi_minutes": 15.9,
+      "recent_toi_minutes": 14.6,
+      "avg_goals": 0.0286,
+      "avg_shots": 1.4,
+      "shooting_pct": 0.0204,
+      "last5_goals": 0,
+      "last5_shots": 8,
+      "last5_games": 5,
+      "recent_gpg": 0.0,
+      "prior_games": 0,
+      "opponent": "SEA",
+      "is_home": true,
+      "game_id": 2026020584,
+      "matchup": "COL vs SEA",
+      "tims_group": "3",
+      "goal_probability": 0.059,
+      "raw_goal_probability": 0.306,
+      "player_xg": 0.0608,
+      "expected_shots": 1.69,
+      "avg_shot_xg": 0.0256,
+      "xg_source": "real",
+      "known_in_embedding": true,
+      "rank": 294,
+      "tims_rank": 38
     },
     {
       "player_id": 8476278,
@@ -1584,8 +1510,8 @@
       "avg_shot_xg": 0.0394,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 303,
-      "tims_rank": 41
+      "rank": 304,
+      "tims_rank": 39
     },
     {
       "player_id": 8477149,
@@ -1621,8 +1547,8 @@
       "avg_shot_xg": 0.0641,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 308,
-      "tims_rank": 42
+      "rank": 309,
+      "tims_rank": 40
     },
     {
       "player_id": 8481605,
@@ -1658,8 +1584,45 @@
       "avg_shot_xg": 0.0517,
       "xg_source": "real",
       "known_in_embedding": true,
-      "rank": 313,
-      "tims_rank": 43
+      "rank": 314,
+      "tims_rank": 41
+    },
+    {
+      "player_id": 8482896,
+      "name": "Tyson Kozak",
+      "position": "C",
+      "team": "BUF",
+      "games_played": 20,
+      "season_goals": 1,
+      "season_shots": 9,
+      "season_assists": 3,
+      "season_points": 4,
+      "pp_goals": 0,
+      "pp_points": 0,
+      "avg_toi_minutes": 10.6,
+      "recent_toi_minutes": 9.7,
+      "avg_goals": 0.05,
+      "avg_shots": 0.45,
+      "shooting_pct": 0.1111,
+      "last5_goals": 0,
+      "last5_shots": 2,
+      "last5_games": 5,
+      "recent_gpg": 0.0,
+      "prior_games": 0,
+      "opponent": "LAK",
+      "is_home": true,
+      "game_id": 2026020579,
+      "matchup": "BUF vs LAK",
+      "tims_group": "3",
+      "goal_probability": 0.0458,
+      "raw_goal_probability": 0.1907,
+      "player_xg": 0.0469,
+      "expected_shots": 0.5,
+      "avg_shot_xg": 0.0675,
+      "xg_source": "real",
+      "known_in_embedding": true,
+      "rank": 320,
+      "tims_rank": 42
     }
   ],
   "tims_mode": true,
@@ -1716,14 +1679,6 @@
       },
       {
         "rank_in_group": 7,
-        "player_id": 8477956,
-        "name": "David Pastrnak",
-        "team": "BOS",
-        "goal_probability": 0.3419,
-        "matchup": "BOS vs PHI"
-      },
-      {
-        "rank_in_group": 8,
         "player_id": 8477404,
         "name": "Jake Guentzel",
         "team": "TBL",
@@ -1731,7 +1686,7 @@
         "matchup": "TBL @ DET"
       },
       {
-        "rank_in_group": 9,
+        "rank_in_group": 8,
         "player_id": 8475172,
         "name": "Nazem Kadri",
         "team": "COL",
@@ -1739,7 +1694,7 @@
         "matchup": "COL vs SEA"
       },
       {
-        "rank_in_group": 10,
+        "rank_in_group": 9,
         "player_id": 8483445,
         "name": "Cutter Gauthier",
         "team": "ANA",
@@ -1747,7 +1702,7 @@
         "matchup": "ANA @ EDM"
       },
       {
-        "rank_in_group": 11,
+        "rank_in_group": 10,
         "player_id": 8475754,
         "name": "Brock Nelson",
         "team": "COL",
@@ -1755,7 +1710,7 @@
         "matchup": "COL vs SEA"
       },
       {
-        "rank_in_group": 12,
+        "rank_in_group": 11,
         "player_id": 8482097,
         "name": "Jack Quinn",
         "team": "BUF",
@@ -1763,7 +1718,7 @@
         "matchup": "BUF vs LAK"
       },
       {
-        "rank_in_group": 13,
+        "rank_in_group": 12,
         "player_id": 8478420,
         "name": "Mikko Rantanen",
         "team": "DAL",
@@ -1798,6 +1753,14 @@
       },
       {
         "rank_in_group": 4,
+        "player_id": 8476453,
+        "name": "Nikita Kucherov",
+        "team": "TBL",
+        "goal_probability": 0.2993,
+        "matchup": "TBL @ DET"
+      },
+      {
+        "rank_in_group": 5,
         "player_id": 8480069,
         "name": "Cale Makar",
         "team": "COL",
@@ -1805,7 +1768,7 @@
         "matchup": "COL vs SEA"
       },
       {
-        "rank_in_group": 5,
+        "rank_in_group": 6,
         "player_id": 8480039,
         "name": "Martin Necas",
         "team": "COL",
@@ -1813,7 +1776,7 @@
         "matchup": "COL vs SEA"
       },
       {
-        "rank_in_group": 6,
+        "rank_in_group": 7,
         "player_id": 8474564,
         "name": "Steven Stamkos",
         "team": "NSH",
@@ -1821,7 +1784,7 @@
         "matchup": "NSH @ NJD"
       },
       {
-        "rank_in_group": 7,
+        "rank_in_group": 8,
         "player_id": 8478038,
         "name": "Devon Toews",
         "team": "COL",
@@ -1829,20 +1792,12 @@
         "matchup": "COL vs SEA"
       },
       {
-        "rank_in_group": 8,
+        "rank_in_group": 9,
         "player_id": 8476455,
         "name": "Gabriel Landeskog",
         "team": "COL",
         "goal_probability": 0.178,
         "matchup": "COL vs SEA"
-      },
-      {
-        "rank_in_group": 9,
-        "player_id": 8484387,
-        "name": "Matvei Michkov",
-        "team": "PHI",
-        "goal_probability": 0.1777,
-        "matchup": "PHI @ BOS"
       },
       {
         "rank_in_group": 10,
@@ -1862,19 +1817,19 @@
       },
       {
         "rank_in_group": 12,
+        "player_id": 8480003,
+        "name": "Jesper Boqvist",
+        "team": "NJD",
+        "goal_probability": 0.1425,
+        "matchup": "NJD vs NSH"
+      },
+      {
+        "rank_in_group": 13,
         "player_id": 8481554,
         "name": "Kaapo Kakko",
         "team": "SEA",
         "goal_probability": 0.1119,
         "matchup": "SEA @ COL"
-      },
-      {
-        "rank_in_group": 13,
-        "player_id": 8479325,
-        "name": "Charlie McAvoy",
-        "team": "BOS",
-        "goal_probability": 0.0949,
-        "matchup": "BOS vs PHI"
       },
       {
         "rank_in_group": 14,
@@ -1896,11 +1851,11 @@
     "3": [
       {
         "rank_in_group": 1,
-        "player_id": 8477948,
-        "name": "Travis Sanheim",
-        "team": "PHI",
-        "goal_probability": 0.1173,
-        "matchup": "PHI @ BOS"
+        "player_id": 8478421,
+        "name": "A.J. Greer",
+        "team": "ANA",
+        "goal_probability": 0.1542,
+        "matchup": "ANA @ EDM"
       },
       {
         "rank_in_group": 2,
@@ -1944,14 +1899,6 @@
       },
       {
         "rank_in_group": 7,
-        "player_id": 8482877,
-        "name": "Jaroslav Chmelar",
-        "team": "NYR",
-        "goal_probability": 0.0829,
-        "matchup": "NYR @ NYI"
-      },
-      {
-        "rank_in_group": 8,
         "player_id": 8478882,
         "name": "Vladislav Gavrikov",
         "team": "NYR",
@@ -1959,7 +1906,7 @@
         "matchup": "NYR @ NYI"
       },
       {
-        "rank_in_group": 9,
+        "rank_in_group": 8,
         "player_id": 8479359,
         "name": "Beck Malenstyn",
         "team": "BUF",
@@ -1967,15 +1914,7 @@
         "matchup": "BUF vs LAK"
       },
       {
-        "rank_in_group": 10,
-        "player_id": 8483017,
-        "name": "Frederic Brunet",
-        "team": "BOS",
-        "goal_probability": 0.064,
-        "matchup": "BOS vs PHI"
-      },
-      {
-        "rank_in_group": 11,
+        "rank_in_group": 9,
         "player_id": 8480840,
         "name": "Oskar Bäck",
         "team": "DAL",
@@ -1983,7 +1922,7 @@
         "matchup": "DAL @ WPG"
       },
       {
-        "rank_in_group": 12,
+        "rank_in_group": 10,
         "player_id": 8475218,
         "name": "Mattias Ekholm",
         "team": "EDM",
@@ -1991,7 +1930,15 @@
         "matchup": "EDM vs ANA"
       },
       {
-        "rank_in_group": 13,
+        "rank_in_group": 11,
+        "player_id": 8470613,
+        "name": "Brent Burns",
+        "team": "COL",
+        "goal_probability": 0.059,
+        "matchup": "COL vs SEA"
+      },
+      {
+        "rank_in_group": 12,
         "player_id": 8476278,
         "name": "Colin Blackwell",
         "team": "DAL",
@@ -1999,7 +1946,7 @@
         "matchup": "DAL @ WPG"
       },
       {
-        "rank_in_group": 14,
+        "rank_in_group": 13,
         "player_id": 8477149,
         "name": "Scott Sabourin",
         "team": "TBL",
@@ -2007,12 +1954,20 @@
         "matchup": "TBL @ DET"
       },
       {
-        "rank_in_group": 15,
+        "rank_in_group": 14,
         "player_id": 8481605,
         "name": "Jackson LaCombe",
         "team": "ANA",
         "goal_probability": 0.0492,
         "matchup": "ANA @ EDM"
+      },
+      {
+        "rank_in_group": 15,
+        "player_id": 8482896,
+        "name": "Tyson Kozak",
+        "team": "BUF",
+        "goal_probability": 0.0458,
+        "matchup": "BUF vs LAK"
       }
     ]
   },
@@ -2023,5 +1978,5 @@
     "pos_weight_undone": 13.600781440734863,
     "attempts_per_sog": 1.4
   },
-  "generated_at": "2026-12-20T10:22:27.582403"
+  "generated_at": "2026-12-20T13:22:26.267975"
 }
