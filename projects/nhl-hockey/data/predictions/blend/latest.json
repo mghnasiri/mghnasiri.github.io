@@ -2,7 +2,7 @@
   "date": "2026-12-21",
   "model": "blend",
   "model_display_name": "Blend v1",
-  "generated_at": "2026-12-21T14:52:04.626995",
+  "generated_at": "2026-12-21T17:39:52.552396",
   "games_count": 5,
   "games": [
     {
@@ -41,7 +41,7 @@
       "game_type": 2
     }
   ],
-  "players_count": 32,
+  "players_count": 38,
   "predictions": [
     {
       "player_id": 8482699,
@@ -53,9 +53,9 @@
       "is_home": false,
       "season_goals": 10,
       "last5_goals": 2,
-      "goal_probability": 0.3468,
-      "blend_score": 1.446,
-      "blend_models": 3,
+      "goal_probability": 0.3566,
+      "blend_score": 1.5157,
+      "blend_models": 4,
       "tims_group": "1",
       "rank": 1
     },
@@ -69,11 +69,27 @@
       "is_home": false,
       "season_goals": 11,
       "last5_goals": 1,
-      "goal_probability": 0.3256,
-      "blend_score": 0.3659,
-      "blend_models": 3,
+      "goal_probability": 0.3299,
+      "blend_score": 0.2824,
+      "blend_models": 4,
       "tims_group": "1",
       "rank": 2
+    },
+    {
+      "player_id": 8479343,
+      "name": "Clayton Keller",
+      "team": "UTA",
+      "position": "R",
+      "opponent": "VAN",
+      "matchup": "UTA @ VAN",
+      "is_home": false,
+      "season_goals": 8,
+      "last5_goals": 0,
+      "goal_probability": 0.3225,
+      "blend_score": 0.5282,
+      "blend_models": 4,
+      "tims_group": "1",
+      "rank": 3
     },
     {
       "player_id": 8477933,
@@ -89,22 +105,6 @@
       "blend_score": 1.051,
       "blend_models": 3,
       "tims_group": "1",
-      "rank": 3
-    },
-    {
-      "player_id": 8479343,
-      "name": "Clayton Keller",
-      "team": "UTA",
-      "position": "R",
-      "opponent": "VAN",
-      "matchup": "UTA @ VAN",
-      "is_home": false,
-      "season_goals": 8,
-      "last5_goals": 0,
-      "goal_probability": 0.3123,
-      "blend_score": 0.5452,
-      "blend_models": 3,
-      "tims_group": "1",
       "rank": 4
     },
     {
@@ -117,9 +117,9 @@
       "is_home": false,
       "season_goals": 14,
       "last5_goals": 3,
-      "goal_probability": 0.3045,
-      "blend_score": 1.6638,
-      "blend_models": 3,
+      "goal_probability": 0.3032,
+      "blend_score": 1.4467,
+      "blend_models": 4,
       "tims_group": "2",
       "rank": 5
     },
@@ -133,9 +133,9 @@
       "is_home": false,
       "season_goals": 19,
       "last5_goals": 3,
-      "goal_probability": 0.2834,
-      "blend_score": 0.1019,
-      "blend_models": 3,
+      "goal_probability": 0.298,
+      "blend_score": 0.0973,
+      "blend_models": 4,
       "tims_group": "1",
       "rank": 6
     },
@@ -156,6 +156,22 @@
       "rank": 7
     },
     {
+      "player_id": 8482720,
+      "name": "Matthew Knies",
+      "team": "CBJ",
+      "position": "L",
+      "opponent": "PHI",
+      "matchup": "CBJ @ PHI",
+      "is_home": false,
+      "season_goals": 10,
+      "last5_goals": 2,
+      "goal_probability": 0.2544,
+      "blend_score": 0.8607,
+      "blend_models": 4,
+      "tims_group": "2",
+      "rank": 8
+    },
+    {
       "player_id": 8477409,
       "name": "Carter Verhaeghe",
       "team": "FLA",
@@ -166,10 +182,42 @@
       "season_goals": 14,
       "last5_goals": 2,
       "goal_probability": 0.2539,
-      "blend_score": 1.1997,
+      "blend_score": 1.1361,
       "blend_models": 3,
       "tims_group": "2",
-      "rank": 8
+      "rank": 9
+    },
+    {
+      "player_id": 8480830,
+      "name": "Andrei Svechnikov",
+      "team": "CAR",
+      "position": "R",
+      "opponent": "VGK",
+      "matchup": "CAR @ VGK",
+      "is_home": false,
+      "season_goals": 15,
+      "last5_goals": 1,
+      "goal_probability": 0.2503,
+      "blend_score": -0.7818,
+      "blend_models": 4,
+      "tims_group": "1",
+      "rank": 10
+    },
+    {
+      "player_id": 8484387,
+      "name": "Matvei Michkov",
+      "team": "PHI",
+      "position": "R",
+      "opponent": "CBJ",
+      "matchup": "PHI vs CBJ",
+      "is_home": true,
+      "season_goals": 16,
+      "last5_goals": 2,
+      "goal_probability": 0.2422,
+      "blend_score": 0.6662,
+      "blend_models": 4,
+      "tims_group": "2",
+      "rank": 11
     },
     {
       "player_id": 8479314,
@@ -182,10 +230,26 @@
       "season_goals": 9,
       "last5_goals": 2,
       "goal_probability": 0.2418,
-      "blend_score": 1.0905,
+      "blend_score": 1.0164,
       "blend_models": 3,
       "tims_group": "2",
-      "rank": 9
+      "rank": 12
+    },
+    {
+      "player_id": 8478444,
+      "name": "Brock Boeser",
+      "team": "VAN",
+      "position": "R",
+      "opponent": "UTA",
+      "matchup": "VAN vs UTA",
+      "is_home": true,
+      "season_goals": 8,
+      "last5_goals": 0,
+      "goal_probability": 0.2342,
+      "blend_score": -1.4067,
+      "blend_models": 4,
+      "tims_group": "1",
+      "rank": 13
     },
     {
       "player_id": 8483516,
@@ -198,58 +262,10 @@
       "season_goals": 20,
       "last5_goals": 2,
       "goal_probability": 0.2329,
-      "blend_score": 0.9177,
+      "blend_score": 0.8307,
       "blend_models": 3,
       "tims_group": "2",
-      "rank": 10
-    },
-    {
-      "player_id": 8480830,
-      "name": "Andrei Svechnikov",
-      "team": "CAR",
-      "position": "R",
-      "opponent": "VGK",
-      "matchup": "CAR @ VGK",
-      "is_home": false,
-      "season_goals": 15,
-      "last5_goals": 1,
-      "goal_probability": 0.2255,
-      "blend_score": -0.9492,
-      "blend_models": 3,
-      "tims_group": "1",
-      "rank": 11
-    },
-    {
-      "player_id": 8478444,
-      "name": "Brock Boeser",
-      "team": "VAN",
-      "position": "R",
-      "opponent": "UTA",
-      "matchup": "VAN vs UTA",
-      "is_home": true,
-      "season_goals": 8,
-      "last5_goals": 0,
-      "goal_probability": 0.2159,
-      "blend_score": -1.2347,
-      "blend_models": 3,
-      "tims_group": "1",
-      "rank": 12
-    },
-    {
-      "player_id": 8475913,
-      "name": "Mark Stone",
-      "team": "VGK",
-      "position": "R",
-      "opponent": "CAR",
-      "matchup": "VGK vs CAR",
-      "is_home": true,
-      "season_goals": 13,
-      "last5_goals": 2,
-      "goal_probability": 0.1882,
-      "blend_score": 0.2049,
-      "blend_models": 3,
-      "tims_group": "2",
-      "rank": 13
+      "rank": 14
     },
     {
       "player_id": 8478403,
@@ -261,11 +277,43 @@
       "is_home": true,
       "season_goals": 13,
       "last5_goals": 0,
-      "goal_probability": 0.1863,
-      "blend_score": -1.3998,
-      "blend_models": 3,
+      "goal_probability": 0.2188,
+      "blend_score": -1.0787,
+      "blend_models": 4,
       "tims_group": "1",
-      "rank": 14
+      "rank": 15
+    },
+    {
+      "player_id": 8478483,
+      "name": "Mitchell Marner",
+      "team": "VGK",
+      "position": "R",
+      "opponent": "CAR",
+      "matchup": "VGK vs CAR",
+      "is_home": true,
+      "season_goals": 7,
+      "last5_goals": 2,
+      "goal_probability": 0.2155,
+      "blend_score": 0.4853,
+      "blend_models": 4,
+      "tims_group": "2",
+      "rank": 16
+    },
+    {
+      "player_id": 8475913,
+      "name": "Mark Stone",
+      "team": "VGK",
+      "position": "R",
+      "opponent": "CAR",
+      "matchup": "VGK vs CAR",
+      "is_home": true,
+      "season_goals": 13,
+      "last5_goals": 2,
+      "goal_probability": 0.2125,
+      "blend_score": 0.2703,
+      "blend_models": 4,
+      "tims_group": "2",
+      "rank": 17
     },
     {
       "player_id": 8480220,
@@ -277,11 +325,11 @@
       "is_home": true,
       "season_goals": 7,
       "last5_goals": 2,
-      "goal_probability": 0.1442,
-      "blend_score": -0.2718,
-      "blend_models": 3,
+      "goal_probability": 0.1522,
+      "blend_score": -0.4358,
+      "blend_models": 4,
       "tims_group": "2",
-      "rank": 15
+      "rank": 18
     },
     {
       "player_id": 8481580,
@@ -294,10 +342,10 @@
       "season_goals": 4,
       "last5_goals": 1,
       "goal_probability": 0.1357,
-      "blend_score": -0.3308,
+      "blend_score": -0.4958,
       "blend_models": 3,
       "tims_group": "2",
-      "rank": 16
+      "rank": 19
     },
     {
       "player_id": 8482705,
@@ -309,27 +357,11 @@
       "is_home": false,
       "season_goals": 7,
       "last5_goals": 2,
-      "goal_probability": 0.1233,
-      "blend_score": -0.5077,
-      "blend_models": 3,
+      "goal_probability": 0.1293,
+      "blend_score": -0.7295,
+      "blend_models": 4,
       "tims_group": "2",
-      "rank": 17
-    },
-    {
-      "player_id": 8480336,
-      "name": "Sean Walker",
-      "team": "CAR",
-      "position": "D",
-      "opponent": "VGK",
-      "matchup": "CAR @ VGK",
-      "is_home": false,
-      "season_goals": 8,
-      "last5_goals": 1,
-      "goal_probability": 0.1053,
-      "blend_score": -0.6344,
-      "blend_models": 3,
-      "tims_group": "2",
-      "rank": 18
+      "rank": 20
     },
     {
       "player_id": 8483432,
@@ -341,11 +373,27 @@
       "is_home": false,
       "season_goals": 6,
       "last5_goals": 3,
-      "goal_probability": 0.1016,
-      "blend_score": -0.9846,
-      "blend_models": 3,
+      "goal_probability": 0.1269,
+      "blend_score": -0.8351,
+      "blend_models": 4,
       "tims_group": "2",
-      "rank": 19
+      "rank": 21
+    },
+    {
+      "player_id": 8480336,
+      "name": "Sean Walker",
+      "team": "CAR",
+      "position": "D",
+      "opponent": "VGK",
+      "matchup": "CAR @ VGK",
+      "is_home": false,
+      "season_goals": 8,
+      "last5_goals": 1,
+      "goal_probability": 0.1061,
+      "blend_score": -1.0067,
+      "blend_models": 4,
+      "tims_group": "2",
+      "rank": 22
     },
     {
       "player_id": 8477447,
@@ -357,58 +405,10 @@
       "is_home": true,
       "season_goals": 5,
       "last5_goals": 1,
-      "goal_probability": 0.0938,
-      "blend_score": -0.9618,
-      "blend_models": 3,
+      "goal_probability": 0.1002,
+      "blend_score": -1.2044,
+      "blend_models": 4,
       "tims_group": "2",
-      "rank": 20
-    },
-    {
-      "player_id": 8485469,
-      "name": "Jack Williams",
-      "team": "CBJ",
-      "position": "C",
-      "opponent": "PHI",
-      "matchup": "CBJ @ PHI",
-      "is_home": false,
-      "season_goals": 0,
-      "last5_goals": 0,
-      "goal_probability": 0.0898,
-      "blend_score": 0.9746,
-      "blend_models": 3,
-      "tims_group": "3",
-      "rank": 21
-    },
-    {
-      "player_id": 8478500,
-      "name": "Ivan Provorov",
-      "team": "CBJ",
-      "position": "D",
-      "opponent": "PHI",
-      "matchup": "CBJ @ PHI",
-      "is_home": false,
-      "season_goals": 2,
-      "last5_goals": 0,
-      "goal_probability": 0.0876,
-      "blend_score": 1.2715,
-      "blend_models": 3,
-      "tims_group": "3",
-      "rank": 22
-    },
-    {
-      "player_id": 8477346,
-      "name": "MacKenzie Weegar",
-      "team": "UTA",
-      "position": "D",
-      "opponent": "VAN",
-      "matchup": "UTA @ VAN",
-      "is_home": false,
-      "season_goals": 2,
-      "last5_goals": 0,
-      "goal_probability": 0.087,
-      "blend_score": 1.3998,
-      "blend_models": 3,
-      "tims_group": "3",
       "rank": 23
     },
     {
@@ -421,11 +421,75 @@
       "is_home": false,
       "season_goals": 1,
       "last5_goals": 0,
-      "goal_probability": 0.0781,
-      "blend_score": -1.3854,
-      "blend_models": 3,
+      "goal_probability": 0.0944,
+      "blend_score": -1.3832,
+      "blend_models": 4,
       "tims_group": "2",
       "rank": 24
+    },
+    {
+      "player_id": 8485469,
+      "name": "Jack Williams",
+      "team": "CBJ",
+      "position": "C",
+      "opponent": "PHI",
+      "matchup": "CBJ @ PHI",
+      "is_home": false,
+      "season_goals": 0,
+      "last5_goals": 0,
+      "goal_probability": 0.0941,
+      "blend_score": 1.0354,
+      "blend_models": 4,
+      "tims_group": "3",
+      "rank": 25
+    },
+    {
+      "player_id": 8478500,
+      "name": "Ivan Provorov",
+      "team": "CBJ",
+      "position": "D",
+      "opponent": "PHI",
+      "matchup": "CBJ @ PHI",
+      "is_home": false,
+      "season_goals": 2,
+      "last5_goals": 0,
+      "goal_probability": 0.0926,
+      "blend_score": 1.3081,
+      "blend_models": 4,
+      "tims_group": "3",
+      "rank": 26
+    },
+    {
+      "player_id": 8477346,
+      "name": "MacKenzie Weegar",
+      "team": "UTA",
+      "position": "D",
+      "opponent": "VAN",
+      "matchup": "UTA @ VAN",
+      "is_home": false,
+      "season_goals": 2,
+      "last5_goals": 0,
+      "goal_probability": 0.0891,
+      "blend_score": 0.9565,
+      "blend_models": 4,
+      "tims_group": "3",
+      "rank": 27
+    },
+    {
+      "player_id": 8476923,
+      "name": "Damon Severson",
+      "team": "CBJ",
+      "position": "D",
+      "opponent": "PHI",
+      "matchup": "CBJ @ PHI",
+      "is_home": false,
+      "season_goals": 5,
+      "last5_goals": 2,
+      "goal_probability": 0.0859,
+      "blend_score": 0.6633,
+      "blend_models": 4,
+      "tims_group": "3",
+      "rank": 28
     },
     {
       "player_id": 8481163,
@@ -437,11 +501,11 @@
       "is_home": true,
       "season_goals": 0,
       "last5_goals": 0,
-      "goal_probability": 0.0741,
-      "blend_score": 0.331,
-      "blend_models": 3,
+      "goal_probability": 0.079,
+      "blend_score": 0.0884,
+      "blend_models": 4,
       "tims_group": "3",
-      "rank": 25
+      "rank": 29
     },
     {
       "player_id": 8483553,
@@ -453,11 +517,43 @@
       "is_home": true,
       "season_goals": 1,
       "last5_goals": 0,
-      "goal_probability": 0.0738,
-      "blend_score": 0.3872,
-      "blend_models": 3,
+      "goal_probability": 0.078,
+      "blend_score": 0.0002,
+      "blend_models": 4,
       "tims_group": "3",
-      "rank": 26
+      "rank": 30
+    },
+    {
+      "player_id": 8480817,
+      "name": "K'Andre Miller",
+      "team": "CAR",
+      "position": "D",
+      "opponent": "VGK",
+      "matchup": "CAR @ VGK",
+      "is_home": false,
+      "season_goals": 2,
+      "last5_goals": 1,
+      "goal_probability": 0.0747,
+      "blend_score": 0.0066,
+      "blend_models": 4,
+      "tims_group": "3",
+      "rank": 31
+    },
+    {
+      "player_id": 8478507,
+      "name": "John Marino",
+      "team": "UTA",
+      "position": "D",
+      "opponent": "VAN",
+      "matchup": "UTA @ VAN",
+      "is_home": false,
+      "season_goals": 4,
+      "last5_goals": 2,
+      "goal_probability": 0.0674,
+      "blend_score": -0.4852,
+      "blend_models": 4,
+      "tims_group": "3",
+      "rank": 32
     },
     {
       "player_id": 8482733,
@@ -470,26 +566,10 @@
       "season_goals": 2,
       "last5_goals": 0,
       "goal_probability": 0.0625,
-      "blend_score": -0.0201,
+      "blend_score": -0.1533,
       "blend_models": 3,
       "tims_group": "3",
-      "rank": 27
-    },
-    {
-      "player_id": 8478507,
-      "name": "John Marino",
-      "team": "UTA",
-      "position": "D",
-      "opponent": "VAN",
-      "matchup": "UTA @ VAN",
-      "is_home": false,
-      "season_goals": 4,
-      "last5_goals": 2,
-      "goal_probability": 0.0617,
-      "blend_score": -0.0212,
-      "blend_models": 3,
-      "tims_group": "3",
-      "rank": 28
+      "rank": 33
     },
     {
       "player_id": 8480806,
@@ -501,11 +581,27 @@
       "is_home": false,
       "season_goals": 2,
       "last5_goals": 1,
-      "goal_probability": 0.0503,
-      "blend_score": -0.5488,
+      "goal_probability": 0.0603,
+      "blend_score": -0.3818,
+      "blend_models": 4,
+      "tims_group": "3",
+      "rank": 34
+    },
+    {
+      "player_id": 8478055,
+      "name": "Gustav Forsling",
+      "team": "FLA",
+      "position": "D",
+      "opponent": "STL",
+      "matchup": "FLA vs STL",
+      "is_home": true,
+      "season_goals": 3,
+      "last5_goals": 1,
+      "goal_probability": 0.0576,
+      "blend_score": 0.2942,
       "blend_models": 3,
       "tims_group": "3",
-      "rank": 29
+      "rank": 35
     },
     {
       "player_id": 8477527,
@@ -518,10 +614,10 @@
       "season_goals": 1,
       "last5_goals": 1,
       "goal_probability": 0.0483,
-      "blend_score": -0.9686,
+      "blend_score": -1.1814,
       "blend_models": 3,
       "tims_group": "3",
-      "rank": 30
+      "rank": 36
     },
     {
       "player_id": 8475343,
@@ -533,11 +629,11 @@
       "is_home": true,
       "season_goals": 2,
       "last5_goals": 1,
-      "goal_probability": 0.0375,
-      "blend_score": -1.3789,
-      "blend_models": 3,
+      "goal_probability": 0.0482,
+      "blend_score": -1.1501,
+      "blend_models": 4,
       "tims_group": "3",
-      "rank": 31
+      "rank": 37
     },
     {
       "player_id": 8477903,
@@ -550,10 +646,10 @@
       "season_goals": 0,
       "last5_goals": 0,
       "goal_probability": 0.037,
-      "blend_score": -1.4265,
+      "blend_score": -1.6813,
       "blend_models": 3,
       "tims_group": "3",
-      "rank": 32
+      "rank": 38
     }
   ],
   "tims_mode": true,
@@ -565,7 +661,7 @@
         "player_id": 8482699,
         "name": "Dylan Guenther",
         "team": "UTA",
-        "goal_probability": 0.3468,
+        "goal_probability": 0.3566,
         "matchup": "UTA @ VAN"
       },
       {
@@ -581,7 +677,7 @@
         "player_id": 8479343,
         "name": "Clayton Keller",
         "team": "UTA",
-        "goal_probability": 0.3123,
+        "goal_probability": 0.3225,
         "matchup": "UTA @ VAN"
       },
       {
@@ -589,7 +685,7 @@
         "player_id": 8477951,
         "name": "Nick Schmaltz",
         "team": "UTA",
-        "goal_probability": 0.3256,
+        "goal_probability": 0.3299,
         "matchup": "UTA @ VAN"
       },
       {
@@ -597,7 +693,7 @@
         "player_id": 8478427,
         "name": "Sebastian Aho",
         "team": "CAR",
-        "goal_probability": 0.2834,
+        "goal_probability": 0.298,
         "matchup": "CAR @ VGK"
       },
       {
@@ -613,24 +709,24 @@
         "player_id": 8480830,
         "name": "Andrei Svechnikov",
         "team": "CAR",
-        "goal_probability": 0.2255,
+        "goal_probability": 0.2503,
         "matchup": "CAR @ VGK"
       },
       {
         "rank_in_group": 8,
-        "player_id": 8478444,
-        "name": "Brock Boeser",
-        "team": "VAN",
-        "goal_probability": 0.2159,
-        "matchup": "VAN vs UTA"
-      },
-      {
-        "rank_in_group": 9,
         "player_id": 8478403,
         "name": "Jack Eichel",
         "team": "VGK",
-        "goal_probability": 0.1863,
+        "goal_probability": 0.2188,
         "matchup": "VGK vs CAR"
+      },
+      {
+        "rank_in_group": 9,
+        "player_id": 8478444,
+        "name": "Brock Boeser",
+        "team": "VAN",
+        "goal_probability": 0.2342,
+        "matchup": "VAN vs UTA"
       }
     ],
     "2": [
@@ -639,7 +735,7 @@
         "player_id": 8482809,
         "name": "Jackson Blake",
         "team": "CAR",
-        "goal_probability": 0.3045,
+        "goal_probability": 0.3032,
         "matchup": "CAR @ VGK"
       },
       {
@@ -660,6 +756,14 @@
       },
       {
         "rank_in_group": 4,
+        "player_id": 8482720,
+        "name": "Matthew Knies",
+        "team": "CBJ",
+        "goal_probability": 0.2544,
+        "matchup": "CBJ @ PHI"
+      },
+      {
+        "rank_in_group": 5,
         "player_id": 8483516,
         "name": "Jimmy Snuggerud",
         "team": "STL",
@@ -667,23 +771,39 @@
         "matchup": "STL @ FLA"
       },
       {
-        "rank_in_group": 5,
-        "player_id": 8475913,
-        "name": "Mark Stone",
-        "team": "VGK",
-        "goal_probability": 0.1882,
-        "matchup": "VGK vs CAR"
-      },
-      {
         "rank_in_group": 6,
-        "player_id": 8480220,
-        "name": "Noah Cates",
+        "player_id": 8484387,
+        "name": "Matvei Michkov",
         "team": "PHI",
-        "goal_probability": 0.1442,
+        "goal_probability": 0.2422,
         "matchup": "PHI vs CBJ"
       },
       {
         "rank_in_group": 7,
+        "player_id": 8478483,
+        "name": "Mitchell Marner",
+        "team": "VGK",
+        "goal_probability": 0.2155,
+        "matchup": "VGK vs CAR"
+      },
+      {
+        "rank_in_group": 8,
+        "player_id": 8475913,
+        "name": "Mark Stone",
+        "team": "VGK",
+        "goal_probability": 0.2125,
+        "matchup": "VGK vs CAR"
+      },
+      {
+        "rank_in_group": 9,
+        "player_id": 8480220,
+        "name": "Noah Cates",
+        "team": "PHI",
+        "goal_probability": 0.1522,
+        "matchup": "PHI vs CBJ"
+      },
+      {
+        "rank_in_group": 10,
         "player_id": 8481580,
         "name": "Connor McMichael",
         "team": "STL",
@@ -691,89 +811,113 @@
         "matchup": "STL @ FLA"
       },
       {
-        "rank_in_group": 8,
+        "rank_in_group": 11,
         "player_id": 8482705,
         "name": "Cole Sillinger",
         "team": "CBJ",
-        "goal_probability": 0.1233,
-        "matchup": "CBJ @ PHI"
-      },
-      {
-        "rank_in_group": 9,
-        "player_id": 8480336,
-        "name": "Sean Walker",
-        "team": "CAR",
-        "goal_probability": 0.1053,
-        "matchup": "CAR @ VGK"
-      },
-      {
-        "rank_in_group": 10,
-        "player_id": 8477447,
-        "name": "Shea Theodore",
-        "team": "VGK",
-        "goal_probability": 0.0938,
-        "matchup": "VGK vs CAR"
-      },
-      {
-        "rank_in_group": 11,
-        "player_id": 8483432,
-        "name": "Luca Del Bel Belluz",
-        "team": "CBJ",
-        "goal_probability": 0.1016,
+        "goal_probability": 0.1293,
         "matchup": "CBJ @ PHI"
       },
       {
         "rank_in_group": 12,
+        "player_id": 8483432,
+        "name": "Luca Del Bel Belluz",
+        "team": "CBJ",
+        "goal_probability": 0.1269,
+        "matchup": "CBJ @ PHI"
+      },
+      {
+        "rank_in_group": 13,
+        "player_id": 8480336,
+        "name": "Sean Walker",
+        "team": "CAR",
+        "goal_probability": 0.1061,
+        "matchup": "CAR @ VGK"
+      },
+      {
+        "rank_in_group": 14,
+        "player_id": 8477447,
+        "name": "Shea Theodore",
+        "team": "VGK",
+        "goal_probability": 0.1002,
+        "matchup": "VGK vs CAR"
+      },
+      {
+        "rank_in_group": 15,
         "player_id": 8481716,
         "name": "Dmitri Voronkov",
         "team": "CBJ",
-        "goal_probability": 0.0781,
+        "goal_probability": 0.0944,
         "matchup": "CBJ @ PHI"
       }
     ],
     "3": [
       {
         "rank_in_group": 1,
-        "player_id": 8477346,
-        "name": "MacKenzie Weegar",
-        "team": "UTA",
-        "goal_probability": 0.087,
-        "matchup": "UTA @ VAN"
-      },
-      {
-        "rank_in_group": 2,
         "player_id": 8478500,
         "name": "Ivan Provorov",
         "team": "CBJ",
-        "goal_probability": 0.0876,
+        "goal_probability": 0.0926,
+        "matchup": "CBJ @ PHI"
+      },
+      {
+        "rank_in_group": 2,
+        "player_id": 8485469,
+        "name": "Jack Williams",
+        "team": "CBJ",
+        "goal_probability": 0.0941,
         "matchup": "CBJ @ PHI"
       },
       {
         "rank_in_group": 3,
-        "player_id": 8485469,
-        "name": "Jack Williams",
-        "team": "CBJ",
-        "goal_probability": 0.0898,
-        "matchup": "CBJ @ PHI"
+        "player_id": 8477346,
+        "name": "MacKenzie Weegar",
+        "team": "UTA",
+        "goal_probability": 0.0891,
+        "matchup": "UTA @ VAN"
       },
       {
         "rank_in_group": 4,
-        "player_id": 8483553,
-        "name": "Marc Gatcomb",
-        "team": "VGK",
-        "goal_probability": 0.0738,
-        "matchup": "VGK vs CAR"
+        "player_id": 8476923,
+        "name": "Damon Severson",
+        "team": "CBJ",
+        "goal_probability": 0.0859,
+        "matchup": "CBJ @ PHI"
       },
       {
         "rank_in_group": 5,
-        "player_id": 8481163,
-        "name": "Chase Wouters",
-        "team": "VAN",
-        "goal_probability": 0.0741,
-        "matchup": "VAN vs UTA"
+        "player_id": 8478055,
+        "name": "Gustav Forsling",
+        "team": "FLA",
+        "goal_probability": 0.0576,
+        "matchup": "FLA vs STL"
       },
       {
         "rank_in_group": 6,
+        "player_id": 8481163,
+        "name": "Chase Wouters",
+        "team": "VAN",
+        "goal_probability": 0.079,
+        "matchup": "VAN vs UTA"
+      },
+      {
+        "rank_in_group": 7,
+        "player_id": 8480817,
+        "name": "K'Andre Miller",
+        "team": "CAR",
+        "goal_probability": 0.0747,
+        "matchup": "CAR @ VGK"
+      },
+      {
+        "rank_in_group": 8,
+        "player_id": 8483553,
+        "name": "Marc Gatcomb",
+        "team": "VGK",
+        "goal_probability": 0.078,
+        "matchup": "VGK vs CAR"
+      },
+      {
+        "rank_in_group": 9,
         "player_id": 8482733,
         "name": "Logan Mailloux",
         "team": "STL",
@@ -781,23 +925,31 @@
         "matchup": "STL @ FLA"
       },
       {
-        "rank_in_group": 7,
-        "player_id": 8478507,
-        "name": "John Marino",
-        "team": "UTA",
-        "goal_probability": 0.0617,
-        "matchup": "UTA @ VAN"
-      },
-      {
-        "rank_in_group": 8,
+        "rank_in_group": 10,
         "player_id": 8480806,
         "name": "Isac Lundestrom",
         "team": "CBJ",
-        "goal_probability": 0.0503,
+        "goal_probability": 0.0603,
         "matchup": "CBJ @ PHI"
       },
       {
-        "rank_in_group": 9,
+        "rank_in_group": 11,
+        "player_id": 8478507,
+        "name": "John Marino",
+        "team": "UTA",
+        "goal_probability": 0.0674,
+        "matchup": "UTA @ VAN"
+      },
+      {
+        "rank_in_group": 12,
+        "player_id": 8475343,
+        "name": "Nic Dowd",
+        "team": "VGK",
+        "goal_probability": 0.0482,
+        "matchup": "VGK vs CAR"
+      },
+      {
+        "rank_in_group": 13,
         "player_id": 8477527,
         "name": "Ross Johnston",
         "team": "STL",
@@ -805,15 +957,7 @@
         "matchup": "STL @ FLA"
       },
       {
-        "rank_in_group": 10,
-        "player_id": 8475343,
-        "name": "Nic Dowd",
-        "team": "VGK",
-        "goal_probability": 0.0375,
-        "matchup": "VGK vs CAR"
-      },
-      {
-        "rank_in_group": 11,
+        "rank_in_group": 14,
         "player_id": 8477903,
         "name": "Garnet Hathaway",
         "team": "FLA",
@@ -825,6 +969,7 @@
   "model_params": {
     "inputs": [
       "direct_lr",
+      "market_odds",
       "neural_v2",
       "xg_v3"
     ],
