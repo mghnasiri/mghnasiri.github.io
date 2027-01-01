@@ -1,0 +1,257 @@
+{
+  "date": "2027-01-01",
+  "model": "market_odds",
+  "model_display_name": "Market Odds v1",
+  "games_count": 5,
+  "games": [
+    {
+      "game_id": "f40f7bd395573df6789eb2a286f9ea4f",
+      "home_team": "Nashville Predators",
+      "away_team": "Florida Panthers",
+      "start_time": "2027-01-01T19:09:07Z"
+    },
+    {
+      "game_id": "b602c18b40d6e46d9e9b4f1dff9b4d03",
+      "home_team": "Chicago Blackhawks",
+      "away_team": "Boston Bruins",
+      "start_time": "2027-01-01T20:08:47Z"
+    },
+    {
+      "game_id": "5ee4c90ae3b0e36645afdfc5b4e6ce29",
+      "home_team": "Anaheim Ducks",
+      "away_team": "New Jersey Devils",
+      "start_time": "2027-01-01T21:08:28Z"
+    },
+    {
+      "game_id": "641e60c8f48f57a221fc315cb5330534",
+      "home_team": "San Jose Sharks",
+      "away_team": "Philadelphia Flyers",
+      "start_time": "2027-01-01T21:08:36Z"
+    },
+    {
+      "game_id": "ea45dd769f60f2e0e0770554f0f1d3fe",
+      "home_team": "Pittsburgh Penguins",
+      "away_team": "Minnesota Wild",
+      "start_time": "2027-01-01T23:10:00Z"
+    }
+  ],
+  "players_count": 7,
+  "predictions": [
+    {
+      "player_id": 8478864,
+      "name": "Kirill Kaprizov",
+      "position": "L",
+      "team": "MIN",
+      "opponent": "PIT",
+      "is_home": false,
+      "game_id": "ea45dd769f60f2e0e0770554f0f1d3fe",
+      "matchup": "MIN @ PIT",
+      "season_goals": 23,
+      "last5_goals": 3,
+      "games_played": 38,
+      "prior_games": 0,
+      "goal_probability": 0.4746,
+      "odds_name": "Kirill Kaprizov",
+      "rank": 1,
+      "is_hot": true,
+      "tims_group": "1",
+      "tims_rank": 1
+    },
+    {
+      "player_id": 8481557,
+      "name": "Matt Boldy",
+      "position": "L",
+      "team": "MIN",
+      "opponent": "PIT",
+      "is_home": false,
+      "game_id": "ea45dd769f60f2e0e0770554f0f1d3fe",
+      "matchup": "MIN @ PIT",
+      "season_goals": 19,
+      "last5_goals": 3,
+      "games_played": 41,
+      "prior_games": 0,
+      "goal_probability": 0.4194,
+      "odds_name": "Matt Boldy",
+      "rank": 3,
+      "is_hot": true,
+      "tims_group": "1",
+      "tims_rank": 2
+    },
+    {
+      "player_id": 8478493,
+      "name": "Joel Eriksson Ek",
+      "position": "C",
+      "team": "MIN",
+      "opponent": "PIT",
+      "is_home": false,
+      "game_id": "ea45dd769f60f2e0e0770554f0f1d3fe",
+      "matchup": "MIN @ PIT",
+      "season_goals": 14,
+      "last5_goals": 1,
+      "games_played": 41,
+      "prior_games": 0,
+      "goal_probability": 0.3243,
+      "odds_name": "Joel Eriksson Ek",
+      "rank": 7,
+      "is_hot": false,
+      "tims_group": "2",
+      "tims_rank": 3
+    },
+    {
+      "player_id": 8475810,
+      "name": "Bryan Rust",
+      "position": "R",
+      "team": "PIT",
+      "opponent": "MIN",
+      "is_home": true,
+      "game_id": "ea45dd769f60f2e0e0770554f0f1d3fe",
+      "matchup": "PIT vs MIN",
+      "season_goals": 4,
+      "last5_goals": 0,
+      "games_played": 21,
+      "prior_games": 0,
+      "goal_probability": 0.2896,
+      "odds_name": "Bryan Rust",
+      "rank": 10,
+      "is_hot": false,
+      "tims_group": "1",
+      "tims_rank": 4
+    },
+    {
+      "player_id": 8483833,
+      "name": "Atley Calvert",
+      "position": "C",
+      "team": "PIT",
+      "opponent": "MIN",
+      "is_home": true,
+      "game_id": "ea45dd769f60f2e0e0770554f0f1d3fe",
+      "matchup": "PIT vs MIN",
+      "season_goals": 3,
+      "last5_goals": 1,
+      "games_played": 13,
+      "prior_games": 0,
+      "goal_probability": 0.112,
+      "odds_name": "Atley Calvert",
+      "rank": 89,
+      "is_hot": false,
+      "tims_group": "3",
+      "tims_rank": 5
+    },
+    {
+      "player_id": 8471724,
+      "name": "Kris Letang",
+      "position": "D",
+      "team": "PIT",
+      "opponent": "MIN",
+      "is_home": true,
+      "game_id": "ea45dd769f60f2e0e0770554f0f1d3fe",
+      "matchup": "PIT vs MIN",
+      "season_goals": 3,
+      "last5_goals": 0,
+      "games_played": 40,
+      "prior_games": 0,
+      "goal_probability": 0.092,
+      "odds_name": "Kris Letang",
+      "rank": 97,
+      "is_hot": false,
+      "tims_group": "3",
+      "tims_rank": 6
+    },
+    {
+      "player_id": 8474716,
+      "name": "Jared Spurgeon",
+      "position": "D",
+      "team": "MIN",
+      "opponent": "PIT",
+      "is_home": false,
+      "game_id": "ea45dd769f60f2e0e0770554f0f1d3fe",
+      "matchup": "MIN @ PIT",
+      "season_goals": 2,
+      "last5_goals": 0,
+      "games_played": 32,
+      "prior_games": 0,
+      "goal_probability": 0.0844,
+      "odds_name": "Jared Spurgeon",
+      "rank": 108,
+      "is_hot": false,
+      "tims_group": "3",
+      "tims_rank": 7
+    }
+  ],
+  "tims_mode": true,
+  "tims_source": "timnhlassist.com",
+  "tims_group_rankings": {
+    "1": [
+      {
+        "rank_in_group": 1,
+        "player_id": 8478864,
+        "name": "Kirill Kaprizov",
+        "team": "MIN",
+        "goal_probability": 0.4746,
+        "matchup": "MIN @ PIT"
+      },
+      {
+        "rank_in_group": 2,
+        "player_id": 8481557,
+        "name": "Matt Boldy",
+        "team": "MIN",
+        "goal_probability": 0.4194,
+        "matchup": "MIN @ PIT"
+      },
+      {
+        "rank_in_group": 3,
+        "player_id": 8475810,
+        "name": "Bryan Rust",
+        "team": "PIT",
+        "goal_probability": 0.2896,
+        "matchup": "PIT vs MIN"
+      }
+    ],
+    "2": [
+      {
+        "rank_in_group": 1,
+        "player_id": 8478493,
+        "name": "Joel Eriksson Ek",
+        "team": "MIN",
+        "goal_probability": 0.3243,
+        "matchup": "MIN @ PIT"
+      }
+    ],
+    "3": [
+      {
+        "rank_in_group": 1,
+        "player_id": 8483833,
+        "name": "Atley Calvert",
+        "team": "PIT",
+        "goal_probability": 0.112,
+        "matchup": "PIT vs MIN"
+      },
+      {
+        "rank_in_group": 2,
+        "player_id": 8471724,
+        "name": "Kris Letang",
+        "team": "PIT",
+        "goal_probability": 0.092,
+        "matchup": "PIT vs MIN"
+      },
+      {
+        "rank_in_group": 3,
+        "player_id": 8474716,
+        "name": "Jared Spurgeon",
+        "team": "MIN",
+        "goal_probability": 0.0844,
+        "matchup": "MIN @ PIT"
+      }
+    ]
+  },
+  "model_params": {
+    "source": "The Odds API",
+    "market": "player_goal_scorer_anytime",
+    "regions": "us,us2",
+    "bookmakers_used": 7,
+    "credits_per_event": 2,
+    "credits_remaining": 490,
+    "credits_used": 10
+  },
+  "generated_at": "2027-01-01T16:24:25.515123"
+}
